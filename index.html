@@ -789,7 +789,7 @@
     }
 
     /* 1:1 Transparent Image Container */
-    .image-frame {
+	.image-frame {
       width: 100%;
       max-width: 300px;
       aspect-ratio: 1 / 1;
@@ -798,13 +798,14 @@
       justify-content: center;
       position: relative;
       background: transparent;
+      pointer-events: none;
     }
-
     .image-frame img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       image-rendering: pixelated;
+      pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
@@ -1226,17 +1227,27 @@
       color: var(--text-main);
     }
 	
-    /* Sub-category pill row (appears right under main Categories when available) */
+	/* Sub-category pill row (appears right under main Categories when available) */
     .subcategory-bar {
       display: none;
-      justify-content: center;
+      justify-content: safe center;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 6px;
       margin-top: -2px;
       max-width: 560px;
       width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 16px;
+      -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+      mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
       animation: fadeDown 0.18s ease forwards;
+    }
+    .subcategory-bar::-webkit-scrollbar {
+      display: none;
     }
 
     .subcategory-bar.active {
@@ -1387,7 +1398,7 @@
         right: 0;
       }
 	  
-	      /* Bottom-Left Custom Order Banner + Bold Arrow Button */
+  /* Bottom-Left Custom Order Banner + Bold Arrow Button */
     .custom-order-toast {
       position: fixed;
       bottom: 18px;
@@ -1469,16 +1480,18 @@
       align-items: center;
       justify-content: center;
     }
-	  .subcategory-bar {
+	.subcategory-bar {
         flex-wrap: nowrap;
         justify-content: safe center;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding: 2px 12px;
+        padding: 4px 16px;
         gap: 6px;
         margin-top: -8px;
         max-width: 100vw;
+        -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+        mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
       }
 
       .subcategory-bar::-webkit-scrollbar {
@@ -1581,7 +1594,7 @@
           <div class="legend-title">Symbol Legend</div>
           <div class="legend-row">
             <span class="legend-badge">*</span>
-            <span>Available in costum colors</span>
+            <span>Available in custom colors</span>
           </div>
           <div class="legend-row">
             <span class="legend-badge">✦</span>
@@ -1845,6 +1858,45 @@
           img: "images/sanrio/pompom1.png",
         }
       ],
+	  "Matching": [
+        {
+          title: "Tri-Sushi Bundle",
+          price: "₱60",
+          symbols: ["꩜"],
+          desc: "Match with your friends or siblings! • Purchase 1 by 1 or buy the tri bundle • small sized",
+		  variants: [
+			{ name: "Sushi Trio", 
+			  color: "#ffc365", 
+			  img: "images/matching/sushitri.gif", 
+			  scale: 1.3,
+			},
+            { name: "Salmon Nigiri", 
+			  price: "₱25",
+			  bundleGroup: "sushitri",
+			  color: "#ffc365", 
+			  img: "images/matching/sushi1.png", 
+			  scale: 0.78,
+			  colorsUsed: "H7(#000000) • A13(#FFC365) • G1(#FFE2CE) • H2(#FFFFFF) • E2(#FECDDF)",
+			},
+            { name: "Cat Maki-roll", 
+			  price: "₱25",
+			  bundleGroup: "sushitri",
+			  color: "#474747", 
+			  img: "images/matching/sushi2.png", 
+			  scale: 0.78,
+			  colorsUsed: "H7(#000000) • H5(#474747) • A11(#FF9A5B) • G1(#FFE2CE) • H2(#FFFFFF)",
+			},
+			{ name: "Shrimp Sushi", 
+			  price: "₱25",
+			  bundleGroup: "sushitri",
+			  color: "#ff9a5b", 
+			  img: "images/matching/sushi3.png", 
+			  scale: 0.78,
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • A11(#FF9A5B) • A10(#F47E38) • G1(#FFE2CE) • E2(#FECDDF)",
+			},
+          ]
+        }
+      ],
       "Food": {
 	  "Japanese Food": [
 			{
@@ -1913,6 +1965,36 @@
             scale: 0.85,
             img: "images/food/strawberry.png",
 		    colorsUsed: "B17(#9EB33E) • H2(#FFFFFF) • F11(#6F201F) • F7(#971937) • F14(#FFA9AD) • F5(#D80127) • F12(#DC1D38) • B14(#ABE84F)",
+            },
+			{
+            title: "Strawberry Macaron",
+		    price: "₱25",
+			bundleGroup: "strawberry_mania",
+            symbols: [],
+            desc: "Would you eat it as well? • small sized",
+            scale: 0.85,
+            img: "images/food/macaron.png",
+		    colorsUsed: "F11(#6F201F) F7(#971937) H2(#FFFFFF) F5(#D80127) E15(#F8C7C9) F14(#FFA9AD) F12(#DC1D38)",
+            },
+			{
+            title: "Strawberry Cheesecake",
+		    price: "₱25",
+			bundleGroup: "strawberry_mania",
+            symbols: [],
+            desc: "Basque? • small sized",
+            scale: 0.85,
+            img: "images/food/cheesecake.png",
+		    colorsUsed: "F11(#6F201F) F7(#971937) F5(#D80127) G1(#FFE2CE) E11(#F9D5DB) F12(#DC1D38) F14(#FFA9AD) E2(#FECDDF) H2(#FFFFFF)",
+            },
+			{
+            title: "Three-layer Strawberry Cake",
+		    price: "₱25",
+			bundleGroup: "strawberry_mania",
+            symbols: [],
+            desc: "Now this looks like it should be titled strawberry shortcake • small sized",
+            scale: 0.85,
+            img: "images/food/threeLayercake.png",
+		    colorsUsed: "F11(#6F201F) F7(#971937) H2(#FFFFFF) F5(#D80127) E15(#F8C7C9) F14(#FFA9AD) F12(#DC1D38) ",
             },
 	      ],
 		"Breakfast" : [
@@ -2067,7 +2149,47 @@
 			  },
 			 ],
             },
-           ]
+           ],
+		   "Bungo Stray Dogs": [
+			{
+            title: "Dazai Osamu",
+            price: "₱30",
+            symbols: [],
+            desc: "No Longer Human • small sized",
+            variants: [
+			  { name: "Chibi Dazai",
+				color: "#78524b",
+				img: "images/anime/bsd/dazai1.png",
+				scale: 0.85,
+				colorsUsed: "H7(#000000) • H5(#474747) • H3(#B3B3B3) • M5(#D0CCAA) • G1(#FFE2CE) • H2(#FFFFFF) • C10(#3EBCE2) • G8(#592A21) • G17(#78524B) • G9(#E6B483) • G2(#FFC4AA) • F7(#971937) • G13(#B7714A • E14(#FFA9AD)",
+			  },
+			 ],
+            },
+			],
+		   "One Piece": [
+			{
+            title: "Luffy",
+            price: "₱85",
+            symbols: [],
+            desc: "Mugiware no Luffy • quite large, best for magnets, more or less about the size of the palm • smaller version available",
+            variants: [
+			  { name: "Gear 5 Luffy — OG size",
+			  price: "₱85",
+				color: "#c8aee8",
+				img: "images/anime/op/luffygear5_og.png",
+				scale: 1.3,
+				colorsUsed: "H7(#000000) • M12(#644749) • G13(#B7714A) • G8(#592A21) • D14(#8B279B) • D8(#C8AEE8) • G9(#E6B483) • F9(#E0677A)",
+			  },
+			  { name: "Gear 5 Luffy — minimized",
+			  price: "₱60",
+				color: "#c8aee8",
+				img: "images/anime/op/luffygear5_og.png",
+				scale: 1.3,
+				colorsUsed: "H7(#000000) • M12(#644749) • G13(#B7714A) • G8(#592A21) • D14(#8B279B) • D8(#C8AEE8) • G9(#E6B483) • F9(#E0677A)",
+			  },
+			 ],
+            },
+		   ],
 	    },
       "Fruits": [
         {
@@ -2086,7 +2208,27 @@
 		  scale: 0.65,
           img: "images/fruits/tomato.png",
 		  colorsUsed: "F7(#971937) • B14(#ABE84F) • F3(#EE4E3E) • G8(#592A21) • F1(#FD957B) • B12(#2B6947)",
+        },
+		{
+          title: "Dragon Fruit",
+          price: "₱20",
+          symbols: [],
+          desc: "You have to try this with powdered milk • small sized",
+		  scale: 0.80,
+          img: "images/fruits/dragonFruit.png",
+		  colorsUsed: "F11(#6F201F) • E11(#F9D5DB) • E14(#FFD1BA) • E4(#E8649E) • E6(#F13D74) • F14(#FFA9AD) • B8(#01803D) • B20(#C2F0CC) • B14(#ABE84F)",
         }
+      ],
+	  "Animals": [
+        {
+          title: "Rat with a hat",
+          price: "₱30",
+          symbols: [],
+          desc: "Is that even a hat?• small sized",
+		  scale: 0.75,
+          img: "images/animals/rat1.png",
+		  colrosUsed: "F6(#982F26) • F11(#6F201F) • G5(#ED9435) • H3(#B3B3B3) • G14(#8D614C) • E1(#FDD3CC) • A11(#FF9A5B)",
+        },
       ],
       "Spongebob": [
         {
@@ -2214,6 +2356,15 @@
           img: "images/misc/rabitframe.png",
 		  colorsUsed: "F8(#bc0127) • H2(#FFFFFF) • H1(#E2E2E2) • G8(#592A21)  • A11(#FF9A5B) • G7 (#9D5B3E)",
         },
+		{
+          title: "Butterfly Dual Wings",
+          price: "₱60",
+          symbols: ["*"],
+          desc: "seriously so beautiful??? • quiet large",
+		  scale: 1.1,
+          img: "images/misc/butterfly.png",
+		  colorsUsed: "C8(#1054C0) H7(#000000) H2(#FFFFFF) C6(#50AAF0) C7(#3677D2) H1(#E2E2E2)",
+        },
       ],
     };
     const categories = Object.keys(catalog);
@@ -2278,9 +2429,15 @@
         uniqueOnly: true
       },
       strawberry_mania: {
-        label: "Strawberry-mania! (All 3)",
+        label: "Strawberry-mania! (All 6)",
+        requiredQty: 6,
+        bundlePrice: 120,
+        uniqueOnly: true
+      },
+	  sushitri: {
+        label: "Matching sushi bundle (All 3)",
         requiredQty: 3,
-        bundlePrice: 55,
+        bundlePrice: 60,
         uniqueOnly: true
       },
     };
@@ -2758,6 +2915,15 @@
         categoryBar.scrollLeft += e.deltaY;
       }
     }, { passive: false });
+	const subcategoryBar = document.getElementById('subcategory-bar');
+    if (subcategoryBar) {
+      subcategoryBar.addEventListener('wheel', (e) => {
+        if (e.deltaY !== 0) {
+          e.preventDefault();
+          subcategoryBar.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    }
 
     variantsBar.addEventListener('wheel', (e) => {
       const item = getActiveItems()[currentIndex];
