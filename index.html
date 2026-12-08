@@ -709,6 +709,9 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
+	.variants-bar:empty {
+	  display: none;
+	}
 
     .variants-bar::-webkit-scrollbar {
       display: none;
@@ -819,7 +822,7 @@
       gap: 6px;
     }
 
-    /* Rectangular Symbol Badges Above Title */
+	/* Rectangular Symbol Badges Above Title */
     .badges-bar {
       display: flex;
       justify-content: center;
@@ -827,6 +830,9 @@
       gap: 6px;
       min-height: 22px;
       margin-bottom: 2px;
+    }
+    .badges-bar:empty {
+      display: none;
     }
     .badge-pill {
       display: inline-flex;
@@ -1282,23 +1288,36 @@
 
 	@media (max-width: 768px) {
       body {
-        padding: 58px 14px 40px; /* Reserves clean space at the very top for the 4 centered header pills */
+        padding: 62px 14px 40px;
+        justify-content: flex-start;
+        gap: 10px;
       }
 
       /* Centered top header bar with FAQ, Socials, Tutorial */
-      .top-left-actions {
-        position: fixed;
-        top: 14px;
+		.top-left-actions {
+        position: absolute;
+        top: -46px;
         left: 0;
         right: 0;
         display: flex;
         justify-content: center;
         align-items: center;
         gap: 6px;
-        padding-right: 88px; /* Leaves exact room on the right for ? Legend to sit beside Tutorial */
+        padding-right: 92px;
         z-index: 90;
+        pointer-events: none;
+        transition: opacity 0.22s ease;
+      }
+      .top-left-actions > * {
+        pointer-events: auto;
       }
 
+	  .top-left-actions:has(.open) {
+        z-index: 120 !important;
+      }
+      .legend-wrapper.open {
+        z-index: 120 !important;
+      }
 	  .header-center {
         pointer-events: none !important;
       }
@@ -1326,7 +1345,14 @@
         position: absolute;
         top: -2px;
         right: 0;
-        z-index: 100 !important;
+        z-index: 30 !important;
+      }
+	  .top-actions:has(.legend-wrapper.open),
+      .top-actions:has(.cart-wrapper.open) {
+        z-index: 120 !important;
+      }
+	  .cart-wrapper.open {
+        z-index: 120 !important;
       }
 
       /* Slightly smaller than Categories, crisp and easy to tap */
@@ -1862,8 +1888,8 @@
         {
           title: "Tri-Sushi Bundle",
           price: "₱60",
-          symbols: ["꩜"],
-          desc: "Match with your friends or siblings! • Purchase 1 by 1 or buy the tri bundle • small sized",
+          symbols: [],
+          desc: "Animated for fun, what the keychain will look like is in the variants • Purchase 1 by 1 or buy the tri bundle • small sized",
 		  variants: [
 			{ name: "Sushi Trio", 
 			  color: "#ffc365", 
@@ -1893,6 +1919,78 @@
 			  img: "images/matching/sushi3.png", 
 			  scale: 0.78,
 			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • A11(#FF9A5B) • A10(#F47E38) • G1(#FFE2CE) • E2(#FECDDF)",
+			},
+          ]
+        },
+		{
+          title: "Jellyfish Duo Bundle",
+          price: "₱50",
+          symbols: ["*"],
+          desc: "Animated for fun, what the keychain will look like is in the variants• Purchase 1 by 1 or buy the duo bundle• small sized",
+		  variants: [
+			{ name: "Jelly Bundle", 
+			  color: "#2f1f90", 
+			  img: "images/matching/jellyfish_match.gif", 
+			  scale: 1.3,
+			},
+            { name: "Purple Jelly", 
+			  price: "₱30",
+			  bundleGroup: "jelly_duo",
+			  color: "#ac7bde", 
+			  img: "images/matching/jellyfish1.png", 
+			  scale: 0.78,
+			  colorsUsed: "D15(#2F1F90) • D6(#AC7BDE) • E2(#FECDDF)",
+			},
+            { name: "Pink Jelly", 
+			  price: "₱30",
+			  bundleGroup: "jelly_duo",
+			  color: "#e8649e", 
+			  img: "images/matching/jellyfish2.png", 
+			  scale: 0.78,
+			  colorsUsed: "E4(#E8649E) • F7(#971937) • E1(#FDD3CC)",
+			},
+          ]
+        },
+		{
+          title: "Bear Duo Bundle",
+          price: "₱60",
+          symbols: ["*"],
+          desc: "Animated only for funsies, the real keychain only has a danglign tail• Purchase 1 by 1 or buy the duo bundle• small-medium sized",
+		  variants: [
+			{ name: "Bear Bundle", 
+			  color: "#a58767", 
+			  img: "images/matching/bear_duo.gif", 
+			  scale: 1.3,
+			},
+            { name: "Light-coat Bear", 
+			  price: "₱40",
+			  bundleGroup: "bear_duo",
+			  color: "#ffe2ce", 
+			  img: "images/matching/bear1.png", 
+			  colorsUsed: "M9(#A58767) > G1(#FFE2CE) > H2(#FFFFFF) > F14(#FFA9AD)",
+			},
+            { name: "Briwn-coat Bear", 
+			  price: "₱40",
+			  bundleGroup: "bear_duo",
+			  color: "#b7714a", 
+			  img: "images/matching/bear2.png", 
+			  colorsUsed: "G7(#9D5B3E) > G9(#E6B483) > F14(#FFA9AD) > G13(#B7714A)",
+			},
+          ]
+        }
+      ],
+	  "Flowers": [
+        {
+          title: "Daisy",
+          price: "₱40",
+          symbols: [],
+          desc: "Daisy leaves are actually edible and have a slightly peppery taste that people often toss into salads • small-medium sized",
+		  variants: [
+			{ name: "Daisy w/o stem", 
+			  color: "#ffffff", 
+			  img: "images/flowers/daisy1.png", 
+			  colorsUsed: "H7(#000000) • D16(#E3E1EE) • M12(#644749) • F13(#DD422F) • A14(#FD543D) • A4(#FFE953) • C13(#CDE8FF) • H2(#FFFFFF)",
+			  scale: 0.88,
 			},
           ]
         }
@@ -2024,7 +2122,40 @@
           symbols: ["*"],
           desc: "Akschually...• medium sized",
           img: "images/cats/ermcat1.png"
-        }
+        },
+		{
+            title: "Cats dangling tail",
+            price: "₱60",
+            symbols: ["꩜","*"],
+            desc: "the animation is for ddemonstration purposes only • medium sized",
+		    scale: 1.15,
+             variants: [
+              { name: "Calico",
+			    color: "#ffffff",
+		  	    img: "images/cats/cat1.gif",
+				bundleGroup: "catDangle_bundle",
+				colorsUsed: "H7(#000000) • H2(#FFFFFF) • F14(#FFA9AD) • G13(#B7714A) • E2(#FECDDF) • E14(#FFD1BA) • H4(#868686) • H5(#474747) • A13(#FFC365)",
+		  	  },
+			  { name: "Grey Tabby",
+			    color: "#b3b3b3",
+		  	    img: "images/cats/cat2.gif",
+				bundleGroup: "catDangle_bundle",
+				colorsUsed: "H7(#000000) • H2(#FFFFFF) • H3(#868686) • E3(#FFB7E7) • C10(#3EBCE2)",
+		  	  },
+			  { name: "Ginger Tabby",
+			    color: "#ffc365",
+		  	    img: "images/cats/cat3.gif",
+				bundleGroup: "catDangle_bundle",
+				colorsUsed: "H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • A13(#FFC365) • E14(#FFD1BA)",
+		  	  },
+			  { name: "Savannah",
+			    color: "#f4c3a5",
+		  	    img: "images/cats/cat4.gif",
+				bundleGroup: "catDangle_bundle",
+				colorsUsed: "H7(#000000) • H2(#FFFFFF) • G3(#F4C3A5) • G14(#8D614C) • F9(#E0677A) • B17(#9EB33E)",
+		  	  },
+			 ],
+            },
       ],
       "Anime": {
 		  "Jujutsu Kaisen": [
@@ -2250,8 +2381,15 @@
 			 img: "images/spongebob/sponge2.png",
 			 scale: 1.12,
 			 price: "₱65",
-			 symbols: [""],		 
+			 symbols: [],		 
 			 colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • F5(#D80127) • D16(#E3E1EE) • G7(#9D5B3E ) • B17(#9EB33E) • F7(#971937) • F3(#EE4E3E) • F1(#FD957B)",
+		   },
+		   { name: "In-awe Spongebob",
+			 color: "#fdad49",
+			 img: "images/spongebob/sponge3.png",
+			 price: "₱40",
+			 symbols: [],		 
+			 colorsUsed: "H7(#000000) • H6(#2F2B2F) • H2(#2F2B2F) • D15(#2F1F90) • A4(##FFE953) • A6(#FDAD49) • F5(#D80127) • E6(#F13D74) E2(#FECDDF) • D16(#E3E1EE)",
 		   },
 		  ]
         },
@@ -2362,7 +2500,15 @@
           desc: "seriously so beautiful??? • quiet large",
 		  scale: 1.1,
           img: "images/misc/butterfly.png",
-		  colorsUsed: "C8(#1054C0) H7(#000000) H2(#FFFFFF) C6(#50AAF0) C7(#3677D2) H1(#E2E2E2)",
+		  colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • C6(#50AAF0) • C7(#3677D2) • H1(#E2E2E2)",
+        },
+		{
+          title: "Christmas Tree",
+          price: "₱40",
+          symbols: [],
+          desc: "Real Christmas trees take up to 15 years to grow before they are tall enough to sell • small-medium sized",
+          img: "images/misc/xmas_tree.png",
+		  colorsUsed: "B17(#9EB33E) • A6(#FDAD49) • A3(#FEFF8B) • B20(#C2F0CC) • F11(#6F201F) • H2(#FFFFFF) • G1(#FFE2CE) • E14(#FFD1BA) • F12(#DC1D38) • E15(#F8C7C9)",
         },
       ],
     };
@@ -2436,6 +2582,24 @@
 	  sushitri: {
         label: "Matching sushi bundle (All 3)",
         requiredQty: 3,
+        bundlePrice: 60,
+        uniqueOnly: true
+      },
+	  catDangle_bundle: {
+        label: "Cat Dangle Bundle (Any unique 2)",
+        requiredQty: 2,
+        bundlePrice: 90,
+        uniqueOnly: true
+      },
+	  jelly_duo: {
+        label: "Jellyfish Duo",
+        requiredQty: 2,
+        bundlePrice: 50,
+        uniqueOnly: true
+      },
+	  bear_duo: {
+        label: "Bear Duo",
+        requiredQty: 2,
         bundlePrice: 60,
         uniqueOnly: true
       },
@@ -2621,7 +2785,8 @@
             appliedDeals.push({
               groupKey,
               label: setCount > 1 ? `${deal.label} ×${setCount}` : deal.label,
-              savings
+              savings,
+			  percentOff: Math.round((savings / rawBundleCost) * 100)
             });
           }
         }
@@ -2636,7 +2801,8 @@
             appliedDeals.push({
               groupKey,
               label: bundleCount > 1 ? `${deal.label} ×${bundleCount}` : deal.label,
-              savings
+              savings,
+			  percentOff: Math.round((savings / rawBundleCost) * 100)
             });
           }
         }
@@ -2765,7 +2931,7 @@
           <div class="cart-item" style="background: rgba(34, 197, 94, 0.08); border-radius: 8px; padding: 8px; margin-top: 4px; flex-direction: column; align-items: stretch;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <span class="cart-item-name" style="color: #15803d; font-size: 0.78rem;">${d.label}</span>
-              <span style="color: #15803d; font-weight: 800; font-size: 0.78rem;">−₱${d.savings.toLocaleString()}</span>
+			   <span style="color: #15803d; font-weight: 800; font-size: 0.78rem; white-space: nowrap;">${d.percentOff}% OFF (−₱${d.savings.toLocaleString()})</span>
             </div>
             ${bundleSelectorHtml}
           </div>
