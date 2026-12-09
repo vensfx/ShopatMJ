@@ -811,6 +811,9 @@
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
+	.image-frame img[title] {
+      pointer-events: auto;
+    }
 
     /* Item Metadata & Action */
     .item-info {
@@ -2302,12 +2305,12 @@
             title: "Luffy",
             price: "₱85",
             symbols: [],
-            desc: "Mugiware no Luffy • quite large, best for magnets, more or less about the size of the palm • smaller version available",
             variants: [
 			  { name: "Gear 5 Luffy — OG size",
 			  price: "₱85",
 				color: "#c8aee8",
 				img: "images/anime/op/luffygear5_og.png",
+				desc: "Mugiware no Luffy • quite large, best for magnets, more or less about the size of the palm",
 				scale: 1.1,
 				colorsUsed: "H7(#000000) • M12(#644749) • G13(#B7714A) • G8(#592A21) • D14(#8B279B) • D8(#C8AEE8) • G9(#E6B483) • F9(#E0677A)",
 			  },
@@ -2315,7 +2318,47 @@
 			  price: "₱60",
 				color: "#c8aee8",
 				img: "images/anime/op/luffygear5_small.png",
+				desc: "Mugiware no Luffy • a bit smaller than the previous variant",
 				colorsUsed: "H7(#000000) • M12(#644749) • G13(#B7714A) • G8(#592A21) • D14(#8B279B) • D8(#C8AEE8) • G9(#E6B483) • F9(#E0677A)",
+			  },
+			  { name: "Monkey D. Luffy",
+			  price: "₱45",
+				color: "#d80127",
+				img: "images/anime/op/luffy1.png",
+				colorsUsed: "H7(#000000) • G3(#F4C3A5) • G5(#ED9435) • F5(#D80127) • F7(#971937) • A4(#FFE953) • H2(#FFFFFF) • H3(#B3B3B3) • H4(#868686)",
+			  },
+			 ],
+            },
+			{
+			title: "Gold D. Roger",
+			price: "₱45",
+			symbols: [],
+			desc: "His iconic mustache was originally meant to be nose hair • large sized",
+			img: "images/anime/op/roger1.png",
+			scale: 1.1,
+			colorsUsed: "H7(#000000) • H2(#FFFFFF) • C13(#CDE8FF) • F5(#D80127) • A4(#FFE953) • G8(#592A21) • M5(#D0CCAA) • H3(#B3B3B3) • F7(#971937)",
+			},
+		   ],
+		   "Blue Lock": [
+			{
+            title: "Michael Kaiser",
+            price: "₱85",
+            symbols: [],
+            desc: "He has a secret fear of milk because of his abusive childhood •  small sized",
+            variants: [
+			  { name: "w/o crown",
+			  price: "₱30",
+				color: "#cde8ff",
+				img: "images/anime/blue_lock/kaiser1_1.png",
+				scale: 0.85,
+				colorsUsed: "M6(#B0A782) • M9(#A58767) • M5(#D0CCAA) • H7(#000000) • A3(#FEFF8B) • C13(#CDE8FF) • C6(#50AAF0) • C3(#A0E2FB) • D11(#A296C5) • C7(#3677D2) • D3(#2F54AF) • G1(#FFE2CE) • G2(#ffc4aa) • F14(#ffa9ad) • F5(#D80127) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • F7(#971937)",
+			  },
+			  { name: "with crown",
+				price: "₱30",
+				color: "#feff8b",
+				img: "images/anime/blue_lock/kaiser1.png",
+				scale: 0.85,
+				colorsUsed: "M6(#B0A782) • M9(#A58767) • M5(#D0CCAA) • H7(#000000) • A3(#FEFF8B) • C13(#CDE8FF) • C6(#50AAF0) • C3(#A0E2FB) • D11(#A296C5) • C7(#3677D2) • D3(#2F54AF) • G1(#FFE2CE) • G2(#ffc4aa) • F14(#ffa9ad) • F5(#D80127) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • F7(#971937)",
 			  },
 			 ],
             },
@@ -2357,7 +2400,27 @@
           desc: "Is that even a hat?• small sized",
 		  scale: 0.75,
           img: "images/animals/rat1.png",
-		  colrosUsed: "F6(#982F26) • F11(#6F201F) • G5(#ED9435) • H3(#B3B3B3) • G14(#8D614C) • E1(#FDD3CC) • A11(#FF9A5B)",
+		  colorsUsed: "F6(#982F26) • F11(#6F201F) • G5(#ED9435) • H3(#B3B3B3) • G14(#8D614C) • E1(#FDD3CC) • A11(#FF9A5B)",
+        },
+      ],
+	  "K-Pop": [
+        {
+          title: "Samhani",
+          price: "₱25",
+          symbols: [],
+          desc: " When he gets too stressed, he literally explodes and turns into a liquid • small sized",
+		  scale: 0.80,
+          img: "images/kpop/312.png",
+		  colorsUsed: "B17(#9EB33E) • B14(#ABE84F) • A3(#FEFF8B) • H7(#000000) • H2(#FFFFFF) • B5(#46CA52)",
+        },
+		{
+          title: "Han Tatpung",
+          price: "₱25",
+          symbols: [],
+          desc: "his favorite food is shark meat • small sized",
+		  scale: 0.80,
+          img: "images/kpop/tatpung.png",
+		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • H3(#B3B3B3) • H4(#868686) • C13(#cde8ff) • C6(#50AAF0) • E2(#FECDDF)",
         },
       ],
       "Spongebob": [
@@ -2721,7 +2784,7 @@
         }
       }
 
-	  const descText = item.desc || '';
+	  const descText = (activeVariant && activeVariant.desc) || item.desc || '';
 	  const lastBullet = descText.lastIndexOf('•');
 	  if (lastBullet !== -1) {
 		const beforeDims = descText.slice(0, lastBullet + 1);
