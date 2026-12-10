@@ -116,30 +116,29 @@
       z-index: 90;
     }
 
-    .faq-dropdown {
+	.faq-dropdown {
       position: absolute;
       top: calc(100% + 10px);
       left: 0;
       width: 320px;
-      max-height: 70vh;
-      overflow-y: auto;
+      height: 235px;
+      max-height: 75vh;
+      overflow: hidden;
       background: #ffffff;
       border: 1px solid var(--border-light);
       border-radius: 16px;
-      padding: 16px 18px;
+      padding: 16px 18px 10px;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
       text-align: left;
       z-index: 95;
       animation: fadeDown 0.2s ease forwards;
     }
-
     .faq-wrapper.open .faq-dropdown {
       display: flex;
     }
-
     .faq-header {
       display: flex;
       justify-content: space-between;
@@ -149,6 +148,23 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-main);
+      flex-shrink: 0;
+    }
+    .faq-scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 2px 16px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
+      mask-image: linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
+    }
+    .faq-scroll-area::-webkit-scrollbar {
+      display: none;
     }
 
     .faq-close-btn {
@@ -837,6 +853,78 @@
     .badges-bar:empty {
       display: none;
     }
+	/* Scrollable PNG Accessories Bar (mirrors .badges-bar, sized for transparent PNGs) */
+    .accessories-bar {
+      display: flex;
+      justify-content: safe center;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      max-width: 260px;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 16px;
+      margin-bottom: 4px;
+      -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+      mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+    }
+    .accessories-bar:empty {
+      display: none;
+    }
+    .accessories-bar::-webkit-scrollbar {
+      display: none;
+    }
+	.acc-pill {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--pill-bg);
+      border: 1.5px solid var(--border-light);
+      padding: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .accessories-bar:has(.acc-pill.active) .acc-pill:not(.active) {
+      transform: scale(0.88);
+      opacity: 0.72;
+    }
+    .acc-pill img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+    .acc-pill:hover {
+      background: var(--pill-hover);
+      border-color: #d4d4d4;
+      transform: translateY(-2px) scale(1.04) !important;
+      opacity: 1 !important;
+    }
+    .acc-pill.active {
+      background: #fef9c3;
+      border-color: var(--accent-yellow);
+      transform: scale(1.16) !important;
+      opacity: 1 !important;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    }
+    .acc-selected-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-height: 15px;
+      margin-bottom: 2px;
+    }
+    .acc-selected-label:empty {
+      display: none;
+    }
     .badge-pill {
       display: inline-flex;
       align-items: center;
@@ -1366,9 +1454,23 @@
         gap: 4px;
       }
 
-	   .faq-dropdown {
-        width: min(320px, calc(100vw - 28px));
-        max-width: calc(100vw - 28px);
+	  .faq-dropdown {
+        position: fixed !important;
+        top: 56px !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translateX(-50%) !important;
+        margin: 0 !important;
+        width: min(320px, calc(100vw - 28px)) !important;
+        max-width: calc(100vw - 28px) !important;
+        height: 235px !important;
+        max-height: 70vh !important;
+        overflow: hidden !important;
+        border-radius: 16px;
+        padding: 14px 16px 8px;
+        z-index: 98 !important;
+        animation: none !important;
       }
 
       .socials-dropdown,
@@ -1551,42 +1653,43 @@
 	<!-- Add more FAQ questions and answers -->
   <header>
       <!-- Top-Left Replay Tutorial Button -->
-	 <div class="top-left-actions">
-   <div class="faq-wrapper" id="faq-wrapper">
-     <button type="button" class="tut-replay-btn" id="faq-btn" onclick="toggleFaqMenu()" aria-label="Frequently Asked Questions">FAQ</button>
-     <div class="faq-dropdown" id="faq-dropdown">
-       <div class="faq-header">
-         <span>FAQ</span>
-         <button type="button" class="faq-close-btn" onclick="closeFaqMenu()" aria-label="Close FAQ">✕</button>
-       </div>
+		<div class="top-left-actions">
+      <div class="faq-wrapper" id="faq-wrapper">
+        <button type="button" class="tut-replay-btn" id="faq-btn" onclick="toggleFaqMenu()" aria-label="Frequently Asked Questions">FAQ</button>
+        <div class="faq-dropdown" id="faq-dropdown">
+          <div class="faq-header">
+            <span>FAQ</span>
+            <button type="button" class="faq-close-btn" onclick="closeFaqMenu()" aria-label="Close FAQ">✕</button>
+          </div>
+          <div class="faq-scroll-area">
+            <div class="faq-item">
+              <button type="button" class="faq-q" onclick="toggleFaqItem(this)">Why do the rest of the items have no dimensions?</button>
+              <div class="faq-a">It is still yet to be made, items that have not been ordered will not be made, therefore there are no basis for it yet. Rest assured, most of these are relatively small. Remember: the more pixels = the bigger the keychain.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" onclick="toggleFaqItem(this)">I want to measure how big it is, how do I do that?</button>
+              <div class="faq-a">Each pixel/perler bead is ~3mm when melted, it may vary due to uneven melting at times.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" onclick="toggleFaqItem(this)">How do I order?</button>
+              <div class="faq-a">Pick your design and color, click "Add to Cart", then open your cart and click "Proceed to Order".</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" onclick="toggleFaqItem(this)">How does the pricing work?</button>
+              <div class="faq-a">Some colors are difficult to purchase, so the price is based off of the uniqueness of the color + the amount of beads that is ot be used for the keychain/magnet/pin.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" onclick="toggleFaqItem(this)">Can I costumize colors?</button>
+              <div class="faq-a">Ofcourse! Just check the "? Legend" to see which designs allow costum colors. To costumize your color, dm the makers of the keychains through official social media platforms listed in "Socials".</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" onclick="toggleFaqItem(this)">How long does it take?</button>
+              <div class="faq-a">Each piece is handmade to order—please allow 3–5 days for crafting.</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-	   <div class="faq-item">
-		<button type="button" class="faq-q" onclick="toggleFaqItem(this)">Why do the rest of the items have no dimensions?</button>
-		<div class="faq-a">It is still yet to be made, items that have not been ordered will not be made, therefore there are no basis for it yet. Rest assured, most of these are relatively small. Remember: the more pixels = the bigger the keychain.</div>
-	   </div>
-	   
-	   <div class="faq-item">
-		<button type="button" class="faq-q" onclick="toggleFaqItem(this)">I want to measure how big it is, how do I do that?</button>
-		<div class="faq-a">Each pixel/perler bead is ~3mm when melted, it may vary due to uneven melting at times.</div>
-	   </div>
-
-	   <div class="faq-item">
-		<button type="button" class="faq-q" onclick="toggleFaqItem(this)">How do I order?</button>
-		<div class="faq-a">Pick your design and color, click "Add to Cart", then open your cart and click "Proceed to Order".</div>
-	   </div>
-
-	   <div class="faq-item">
-		<button type="button" class="faq-q" onclick="toggleFaqItem(this)">Can I costumize colors?</button>
-		<div class="faq-a">Ofcourse! Just check the "? Legend" to see which designs allow costum colors. To costumize your color, dm the makers of the keychains through official social media platforms listed in "Socials".</div>
-	   </div>
-	   
-	   <div class="faq-item">
-		<button type="button" class="faq-q" onclick="toggleFaqItem(this)">How long does it take?</button>
-		<div class="faq-a">Each piece is handmade to order—please allow 3–5 days for crafting.</div>
-	   </div>
-	   
-     </div>
-   </div>
       <div class="socials-wrapper" id="socials-wrapper">
         <button type="button" class="tut-replay-btn" id="socials-btn" onclick="toggleSocialsMenu()" aria-label="Official Social Media">Socials</button>
         <div class="socials-dropdown" id="socials-dropdown">
@@ -1594,23 +1697,20 @@
             <span>Official Socials</span>
             <button type="button" class="faq-close-btn" onclick="closeSocialsMenu()" aria-label="Close Socials">✕</button>
           </div>
-
-          <a href="https://www.instagram.com/shop.atmj?knvt=MTNlejBqc215OWRsYQ==" target="_blank" rel="noopener noreferrer" class="social-link">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link">
             Instagram <span>↗</span>
           </a>
-
           <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link">
             TikTok <span>↗</span>
           </a>
-
           <a href="https://www.facebook.com/share/1EPQysh7HS/" target="_blank" rel="noopener noreferrer" class="social-link">
             Facebook <span>↗</span>
           </a>
         </div>
       </div>
-	  
-   <button type="button" class="tut-replay-btn" id="tut-replay-btn" onclick="startTutorialReplay()" aria-label="Replay tutorial">Tutorial</button>
- </div>
+
+      <button type="button" class="tut-replay-btn" id="tut-replay-btn" onclick="startTutorialReplay()" aria-label="Replay tutorial">Tutorial</button>
+    </div>
 
     <div class="brand">CHOOSE YOUR DESIGN HERE!</div>
 
@@ -1655,7 +1755,14 @@
           <div class="cart-list" id="cart-list">
             <div class="cart-empty">No items selected yet.</div>
           </div>
-          <div class="cart-footer">
+		  <div class="cart-footer">
+            <div id="custom-note-section" style="display:none; flex-direction:column; gap:6px; border-bottom:1px solid var(--border-light); padding-bottom:8px;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:0.76rem; font-weight:600; cursor:pointer; color:var(--text-main);">
+                <input type="checkbox" id="custom-note-toggle" onchange="toggleCustomNotes(this.checked)" style="accent-color:#facc15; width:14px; height:14px; cursor:pointer;" />
+                Add custom color note
+              </label>
+              <div id="custom-note-fields" style="display:none; flex-direction:column; gap:6px; max-height:110px; overflow-y:auto; padding-right:2px;"></div>
+            </div>
             <div class="cart-total-row">
               <span>Total</span>
               <span id="cart-total">₱0</span>
@@ -1694,6 +1801,8 @@
     </div>
 
     <div class="item-info">
+    <div class="accessories-bar" id="item-accessories"></div>
+    <div class="acc-selected-label" id="item-acc-label"></div>
     <div class="badges-bar" id="item-badges"></div>
     <h1 class="item-title" id="item-title"></h1>
     <div class="item-price" id="item-price"></div>
@@ -1777,18 +1886,32 @@
 		{
           title: "Goldfish",
           price: "₱20",
-          symbols: ["*"],
+          symbols: [],
           desc: "I really like the orange on this one • quite small, very cute",
 		  scale: 0.70,
           img: "images/ocean/goldF.png",
         },
-        {
-          title: "Articulated Whale Shark",
+		{
+          title: "Articulated Sharks",
           price: "₱55",
           symbols: ["*"],
-          desc: "Articulated, joined by jump rings • NOT ANIMATED — animation for demonstration purposes",
+		  desc: "Articulated, joined by jump rings • NOT ANIMATED — animation for demonstration purposes",
           img: "images/ocean/whaleShark.gif",
-		  types: ["Keychain"] 
+          variants: [
+            { name: "Whale Shark",
+			  color: "#388fdf",
+			  img: "images/ocean/whaleShark.gif",
+			  types: ["Keychain"],
+			},
+            { name: "Hammerhead Shark",
+			  color: "#858edd",
+			  img: "images/ocean/hammerHead.gif",
+			  types: ["Keychain"],
+			  price: "₱65",
+			  scale: 1.1,
+			  colorsUsed: "H7(#000000) • D16(#E3E1EE) • D2(#858EDD)"
+			},
+          ]
         },
 		{
           title: "Shrimp",
@@ -1849,43 +1972,154 @@
       "Pokémon": [
         {
           title: "Pikachu",
-          price: "₱35",
-          symbols: ["✦"],
-          desc: "Character by Nintendo • cute right?",
-		  scale: 0.95,
+          symbols: [],
           img: "images/pokemon/pikachu1.png",
 		  variants: [
+			{ name: "Articulated Pikachu Tail", 
+			  color: "#9d5b3e", 
+			  price: "₱75",
+			  img: "images/pokemon/pikachu3.gif", 
+			  desc: "Animated for fun only, the tail is articulated and detached from body • large sized",
+			  scale: 1.1,
+			  colorsUsed: "H7(#000000) • A4(#FFE953) • A6(#FDAD49) • G7(#9D5B3E) • H2(#FFFFFF)"
+			},
             { name: "Sleepy Pikachu", 
 			  color: "#F6D02F", 
+			  price: "₱25",
 			  img: "images/pokemon/pikachu1.png", 
+			  desc: " Japanese scientists named a newly discovered retinal protein pikachurin in 2008 after Pikachu's fast electrical moves • small sized",
+			  scale: 0.85,
 			  colorsUsed: "A4 (#FFE953) • F2(#FC3D46) • G7(#9d5b3) • H7(#000000)"
 			},
             { name: "Chonkachu", 
 			  color: "#F4B524",
+			  price: "₱25",
 			  img: "images/pokemon/pikachu2.png",
+			  desc: "Raichu was originally supposed to evolve into a third, fierce tiger-like Pokémon named Gorochu • small sized",
+			  scale: 0.85,
 			  colorsUsed: "A4 (#FFE953) • F2(#FC3D46) • G7(#9d5b3) • H7(#000000)"
 			}
           ]
         },
-        {
-          title: "Rowlette",
+		{
+          title: "Mimikyu",
+          price: "₱35",
+          symbols: [],
+          desc: "Its jagged lightning-bolt tail is just a wooden stick it carries around to complete the Pikachu look • small sized",
+		  scale: 0.83,
+          img: "images/pokemon/mimikyu1.png",
+		  colorsUsed: "H7(#000000) • G17(#78524B) • G14(#8D614C) • M5(#D0CCAA) • A14(#FD543D)"
+        },
+		{
+          title: "Applin",
           price: "₱25",
           symbols: [],
-          desc: "staring into the void • small sized",
-		  scale: 0.78,
+          desc: "Its two green eyestalks poke out of the top of the apple to look like leaves, fooling hungry bird Pokémon into thinking it's just ordinary fruit • small sized",
+		  scale: 0.80,
+          img: "images/pokemon/applin.png",
+		  colorsUsed: "F2(#FC3D46) • F5(#D80127) • H7(#000000) • G5(#ED9435) • A3(#FEFF8B) • B17(#9EB33E)"
+        },
+        {
+          title: "Rowlet",
+          price: "₱25",
+          symbols: [],
+          desc: "The two green leaves on its chest are naturally arranged to look like a dapper little bowtie • small sized",
+		  scale: 0.70,
           img: "images/pokemon/rowlette.png",
 		  colorsUsed: "G7(#000000) • H5(#474747) • H4(#868686) • H2(#FFFFFF) • G9(#E6B483) • G13(#B7714A) • B5(#46CA52) • B3(#A6F5A1) • A7(#ff7c2)"
         }
       ],
 	  "Sanrio": [
-        {
+		{
           title: "Pompompurin",
-          price: "₱25",
           symbols: [],
-          desc: "Crying chud • medium sized",
-		  scale: 0.88,
-          img: "images/sanrio/pompom1.png",
-        }
+		  variants: [
+		    { name: "Tiny Pompompurin",
+			  color: "#FEFF8B",
+			  img: "images/sanrio/pompom2.png",
+			  price: "₱15",
+			  desc: "His favorite hobby is sneaking around and hiding one shoe from each pair belonging to his human owners • small sized",
+			  scale: 0.90,
+			  colorsUsed: "G5(#ED9435) • A3(#FEFF8B) • G8(#592A21) • G7(#9D5B3E) • H5(#474747)"
+			},
+			{ name: "Crying Pompompurin",
+			  color: "#592A21",
+			  img: "images/sanrio/pompom1.png",
+			  price: "₱25",
+			  desc: "According to his official Sanrio profile, he is five big puddings tall and weighs as much as one watermelon. • small sized",
+			  scale: 0.85
+			},
+		  ]
+        },
+		{
+		  title: "Cinamaroll",
+          symbols: [],
+		  variants: [
+		    { name: "Tiny Cinamaroll",
+			  color: "#CDE8FF",
+			  img: "images/sanrio/cinamaroll1.png",
+			  price: "₱15",
+			  desc: "Despite his long ears, Cinnamoroll is officially a chubby white male puppy who uses his floppy ears to fly through the sky. • small sized",
+			  colorsUsed: "C6(#50AAF0) • C13(#CDE8FF) • H2(#FFFFFF) • E2(#FECDDF)"
+			},
+		  ]
+		},
+		{
+		  title: "Hello Kitty",
+          symbols: [],
+		  variants: [
+		    { name: "Tiny Hello Kity",
+			  color: "#D80127",
+			  img: "images/sanrio/hellokitty1.png",
+			  price: "₱15",
+			  desc: "Her real name is Kitty White, inspired by Alice's kitten in Lewis Carroll's Through the Looking-Glass • small sized",
+			  scale: 0.85,
+			  colorsUsed: "C13(#CDE8FF) • H5(#474747) • E2(#FECDDF) • A4(#FFE953) • F5(#D80127) • F7(#971937) • H2(#FFFFFF)"
+			},
+		  ]
+		},
+		{
+		  title: "Kuromi",
+          symbols: [],
+		  variants: [
+		    { name: "Tiny Kuromi",
+			  color: "#6E399A",
+			  img: "images/sanrio/kuromi1.png",
+			  price: "₱15",
+			  desc: "The pink skull on the front of her black jester hat changes its facial expression to match Kuromi's mood • small sized",
+			  scale: 0.85,
+			  colorsUsed: "D7(#6E399A) • A4(#FFE953) • E2(#FECDDF) • E3(#FFB7E7) • D6(#AC7BDE)"
+			},
+		  ]
+		},
+		{
+		  title: "Melody",
+          symbols: [],
+		  variants: [
+		    { name: "Tiny Melody",
+			  color: "#F551A2",
+			  img: "images/sanrio/mymelody1.png",
+			  price: "₱15",
+			  desc: "She debuted in 1975 as Sanrio's bunny version of Little Red Riding Hood, originally wearing a red hood before switching to her iconic pink one • small sized",
+			  scale: 0.75,
+			  colorsUsed: "E5(#F551A2) • E3(#FFB7E7) • E2(#FECDDF) • H2(#FFFFFF) • A4(#FFE953)"
+			},
+		  ]
+		},
+		{
+		  title: "Pochaco",
+          symbols: [],
+		  variants: [
+		    { name: "Tiny Pochaco",
+			  color: "#474747",
+			  img: "images/sanrio/pochaco1.png",
+			  price: "₱15",
+			  desc: "His name comes from the Japanese word pocha-pocha, which means chubby • small sized",
+			  scale: 0.90,
+			  colorsUsed: "C13(#CDE8FF) • H2(#FFFFFF) • H5(#474747) • E2(#FECDDF)"
+			},
+		  ]
+		},
       ],
 	  "Matching": [
         {
@@ -1972,15 +2206,44 @@
 			  img: "images/matching/bear1.png", 
 			  colorsUsed: "M9(#A58767) > G1(#FFE2CE) > H2(#FFFFFF) > F14(#FFA9AD)",
 			},
-            { name: "Briwn-coat Bear", 
+            { name: "Brown-coat Bear", 
 			  price: "₱40",
 			  bundleGroup: "bear_duo",
 			  color: "#b7714a", 
 			  img: "images/matching/bear2.png", 
 			  colorsUsed: "G7(#9D5B3E) > G9(#E6B483) > F14(#FFA9AD) > G13(#B7714A)",
 			},
+		  ]
+		},
+		{
+          title: "Brachiosaurus",
+          price: "₱60",
+          symbols: ["*"],
+          desc: "Animated only for fun, keychains are static• Purchase 1 by 1 or buy the duo bundle• small-medium sized",
+		  variants: [
+			{ name: "Brachio-bundle", 
+			  color: "#ffa9ad", 
+			  img: "images/matching/brachio_bundle.gif", 
+			  scale: 1.3,
+			},
+            { name: "Brachiosaurus Green", 
+			  price: "₱40",
+			  bundleGroup: "brachio_bundle",
+			  color: "#a6f5a1", 
+			  img: "images/matching/brachio1.png", 
+			  scale: 0.98,
+			  colorsUsed: "H7(#000000) • B3(#A6F5A1) • B5(#46CA52) • F14(#FFA9AD)",
+			},
+            { name: "Brachiosaurus Chartreuse", 
+			  price: "₱40",
+			  bundleGroup: "brachio_bundle",
+			  color: "#e6ee49", 
+			  img: "images/matching/brachio2.png", 
+			  scale: 0.98,
+			  colorsUsed: "H7(#000000) • B17(#9EB33E) • B18(#E6EE49) • F14(#FFA9AD)",
+			},
           ]
-        }
+        },
       ],
 	  "Flowers": [
         {
@@ -1993,6 +2256,37 @@
 			  color: "#ffffff", 
 			  img: "images/flowers/daisy1.png", 
 			  colorsUsed: "H7(#000000) • D16(#E3E1EE) • M12(#644749) • F13(#DD422F) • A14(#FD543D) • A4(#FFE953) • C13(#CDE8FF) • H2(#FFFFFF)",
+			  scale: 0.88,
+			},
+          ]
+        }
+      ],
+	  "Dinosaur": [
+	    {
+		  title: "Brachiosaurus",
+		  price: "₱40",
+	  	  symbols: ["*"],
+		  desc: "Its chisel-like teeth were only good for stripping leaves, so it swallowed hundreds of pounds of plants whole every day • small-medium sized",
+		  scale: 0.92,
+		  img: "images/dinosaur/brachio.png",
+		  colorsUsed: "H7(#000000) • B3(#A6F5A1) • B5(#46CA52) • F14(#FFA9AD)",
+        },
+        {
+          title: "Tyranosaurus Rex",
+          price: "₱40",
+          symbols: ["*"],
+          desc: "Contrary to the Jurassic Park myth, T. rex had forward-facing eyes with sharper vision than a modern hawk or eagle • small-medium sized",
+		  variants: [
+		    { name: "Cyan T-rex", 
+			  color: "#a0e2fb", 
+			  img: "images/dinosaur/trex1.png", 
+			  colorsUsed: "H6(#2F2B2F) • C3(#A0E2FB) • C11(#03B9B9) • C10(#3EBCE2) • A3(#FEFF8B)",
+			  scale: 0.88,
+			},
+			{ name: "Green T-rex", 
+			  color: "#a6f5a1", 
+			  img: "images/dinosaur/trex2.png", 
+			  colorsUsed: "H6(#2F2B2F) • A3(#FEFF8B) • B3(#A6F5A1) • B5(#46CA52) • B10(#01803D)",
 			  scale: 0.88,
 			},
           ]
@@ -2580,6 +2874,7 @@
     let currentIndex = 0;
     let currentVariantIdx = 0;
 	let currentSubCategory = null;
+	let currentAccessoryIdx = 0;
 
   function getActiveItems() {
    const catData = catalog[currentCategory];
@@ -2662,6 +2957,12 @@
       },
 	  bear_duo: {
         label: "Bear Duo",
+        requiredQty: 2,
+        bundlePrice: 60,
+        uniqueOnly: true
+      },
+	  brachio_bundle: {
+        label: "Brachio-bundle",
         requiredQty: 2,
         bundlePrice: 60,
         uniqueOnly: true
@@ -2751,14 +3052,52 @@
           badgesBar.appendChild(badge);
         });
       }
+      const accBar = document.getElementById('item-accessories');
+      const accLabel = document.getElementById('item-acc-label');
+      const activeAccList = (activeVariant && Array.isArray(activeVariant.accessories))
+        ? activeVariant.accessories
+        : (Array.isArray(item.accessories) ? item.accessories : []);
 
+      let selectedAcc = null;
+      if (accBar && accLabel) {
+        accBar.innerHTML = '';
+        accLabel.textContent = '';
+        if (activeAccList.length > 0) {
+          if (currentAccessoryIdx >= activeAccList.length) currentAccessoryIdx = 0;
+          selectedAcc = activeAccList[currentAccessoryIdx];
+          activeAccList.forEach((acc, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `acc-pill ${idx === currentAccessoryIdx ? 'active' : ''}`;
+            btn.title = acc.price > 0 ? `${acc.name} (+₱${acc.price})` : acc.name;
+            btn.innerHTML = `<img src="${acc.img}" alt="${acc.name}" />`;
+            btn.onclick = () => {
+              currentAccessoryIdx = idx;
+              renderItem();
+              btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            };
+            accBar.appendChild(btn);
+          });
+          if (selectedAcc && selectedAcc.name !== "No Charm") {
+            accLabel.textContent = selectedAcc.price > 0
+              ? `${selectedAcc.name} (+₱${selectedAcc.price})`
+              : selectedAcc.name;
+          }
+        } else {
+          currentAccessoryIdx = 0;
+        }
+      }
+
+      const displayMainImg = (selectedAcc && selectedAcc.name !== "No Charm" && selectedAcc.previewImg)
+        ? selectedAcc.previewImg
+        : activeImg;
       const itemScale = (activeVariant && activeVariant.scale) || item.scale || 1;
 	   itemImg.style.setProperty('--item-scale', itemScale);
 	   itemImg.style.opacity = 0;
 	   itemImg.style.transform = `scale(${itemScale * 0.96})`;
 
 	   setTimeout(() => {
-		 itemImg.src = activeImg;
+		 itemImg.src = displayMainImg;
 		 itemImg.alt = item.title;
 			const isPC = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 			const activeVariantObj = (item.variants && item.variants.length > 0) ? item.variants[currentVariantIdx] : null;
@@ -2772,10 +3111,11 @@
 		 itemImg.style.transform = `scale(${itemScale})`;
 	   }, 120);
 
-
       itemTitle.textContent = item.title;
 	  const activeVariantPrice = (item.variants && item.variants.length > 0 && item.variants[currentVariantIdx].price) || item.price;
-      itemPrice.textContent = activeVariantPrice;
+      const basePriceNum = parseInt(String(activeVariantPrice).replace(/[^\d]/g, ''), 10) || 0;
+      const accExtra = (selectedAcc && selectedAcc.price) ? selectedAcc.price : 0;
+      itemPrice.textContent = `₱${(basePriceNum + accExtra).toLocaleString()}`;
 	  let variantPrefix = '';
       if (item.variants && item.variants.length > 0) {
         const activeVariant = item.variants[currentVariantIdx];
@@ -2879,12 +3219,26 @@
 
     const bundleSelectedTypes = {};
 
-    function setItemType(idx, chosenType) {
+	function setItemType(idx, chosenType) {
       if (!cart[idx]) return;
       cart[idx].selectedType = chosenType;
       renderCart();
     }
 
+    function duplicateCartItemWithType(idx) {
+      const orig = cart[idx];
+      if (!orig) return;
+      const allowed = Array.isArray(orig.types) && orig.types.length > 0 ? orig.types : ["Keychain", "Pin", "Magnet"];
+      const usedTypes = cart.filter(e => e.fullLabel === orig.fullLabel).map(e => e.selectedType);
+      const nextType = allowed.find(t => !usedTypes.includes(t)) || allowed[0];
+      cart.splice(idx + 1, 0, {
+        ...orig,
+        qty: 1,
+        selectedType: nextType,
+        customNote: ''
+      });
+      renderCart();
+    }
     function setBundleType(groupKey, chosenType) {
       bundleSelectedTypes[groupKey] = chosenType;
       cart.forEach((entry) => {
@@ -2897,7 +3251,19 @@
       });
       renderCart();
     }
+    let customNoteChecked = false;
 
+    function toggleCustomNotes(isChecked) {
+      customNoteChecked = isChecked;
+      renderCart();
+    }
+
+    function updateItemCustomNote(cartIdx, val) {
+      if (cart[cartIdx]) {
+        cart[cartIdx].customNote = val;
+        localStorage.setItem('mj_shop_cart', JSON.stringify(cart));
+      }
+    }
     function renderCart() {
       localStorage.setItem('mj_shop_cart', JSON.stringify(cart));
       const cartCount = document.getElementById('cart-count');
@@ -2908,10 +3274,12 @@
       const totalQty = cart.reduce((sum, entry) => sum + (entry.qty || 1), 0);
       cartCount.textContent = totalQty;
 
-      if (cart.length === 0) {
+	  if (cart.length === 0) {
         cartList.innerHTML = '<div class="cart-empty">No items selected yet.</div>';
         cartTotal.textContent = '₱0';
         checkoutBtn.disabled = true;
+        const noteSec = document.getElementById('custom-note-section');
+        if (noteSec) noteSec.style.display = 'none';
         return;
       }
 
@@ -2937,7 +3305,7 @@
         entry.selectedType = currentType;
 
         const isBundled = entry.bundleGroup && activeBundleGroups.has(entry.bundleGroup);
-        const typeButtonsHtml = isBundled
+		const typeButtonsHtml = isBundled
           ? `<div style="font-size: 0.7rem; color: #15803d; font-weight: 600; margin-top: 4px;">Included in bundle (${currentType})</div>`
           : `<div class="cart-type-row">
               ${allowedTypes.map((t) => `
@@ -2945,6 +3313,13 @@
                   class="cart-type-btn ${currentType === t ? 'active' : ''} ${allowedTypes.length === 1 ? 'locked' : ''}"
                   onclick="event.stopPropagation(); setItemType(${idx}, '${t}')">${t}</button>
               `).join('')}
+              ${allowedTypes.length > 1 ? `
+                <button type="button"
+                  class="cart-type-btn"
+                  title="Add another of this design as a different type"
+                  style="border-style:dashed; color:var(--text-muted);"
+                  onclick="event.stopPropagation(); duplicateCartItemWithType(${idx})">+ Type</button>
+              ` : ''}
             </div>`;
 
         return `
@@ -3003,6 +3378,42 @@
 
       cartList.innerHTML = itemsHtml + dealsHtml;
       cartTotal.textContent = `₱${finalTotal.toLocaleString()}`;
+	  const noteSection = document.getElementById('custom-note-section');
+      const noteToggle = document.getElementById('custom-note-toggle');
+      const noteFields = document.getElementById('custom-note-fields');
+      const customizableItems = cart
+        .map((entry, idx) => ({ entry, idx }))
+        .filter(({ entry }) => Array.isArray(entry.symbols) && entry.symbols.includes('*'));
+
+      if (noteSection && noteToggle && noteFields) {
+        if (customizableItems.length === 0) {
+          noteSection.style.display = 'none';
+        } else {
+          noteSection.style.display = 'flex';
+          noteToggle.checked = customNoteChecked;
+          if (customNoteChecked) {
+            noteFields.style.display = 'flex';
+            noteFields.innerHTML = customizableItems.map(({ entry, idx }, numIdx) => {
+              const itemLabel = `${entry.title}${entry.sub ? ` (${entry.sub})` : ''}`;
+              const safeVal = (entry.customNote || '').replace(/"/g, '&quot;');
+              return `
+                <div style="display:flex; flex-direction:column; gap:3px;">
+                  <span style="font-size:0.7rem; font-weight:700; color:var(--text-main);">${numIdx + 1}. ${itemLabel}</span>
+                  <input type="text"
+                    value="${safeVal}"
+                    placeholder="e.g. Pink body, white fins"
+                    onclick="event.stopPropagation()"
+                    oninput="updateItemCustomNote(${idx}, this.value)"
+                    style="width:100%; font-family:inherit; font-size:0.72rem; padding:5px 8px; border:1px solid var(--border-light); border-radius:8px; outline:none;" />
+                </div>
+              `;
+            }).join('');
+          } else {
+            noteFields.style.display = 'none';
+            noteFields.innerHTML = '';
+          }
+        }
+      }
     }
 
     chooseBtn.onclick = () => {
@@ -3021,9 +3432,15 @@
       const activeTypes = (activeVar && Array.isArray(activeVar.types) && activeVar.types.length > 0)
         ? activeVar.types
         : (Array.isArray(item.types) && item.types.length > 0 ? item.types : ["Keychain", "Pin", "Magnet"]);
-      const fullLabel = `${currentCategory} - ${item.title}${variantName ? ` (${variantName})` : ''}`;
-      const numPrice = parseInt(String(activePriceStr).replace(/[^\d]/g, ''), 10) || 0;
-
+      const activeAccList = (activeVar && Array.isArray(activeVar.accessories))
+        ? activeVar.accessories
+        : (Array.isArray(item.accessories) ? item.accessories : []);
+      const chosenAcc = (activeAccList.length > 0 && activeAccList[currentAccessoryIdx] && activeAccList[currentAccessoryIdx].name !== "No Charm")
+        ? activeAccList[currentAccessoryIdx]
+        : null;
+      const accTag = chosenAcc ? ` + ${chosenAcc.name}` : '';
+      const fullLabel = `${currentCategory} - ${item.title}${variantName ? ` (${variantName})` : ''}${accTag}`;
+      const numPrice = (parseInt(String(activePriceStr).replace(/[^\d]/g, ''), 10) || 0) + (chosenAcc ? chosenAcc.price : 0);
       const existingIdx = cart.findIndex((entry) => entry.fullLabel === fullLabel);
       if (existingIdx !== -1) {
         cart[existingIdx].qty = (cart[existingIdx].qty || 1) + 1;
@@ -3083,9 +3500,22 @@
       });
 
       const orderSummary = lines.join('\n');
-      const totalFormatted = `₱${finalTotal.toLocaleString()}`;
+	  let customNoteText = 'None';
+      if (customNoteChecked) {
+        const filledNotes = cart
+          .filter((entry) => Array.isArray(entry.symbols) && entry.symbols.includes('*') && (entry.customNote || '').trim() !== '')
+          .map((entry, i) => {
+            const itemLabel = `${entry.title}${entry.sub ? ` (${entry.sub})` : ''}`;
+            return `${i + 1}. ${itemLabel}: ${entry.customNote.trim()}`;
+          });
+        if (filledNotes.length > 0) {
+          customNoteText = `Note:\n${filledNotes.join('\n')}`;
+        }
+      }
 
-      const finalUrl = `${GOOGLE_FORM_URL}?usp=pp_url&entry.1156170904=${encodeURIComponent(orderSummary)}&entry.45001993=${encodeURIComponent(totalFormatted)}`;
+      const totalFormatted = `₱${finalTotal.toLocaleString()}`;
+      const finalUrl = `${GOOGLE_FORM_URL}?usp=pp_url&entry.427689778=${encodeURIComponent(customNoteText)}&entry.1156170904=${encodeURIComponent(orderSummary)}&entry.45001993=${encodeURIComponent(totalFormatted)}`;
+      window.open(finalUrl, '_blank');
 
       window.open(finalUrl, '_blank');
     };
@@ -3152,7 +3582,15 @@
         }
       }, { passive: false });
     }
-
+    const accBarEl = document.getElementById('item-accessories');
+    if (accBarEl) {
+      accBarEl.addEventListener('wheel', (e) => {
+        if (e.deltaY !== 0) {
+          e.preventDefault();
+          accBarEl.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    }
     variantsBar.addEventListener('wheel', (e) => {
       const item = getActiveItems()[currentIndex];
       if (!item.variants || item.variants.length <= 1) return;
