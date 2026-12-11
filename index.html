@@ -830,6 +830,90 @@
 	.image-frame img[title] {
       pointer-events: auto;
     }
+	    /* Floating Vertical Chain Order Preview inside .image-frame */
+    .chain-stack-preview {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 6px 5px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      max-height: 92%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      pointer-events: auto;
+      z-index: 5;
+    }
+    .chain-stack-preview::-webkit-scrollbar {
+      display: none;
+    }
+    .chain-stack-preview.visible {
+      display: flex;
+    }
+    .chain-slot {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-light);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: fadeDown 0.18s ease forwards;
+    }
+    .chain-slot img {
+      width: 24px !important;
+      height: 24px !important;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .chain-slot-num {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 0.56rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chain-link-dot {
+      width: 2px;
+      height: 5px;
+      background: #cbd5e1;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .chain-stack-preview {
+        right: 2px;
+        padding: 4px;
+        border-radius: 11px;
+      }
+      .chain-slot {
+        width: 28px;
+        height: 28px;
+      }
+      .chain-slot img {
+        width: 20px !important;
+        height: 20px !important;
+      }
+    }
 
     /* Item Metadata & Action */
     .item-info {
@@ -878,6 +962,7 @@
       display: none;
     }
 	.acc-pill {
+      position: relative;
       width: 46px;
       height: 46px;
       border-radius: 10px;
@@ -891,7 +976,7 @@
       flex-shrink: 0;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    .accessories-bar:has(.acc-pill.active) .acc-pill:not(.active) {
+    .accessories-bar:has(.acc-pill.active) .acc-pill:not(.active):not(.viewing) {
       transform: scale(0.88);
       opacity: 0.72;
     }
@@ -911,9 +996,31 @@
     .acc-pill.active {
       background: #fef9c3;
       border-color: var(--accent-yellow);
-      transform: scale(1.16) !important;
+      transform: scale(1.14) !important;
       opacity: 1 !important;
       box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    }
+    .acc-pill.viewing:not(.active) {
+      border-color: var(--text-main);
+      opacity: 1 !important;
+    }
+    .acc-order-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
     }
     .acc-selected-label {
       font-size: 0.72rem;
@@ -921,9 +1028,108 @@
       color: var(--text-muted);
       min-height: 15px;
       margin-bottom: 2px;
+      max-width: 310px;
+      line-height: 1.35;
     }
     .acc-selected-label:empty {
       display: none;
+    }
+	.acc-pill {
+      position: relative;
+    }
+    .acc-order-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .chain-stack-preview {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 6px 5px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      max-height: 92%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      z-index: 5;
+    }
+    .chain-stack-preview::-webkit-scrollbar {
+      display: none;
+    }
+    .chain-stack-preview.visible {
+      display: flex;
+    }
+    .chain-slot {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-light);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .chain-slot img {
+      width: 24px !important;
+      height: 24px !important;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .chain-slot-num {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 0.56rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chain-link-dot {
+      width: 2px;
+      height: 5px;
+      background: #cbd5e1;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .image-frame .acc-overlay-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .badge-pill {
       display: inline-flex;
@@ -958,6 +1164,21 @@
       line-height: 1.5;
       margin-bottom: 12px;
     }
+	.desc-more-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin-left: 2px;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .desc-more-btn:hover {
+      opacity: 0.75;
+    }
 
     .choose-btn {
       width: 100%;
@@ -991,20 +1212,21 @@
     }
     /* Interactive Step-by-Step Tutorial */
     .tut-prompt-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 10, 10, 0.45);
-      backdrop-filter: blur(2px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .tut-prompt-backdrop.active {
-      display: flex;
-    }
+	  position: fixed;
+	  inset: 0;
+	  background: rgba(10, 10, 10, 0.45);
+	  backdrop-filter: blur(2px);
+	  z-index: 300;
+	  display: none;
+	  align-items: center;
+	  justify-content: center;
+	  padding: 20px;
+	  pointer-events: auto !important;
+	}
+	.tut-prompt-backdrop.active {
+	  display: flex;
+	  pointer-events: auto !important;
+	}
 
     .tut-prompt-box {
       background: #ffffff;
@@ -1074,7 +1296,13 @@
     .tut-btn-no:hover {
       background: var(--accent-yellow-hover);
     }
-
+	body.tut-scroll-locked,
+    html:has(body.tut-scroll-locked) {
+      overflow: hidden !important;
+      height: 100vh !important;
+      overscroll-behavior: none !important;
+      touch-action: none !important;
+    }
     /* Full-Screen Click Blocker During Tutorial */
     .tut-blocker {
       position: fixed;
@@ -1676,7 +1904,7 @@
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q" onclick="toggleFaqItem(this)">How does the pricing work?</button>
-              <div class="faq-a">Some colors are difficult to purchase, so the price is based off of the uniqueness of the color + the amount of beads that is ot be used for the keychain/magnet/pin.</div>
+              <div class="faq-a">Some colors are difficult to purchase, so the price is based off of the uniqueness of the color + the amount of beads that is to be used for the keychain/magnet/pin.</div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q" onclick="toggleFaqItem(this)">Can I costumize colors?</button>
@@ -1789,6 +2017,7 @@
 
       <div class="image-frame">
         <img id="item-img" src="" alt="Item preview" />
+		<div class="chain-stack-preview" id="item-chain-stack"></div>
       </div>
 
       <button class="chevron-btn" id="next-btn" aria-label="Next item">
@@ -1810,16 +2039,17 @@
     <button class="choose-btn" id="choose-btn">Add to Cart</button>
   </div>
   <!-- Starting Prompt: Skip Tutorial? -->
+    <!-- Starting Prompt: Mandatory First-Open Welcome -->
   <div class="tut-prompt-backdrop" id="tut-prompt">
-    <div class="tut-prompt-box">
-      <div class="tut-prompt-title">Tutorial</div>
-      <p class="tut-prompt-text">Do you want to skip the tutorial?</p>
-      <div class="tut-prompt-actions">
-        <button type="button" class="tut-btn-yes" id="tut-yes-skip">Yes</button>
-        <button type="button" class="tut-btn-no" id="tut-no-start">No</button>
-      </div>
+  <div class="tut-prompt-box">
+    <div class="tut-prompt-title">Shop at MJ!</div>
+    <p class="tut-prompt-text">to ensure a rich user experience, you are required to read through a tutorial, it'll only take a minute.</p>
+    <div class="tut-prompt-actions">
+      <button type="button" class="tut-btn-no" id="tut-no-start" onclick="beginMandatoryTutorial()">Start</button>
     </div>
   </div>
+</div>
+
 
   <!-- Click Shield + Rectangular Outline + Pointer Line + Dialogue Box -->
   <div class="tut-blocker" id="tut-blocker"></div>
@@ -2027,6 +2257,15 @@
 		  scale: 0.70,
           img: "images/pokemon/rowlette.png",
 		  colorsUsed: "G7(#000000) • H5(#474747) • H4(#868686) • H2(#FFFFFF) • G9(#E6B483) • G13(#B7714A) • B5(#46CA52) • B3(#A6F5A1) • A7(#ff7c2)"
+        },
+		{
+          title: "Mudkip",
+          price: "₱30",
+          symbols: [],
+          desc: "Mudkip uses its head fin like radar and can still crush huge boulders • small sized",
+		  scale: 0.75,
+          img: "images/pokemon/mudkip1.png",
+		  colorsUsed: "C8(#1054C0) • C7(#3677D2) • C5(#01ACEB) • C3(#A0E2FB) • C2(#A9F9FC) • A6(#FDAD49) • A7(#FF7C2F) • H2(#FFFFFF)"
         }
       ],
 	  "Sanrio": [
@@ -2089,6 +2328,41 @@
 			  desc: "The pink skull on the front of her black jester hat changes its facial expression to match Kuromi's mood • small sized",
 			  scale: 0.85,
 			  colorsUsed: "D7(#6E399A) • A4(#FFE953) • E2(#FECDDF) • E3(#FFB7E7) • D6(#AC7BDE)"
+			},
+			{ name: "Kuromi Accesorize",
+			  color: "#d8c5ee",
+			  img: "images/sanrio/kuromi2.png",
+			  price: "₱40",
+			  desc: "Despite her edgy punk-rock appearance, Kuromi is actually a huge romantic who loves writing in her diary and reading romance novels • small sized",
+			  scale: 1.1,
+			  colorsUsed: "D7(#6E399A) • D6(#AC7BDE) • D9(#D8C5EE) • E3(#FFB7E7) • H2(#FFFFFF)",
+			  accessories: [
+			    {
+				  name: "Star1 Charm",
+				  price: 5,
+				  img: "images/accessories/kuromi2/1.png",
+				},
+				{
+				  name: "Star2 Charm",
+				  price: 5,
+				  img: "images/accessories/kuromi2/2.png",
+				},
+				{
+				  name: "Star3 Charm",
+				  price: 10,
+				  img: "images/accessories/kuromi2/3.png",
+				},
+				{
+				  name: "Bow Charm",
+				  price: 15,
+				  img: "images/accessories/kuromi2/4.png",
+				},
+				{
+				  name: "Skull Charm",
+				  price: 10,
+				  img: "images/accessories/kuromi2/5.png",
+				},
+			  ]
 			},
 		  ]
 		},
@@ -2257,6 +2531,21 @@
 			  img: "images/flowers/daisy1.png", 
 			  colorsUsed: "H7(#000000) • D16(#E3E1EE) • M12(#644749) • F13(#DD422F) • A14(#FD543D) • A4(#FFE953) • C13(#CDE8FF) • H2(#FFFFFF)",
 			  scale: 0.88,
+			},
+          ]
+        }
+      ],
+	  "Genshin Impact": [
+        {
+          title: "Wanderer",
+          price: "₱75",
+          symbols: [],
+          desc: "Animated to demonstrate the detachment only • Most suitable as a keychain but be informed that it is quite big, close to the size of a standard palm • large-XL sized",
+		  variants: [
+			{ name: "Wanderer with dangling charms", 
+			  color: "#2f54af", 
+			  img: "images/genshin/wanderer.gif", 
+			  colorsUsed: "H7(#000000) • D15(#2F1F90) • D3(#2F54AF) • H2(#FFFFFF) • G1(#FFE2CE) • G9(#E6B483) • G13(#B7714A) • G17(#78524B) • G2(#FFC4AA) • C2(#A9F9FC) • C10(#3EBCE2) • C11(#03B9B9) • D7(#6E399A) • D6(#AC7BDE)",
 			},
           ]
         }
@@ -2636,7 +2925,6 @@
 		   "Blue Lock": [
 			{
             title: "Michael Kaiser",
-            price: "₱85",
             symbols: [],
             desc: "He has a secret fear of milk because of his abusive childhood •  small sized",
             variants: [
@@ -2655,9 +2943,172 @@
 				colorsUsed: "M6(#B0A782) • M9(#A58767) • M5(#D0CCAA) • H7(#000000) • A3(#FEFF8B) • C13(#CDE8FF) • C6(#50AAF0) • C3(#A0E2FB) • D11(#A296C5) • C7(#3677D2) • D3(#2F54AF) • G1(#FFE2CE) • G2(#ffc4aa) • F14(#ffa9ad) • F5(#D80127) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • F7(#971937)",
 			  },
 			 ],
+			},
+			],
+			"Toilet Bound Hanako-kun": [
+			{
+            title: "Yashiro Nene",
+            symbols: [],
+            variants: [
+			  { name: "Chibi Yashiro",
+			  price: "₱30",
+				color: "#f8c7c9",
+				img: "images/anime/tbhk/yashiro1.png",
+				desc: "Nene Yashiro owns a pet Djungarian hamster named Black Canyon in the original manga • small sized",
+				scale: 0.85,
+				colorsUsed: "H7(#000000) • H6(#474747) • E15(#F8C7C9) • F9(#E0677A) • F7(#971937) • B20(#C2F0CC) • H2(#FFFFFF) • G2(#ffc4aa) • F14(#ffa9ad)",
+			  },
+			 ],
             },
 		   ],
 	    },
+	  "Cartoons": {
+		"Spongebob": [
+		{
+		  title: "Spongebob",
+		  price: "₱25",
+		  symbols: ["꩜"],
+		  desc: "Who lives in a pineapple under the sea? • small sized",
+			variants: [
+			{ name: "Chibi Spongebob",
+			  color: "#FFE953",
+			  img: "images/spongebob/sponge1.png",
+			  scale: 0.75,
+			  price: "₱25",
+			  symbols: ["@"],
+			  bundleGroup: "chibi_spongebob_set",			 
+			  colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • G7(#9D5B3E ) • G8(#592A21) • F5(#D80127) • E3(#FFB7E7) • A3(#feff8)",
+		    },
+		    { name: "Flabbergasted Spongebob",
+			  color: "#9D5B3E",
+			  img: "images/spongebob/sponge2.png",
+			  scale: 1.12,
+			  price: "₱65",
+			  symbols: [],		 
+			  colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • F5(#D80127) • D16(#E3E1EE) • G7(#9D5B3E ) • B17(#9EB33E) • F7(#971937) • F3(#EE4E3E) • F1(#FD957B)",
+		    },
+		    { name: "In-awe Spongebob",
+			  color: "#fdad49",
+		 	  img: "images/spongebob/sponge3.png",
+			  price: "₱40",
+			  symbols: [],		 
+			  colorsUsed: "H7(#000000) • H6(#2F2B2F) • H2(#2F2B2F) • D15(#2F1F90) • A4(##FFE953) • A6(#FDAD49) • F5(#D80127) • E6(#F13D74) E2(#FECDDF) • D16(#E3E1EE)",
+		    },
+		   ]
+		},
+		{
+		   title: "Patrick",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   bundleGroup: "chibi_spongebob_set",
+		   desc: "Who lives in a... rock? • small sized",
+		   img: "images/spongebob/patrick1.png",
+		   scale: 0.85,
+		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • E2(#FECDDF) • E3(#ffb7e7) • B14(#ABE84F) • D6(#AC7BDE) • D11(#A296C5)",
+		},
+		{
+		   title: "Squidward",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   bundleGroup: "chibi_spongebob_set",
+		   desc: "If i play the clarinet • small sized",
+		   img: "images/spongebob/squid1.png",
+		   scale: 0.85,
+		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • G8(#592A21) • A6(#FDAD49) • C3(#a0e2fb) • C5(#01ACEB)",
+		},
+		{
+		   title: "Gary",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   bundleGroup: "chibi_spongebob_set",
+		   desc: "Spongebob's beloved pet • small sized",
+		   img: "images/spongebob/gary.png",
+		   scale: 0.60,
+		   colorsUsed: "H7(#000000) • B18(#E6EE49) • C3(#A0E2FB) • E3(#FFB7E7) • D6(#AC7BDE) • F5(#D80127)",
+	  	},
+		{
+		   title: "Mr. Krabs",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   bundleGroup: "chibi_spongebob_set",
+		  desc: "I see a the spiting image of capitalism • small sized",
+		   img: "images/spongebob/krabs1.png",
+		   scale: 0.85,
+		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • D9(#d8c5ee) • D6(#AC7BDE) • D7(#6E399A) • A3(#FEFF8B)",
+		},
+		{
+		   title: "Sandy Cheeks",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   bundleGroup: "chibi_spongebob_set",
+		   desc: "Remember the episode where she turned into a fish • small sized",
+		   img: "images/spongebob/sandy.png",
+		   scale: 0.85,
+		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • H3(#B3B3B3) • C8(#1054C0) • F5(#D80127) • E2(#FECDDF) • E5(#E8649E) • D16(#E3E1EE) • G13(#B7714A) • G9(#E6B483)",
+		},
+		{
+		   title: "Plankton",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   bundleGroup: "chibi_spongebob_set",
+		   desc: "THE KRABBY PATTIE FORMULA!! • small sized",
+		   img: "images/spongebob/plankton.png",
+		   scale: 0.68,
+		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • A3(#feff8) • B19(#25B88C) • B10(#95D3C2)",
+		},
+		{
+		   title: "Mrs. Puff",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   bundleGroup: "chibi_spongebob_set",
+		   desc: "Drivign Instructor • small sized",
+		   img: "images/spongebob/puff.png",
+		   scale: 0.85,
+		   colorsUsed: "H7(#000000) • A3(#feff8) • C8(#1054C0) • F4(#FC283C ) • H2(#FFFFFF) • G1(#FFE2CE) • F10(#A74D22) • A6(#FDAD49) • G9(#E6B483) • E3(#FFB7E7) • B19(#25B88C) • B10(#95D3C2)",
+		},
+		{
+		   title: "Pearl",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   bundleGroup: "chibi_spongebob_set",
+		   desc: "Mr. Krabs's Daughter • small sized",
+		   img: "images/spongebob/pearl.png",
+		   scale: 0.95,
+		   colorsUsed: "H7(#000000) • H3(#B3B3B3) • D16(#E3E1EE) • A4(#FFE953) • F5(#D80127) • C8(#1054C0) • E4(#F551A2) • E12(#ffb7e7)",
+		},
+	   ],
+	    "Adventure Time": [
+		 {
+		   title: "Finn Mertens",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   desc: "To my bestfriend! • small-sized",
+		   img: "images/cartoons/adventureTime/finn1.png",
+		   scale: 0.75,
+		   bundleGroup: "buddies",
+		   colorsUsed: "H7(#000000) • G1(#FFE2CE) • B5(#46CA52) • H2(#FFFFFF) • C5(#01ACEB) • C8(#1054C0)"
+		 },
+		 {
+		   title: "Jake the Dog",
+		   price: "₱25",
+		   symbols: ["꩜"],
+		   desc: "To my bestfriend! • small-sized",
+		   img: "images/cartoons/adventureTime/jake1.png",
+		   scale: 0.75,
+		   bundleGroup: "buddies",
+		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • G7(#9D5B3E) • A6(#FDAD49)"
+		 },
+		 {
+		   title: "Be More",
+		   price: "₱25",
+		   symbols: [],
+		   desc: "You guys should play Adventure Time Bloons • small-sized",
+		   img: "images/cartoons/adventureTime/bmo1.png",
+		   scale: 0.75,
+		   colorsUsed: "H7(#000000) • H5(#474747) • B10(#95D3C2) • B20(#C2F0CC) • A4(#FFE953) • F5(#D80127) • C5(#01ACEB) • B5(#46CA52) • C8(#1054C0)"
+		 },
+	   ],
+	  },
       "Fruits": [
         {
           title: "Tangerine",
@@ -2717,120 +3168,7 @@
 		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • H3(#B3B3B3) • H4(#868686) • C13(#cde8ff) • C6(#50AAF0) • E2(#FECDDF)",
         },
       ],
-      "Spongebob": [
-        {
-          title: "Spongebob",
-          price: "₱25",
-          symbols: ["꩜"],
-          desc: "Who lives in a pineapple under the sea? • small sized",
-		  variants: [
-		   { name: "Chibi Spongebob",
-			 color: "#FFE953",
-			 img: "images/spongebob/sponge1.png",
-			 scale: 0.75,
-			 price: "₱25",
-			 symbols: ["@"],
-			 bundleGroup: "chibi_spongebob_set",			 
-			 colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • G7(#9D5B3E ) • G8(#592A21) • F5(#D80127) • E3(#FFB7E7) • A3(#feff8)",
-		   },
-		   { name: "Flabbergasted Spongebob",
-			 color: "#9D5B3E",
-			 img: "images/spongebob/sponge2.png",
-			 scale: 1.12,
-			 price: "₱65",
-			 symbols: [],		 
-			 colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • F5(#D80127) • D16(#E3E1EE) • G7(#9D5B3E ) • B17(#9EB33E) • F7(#971937) • F3(#EE4E3E) • F1(#FD957B)",
-		   },
-		   { name: "In-awe Spongebob",
-			 color: "#fdad49",
-			 img: "images/spongebob/sponge3.png",
-			 price: "₱40",
-			 symbols: [],		 
-			 colorsUsed: "H7(#000000) • H6(#2F2B2F) • H2(#2F2B2F) • D15(#2F1F90) • A4(##FFE953) • A6(#FDAD49) • F5(#D80127) • E6(#F13D74) E2(#FECDDF) • D16(#E3E1EE)",
-		   },
-		  ]
-        },
-		{
-          title: "Patrick",
-          price: "₱25",
-          symbols: ["꩜"],
-		  bundleGroup: "chibi_spongebob_set",
-          desc: "Who lives in a... rock? • small sized",
-          img: "images/spongebob/patrick1.png",
-		  scale: 0.85,
-		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • E2(#FECDDF) • E3(#ffb7e7) • B14(#ABE84F) • D6(#AC7BDE) • D11(#A296C5)",
-        },
-		{
-          title: "Squidward",
-          price: "₱25",
-          symbols: ["꩜"],
-		  bundleGroup: "chibi_spongebob_set",
-          desc: "If i play the clarinet • small sized",
-          img: "images/spongebob/squid1.png",
-		  scale: 0.85,
-		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • G8(#592A21) • A6(#FDAD49) • C3(#a0e2fb) • C5(#01ACEB)",
-        },
-		{
-          title: "Gary",
-          price: "₱25",
-          symbols: ["꩜"],
-		  bundleGroup: "chibi_spongebob_set",
-          desc: "Spongebob's beloved pet • small sized",
-          img: "images/spongebob/gary.png",
-		  scale: 0.60,
-		  colorsUsed: "H7(#000000) • B18(#E6EE49) • C3(#A0E2FB) • E3(#FFB7E7) • D6(#AC7BDE) • F5(#D80127)",
-        },
-		{
-          title: "Mr. Krabs",
-          price: "₱25",
-          symbols: ["꩜"],
-		  bundleGroup: "chibi_spongebob_set",
-          desc: "I see a the spiting image of capitalism • small sized",
-          img: "images/spongebob/krabs1.png",
-		  scale: 0.85,
-		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • D9(#d8c5ee) • D6(#AC7BDE) • D7(#6E399A) • A3(#FEFF8B)",
-        },
-		{
-          title: "Sandy Cheeks",
-          price: "₱25",
-          symbols: ["꩜"],
-		  bundleGroup: "chibi_spongebob_set",
-          desc: "Remember the episode where she turned into a fish • small sized",
-          img: "images/spongebob/sandy.png",
-		  scale: 0.85,
-		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • H3(#B3B3B3) • C8(#1054C0) • F5(#D80127) • E2(#FECDDF) • E5(#E8649E) • D16(#E3E1EE) • G13(#B7714A) • G9(#E6B483)",
-        },
-		{
-          title: "Plankton",
-          price: "₱25",
-          symbols: ["꩜"],
-		  bundleGroup: "chibi_spongebob_set",
-          desc: "THE KRABBY PATTIE FORMULA!! • small sized",
-          img: "images/spongebob/plankton.png",
-		  scale: 0.68,
-		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • A3(#feff8) • B19(#25B88C) • B10(#95D3C2)",
-        },
-		{
-          title: "Mrs. Puff",
-          price: "₱25",
-          symbols: ["꩜"],
-		  bundleGroup: "chibi_spongebob_set",
-          desc: "Drivign Instructor • small sized",
-          img: "images/spongebob/puff.png",
-		  scale: 0.85,
-		  colorsUsed: "H7(#000000) • A3(#feff8) • C8(#1054C0) • F4(#FC283C ) • H2(#FFFFFF) • G1(#FFE2CE) • F10(#A74D22) • A6(#FDAD49) • G9(#E6B483) • E3(#FFB7E7) • B19(#25B88C) • B10(#95D3C2)",
-        },
-		{
-          title: "Pearl",
-          price: "₱25",
-          symbols: ["꩜"],
-		  bundleGroup: "chibi_spongebob_set",
-          desc: "Mr. Krabs's Daughter • small sized",
-          img: "images/spongebob/pearl.png",
-		  scale: 0.95,
-		  colorsUsed: "H7(#000000) • H3(#B3B3B3) • D16(#E3E1EE) • A4(#FFE953) • F5(#D80127) • C8(#1054C0) • E4(#F551A2) • E12(#ffb7e7)",
-        },
-      ],
+      
 	  "Misc": [
         {
           title: "Cloud Catcher",
@@ -2874,7 +3212,9 @@
     let currentIndex = 0;
     let currentVariantIdx = 0;
 	let currentSubCategory = null;
-	let currentAccessoryIdx = 0;
+	let selectedAccessoryIndices = [];
+	let previewAccessoryIdx = -1;
+	let chainOrder = [];
 
   function getActiveItems() {
    const catData = catalog[currentCategory];
@@ -2967,6 +3307,12 @@
         bundlePrice: 60,
         uniqueOnly: true
       },
+	  buddies: {
+        label: "Bestfriends?",
+        requiredQty: 2,
+        bundlePrice: 40,
+        uniqueOnly: true
+      },
     };
    
 	let cart = JSON.parse(localStorage.getItem('mj_shop_cart') || '[]');
@@ -3052,69 +3398,123 @@
           badgesBar.appendChild(badge);
         });
       }
-      const accBar = document.getElementById('item-accessories');
+	  const accBar = document.getElementById('item-accessories');
       const accLabel = document.getElementById('item-acc-label');
+      const chainStack = document.getElementById('item-chain-stack');
       const activeAccList = (activeVariant && Array.isArray(activeVariant.accessories))
         ? activeVariant.accessories
         : (Array.isArray(item.accessories) ? item.accessories : []);
 
-      let selectedAcc = null;
+      chainOrder = chainOrder.filter(entry => entry === 'main' || (typeof entry === 'number' && entry >= 0 && entry < activeAccList.length));
+      const mainLabel = (activeVariant && activeVariant.name) || item.title;
+
+      // Build resolved chain items (auto-prepends 'main' if charms are picked without tapping main)
+      const resolvedChain = (() => {
+        if (chainOrder.length === 0) return [];
+        const keys = chainOrder.includes('main') ? chainOrder : ['main', ...chainOrder];
+        return keys.map(k => k === 'main'
+          ? { name: mainLabel, price: 0, img: activeImg, isMain: true }
+          : { ...activeAccList[k], isMain: false }
+        );
+      })();
+
       if (accBar && accLabel) {
         accBar.innerHTML = '';
         accLabel.textContent = '';
         if (activeAccList.length > 0) {
-          if (currentAccessoryIdx >= activeAccList.length) currentAccessoryIdx = 0;
-          selectedAcc = activeAccList[currentAccessoryIdx];
+          // 1. Main Keychain Tile (gets numbered 1, 2, 3... when tapped!)
+          const mainPos = chainOrder.indexOf('main');
+          const mainPicked = mainPos !== -1;
+          const mainTile = document.createElement('button');
+          mainTile.type = 'button';
+          mainTile.className = `acc-pill ${mainPicked ? 'active' : ''}`;
+          mainTile.title = mainLabel;
+          mainTile.innerHTML = `
+            <img src="${activeImg}" alt="${mainLabel}" />
+            ${mainPicked ? `<span class="acc-order-badge">${mainPos + 1}</span>` : ''}
+          `;
+          mainTile.onclick = () => {
+            const idxInChain = chainOrder.indexOf('main');
+            if (idxInChain !== -1) chainOrder.splice(idxInChain, 1);
+            else chainOrder.push('main');
+            renderItem();
+          };
+          accBar.appendChild(mainTile);
+
+          // 2. Charm Tiles
           activeAccList.forEach((acc, idx) => {
+            const orderPos = chainOrder.indexOf(idx);
+            const isPicked = orderPos !== -1;
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `acc-pill ${idx === currentAccessoryIdx ? 'active' : ''}`;
+            btn.className = `acc-pill ${isPicked ? 'active' : ''}`;
             btn.title = acc.price > 0 ? `${acc.name} (+₱${acc.price})` : acc.name;
-            btn.innerHTML = `<img src="${acc.img}" alt="${acc.name}" />`;
+            btn.innerHTML = `
+              <img src="${acc.img}" alt="${acc.name}" />
+              ${isPicked ? `<span class="acc-order-badge">${orderPos + 1}</span>` : ''}
+            `;
             btn.onclick = () => {
-              currentAccessoryIdx = idx;
+              const existingPos = chainOrder.indexOf(idx);
+              if (existingPos !== -1) chainOrder.splice(existingPos, 1);
+              else chainOrder.push(idx);
               renderItem();
               btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             };
             accBar.appendChild(btn);
           });
-          if (selectedAcc && selectedAcc.name !== "No Charm") {
-            accLabel.textContent = selectedAcc.price > 0
-              ? `${selectedAcc.name} (+₱${selectedAcc.price})`
-              : selectedAcc.name;
+
+          const hasCharms = chainOrder.some(k => k !== 'main');
+          if (hasCharms || mainPicked) {
+            accLabel.textContent = `Chain: ${resolvedChain
+              .map((entry, i) => `${i + 1}. ${entry.name}${entry.price > 0 ? ` (+₱${entry.price})` : ''}`)
+              .join(' → ')}`;
           }
         } else {
-          currentAccessoryIdx = 0;
+          chainOrder = [];
         }
       }
 
-      const displayMainImg = (selectedAcc && selectedAcc.name !== "No Charm" && selectedAcc.previewImg)
-        ? selectedAcc.previewImg
-        : activeImg;
-      const itemScale = (activeVariant && activeVariant.scale) || item.scale || 1;
-	   itemImg.style.setProperty('--item-scale', itemScale);
-	   itemImg.style.opacity = 0;
-	   itemImg.style.transform = `scale(${itemScale * 0.96})`;
+      if (chainStack) {
+        const hasCharms = chainOrder.some(k => k !== 'main');
+        if (hasCharms || chainOrder.includes('main')) {
+          chainStack.innerHTML = resolvedChain.map((entry, i) => `
+            ${i > 0 ? '<span class="chain-link-dot"></span>' : ''}
+            <div class="chain-slot" title="#${i + 1} on chain: ${entry.name}">
+              <span class="chain-slot-num">${i + 1}</span>
+              <img src="${entry.img}" alt="${entry.name}" />
+            </div>
+          `).join('');
+          chainStack.classList.add('visible');
+        } else {
+          chainStack.innerHTML = '';
+          chainStack.classList.remove('visible');
+        }
+      }
 
-	   setTimeout(() => {
-		 itemImg.src = displayMainImg;
-		 itemImg.alt = item.title;
-			const isPC = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-			const activeVariantObj = (item.variants && item.variants.length > 0) ? item.variants[currentVariantIdx] : null;
-			const hoverColors = (activeVariantObj && activeVariantObj.colorsUsed) || item.colorsUsed || '';
-			if (isPC && hoverColors) {
-			  itemImg.title = `Colors used: ${hoverColors}`;
-			} else {
-			  itemImg.removeAttribute('title');
-			}
-		 itemImg.style.opacity = 1;
-		 itemImg.style.transform = `scale(${itemScale})`;
-	   }, 120);
+      const itemScale = (activeVariant && activeVariant.scale) || item.scale || 1;
+      itemImg.style.setProperty('--item-scale', itemScale);
+      itemImg.style.opacity = 0;
+      itemImg.style.transform = `scale(${itemScale * 0.96})`;
+
+      setTimeout(() => {
+        itemImg.src = activeImg;
+        itemImg.alt = item.title;
+        const isPC = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const activeVariantObj = (item.variants && item.variants.length > 0) ? item.variants[currentVariantIdx] : null;
+        const hoverColors = (activeVariantObj && activeVariantObj.colorsUsed) || item.colorsUsed || '';
+        if (isPC && hoverColors) {
+          itemImg.title = `Colors used: ${hoverColors}`;
+        } else {
+          itemImg.removeAttribute('title');
+        }
+        itemImg.style.opacity = 1;
+        itemImg.style.transform = `scale(${itemScale})`;
+      }, 120);
 
       itemTitle.textContent = item.title;
-	  const activeVariantPrice = (item.variants && item.variants.length > 0 && item.variants[currentVariantIdx].price) || item.price;
+      const activeVariantPrice = (item.variants && item.variants.length > 0 && item.variants[currentVariantIdx].price) || item.price;
       const basePriceNum = parseInt(String(activeVariantPrice).replace(/[^\d]/g, ''), 10) || 0;
-      const accExtra = (selectedAcc && selectedAcc.price) ? selectedAcc.price : 0;
+      const accExtra = resolvedChain.reduce((sum, entry) => sum + (entry.price || 0), 0);
       itemPrice.textContent = `₱${(basePriceNum + accExtra).toLocaleString()}`;
 	  let variantPrefix = '';
       if (item.variants && item.variants.length > 0) {
@@ -3123,16 +3523,38 @@
           variantPrefix = `<span id="variant-bullet">${activeVariant.name}</span> • `;
         }
       }
+      const descText = (activeVariant && activeVariant.desc) || item.desc || '';
+      const DESC_CHAR_LIMIT = 55;
+      const lastBullet = descText.lastIndexOf('•');
+      const mainCopy = lastBullet !== -1 ? descText.slice(0, lastBullet).trim() : descText.trim();
+      const dimsOnly = lastBullet !== -1 ? descText.slice(lastBullet + 1).trim() : '';
+      const dimsHtml = dimsOnly ? ` • <span id="item-dims" style="display:inline-block;">${dimsOnly}</span>` : '';
 
-	  const descText = (activeVariant && activeVariant.desc) || item.desc || '';
-	  const lastBullet = descText.lastIndexOf('•');
-	  if (lastBullet !== -1) {
-		const beforeDims = descText.slice(0, lastBullet + 1);
-		const dimsOnly = descText.slice(lastBullet + 1).trim();
-		itemDesc.innerHTML = `${variantPrefix}${beforeDims} <span id="item-dims" style="display:inline-block;">${dimsOnly}</span>`;
-	  } else {
-		itemDesc.innerHTML = `${variantPrefix}<span id="item-dims" style="display:inline-block;">${descText}</span>`;
-	  }
+      if (mainCopy.length > DESC_CHAR_LIMIT) {
+        let cutIdx = mainCopy.lastIndexOf(' ', DESC_CHAR_LIMIT);
+        if (cutIdx < 40) cutIdx = DESC_CHAR_LIMIT;
+        const shortCopy = mainCopy.slice(0, cutIdx).trim();
+
+        const renderTruncatedDesc = (expanded) => {
+          if (expanded) {
+            itemDesc.innerHTML = `${variantPrefix}${mainCopy} <button type="button" class="desc-more-btn" id="desc-toggle-btn">less</button>${dimsHtml}`;
+          } else {
+            itemDesc.innerHTML = `${variantPrefix}${shortCopy}... <button type="button" class="desc-more-btn" id="desc-toggle-btn">more</button>${dimsHtml}`;
+          }
+          const toggleBtn = document.getElementById('desc-toggle-btn');
+          if (toggleBtn) {
+            toggleBtn.onclick = (e) => {
+              e.stopPropagation();
+              renderTruncatedDesc(!expanded);
+            };
+          }
+        };
+        renderTruncatedDesc(false);
+      } else if (lastBullet !== -1) {
+        itemDesc.innerHTML = `${variantPrefix}${mainCopy}${dimsHtml}`;
+      } else {
+        itemDesc.innerHTML = `${variantPrefix}<span id="item-dims" style="display:inline-block;">${descText}</span>`;
+      }
 
 
       prevBtn.disabled = currentIndex === 0;
@@ -3432,15 +3854,23 @@
       const activeTypes = (activeVar && Array.isArray(activeVar.types) && activeVar.types.length > 0)
         ? activeVar.types
         : (Array.isArray(item.types) && item.types.length > 0 ? item.types : ["Keychain", "Pin", "Magnet"]);
-      const activeAccList = (activeVar && Array.isArray(activeVar.accessories))
+	  const activeAccList = (activeVar && Array.isArray(activeVar.accessories))
         ? activeVar.accessories
         : (Array.isArray(item.accessories) ? item.accessories : []);
-      const chosenAcc = (activeAccList.length > 0 && activeAccList[currentAccessoryIdx] && activeAccList[currentAccessoryIdx].name !== "No Charm")
-        ? activeAccList[currentAccessoryIdx]
-        : null;
-      const accTag = chosenAcc ? ` + ${chosenAcc.name}` : '';
+      const validChain = chainOrder.filter(k => k === 'main' || (typeof k === 'number' && k >= 0 && k < activeAccList.length));
+      const hasCharms = validChain.some(k => k !== 'main');
+      const mainPieceName = variantName || item.title;
+      const orderedPieces = (hasCharms || validChain.includes('main'))
+        ? (validChain.includes('main') ? validChain : ['main', ...validChain]).map(k =>
+            k === 'main' ? { name: mainPieceName, price: 0 } : activeAccList[k]
+          )
+        : [];
+      const accTag = orderedPieces.length > 0
+        ? ` [Chain: ${orderedPieces.map((p, i) => `${i + 1}. ${p.name}`).join(' -> ')}]`
+        : '';
       const fullLabel = `${currentCategory} - ${item.title}${variantName ? ` (${variantName})` : ''}${accTag}`;
-      const numPrice = (parseInt(String(activePriceStr).replace(/[^\d]/g, ''), 10) || 0) + (chosenAcc ? chosenAcc.price : 0);
+      const accExtraTotal = orderedPieces.reduce((sum, p) => sum + (p.price || 0), 0);
+      const numPrice = (parseInt(String(activePriceStr).replace(/[^\d]/g, ''), 10) || 0) + accExtraTotal;
       const existingIdx = cart.findIndex((entry) => entry.fullLabel === fullLabel);
       if (existingIdx !== -1) {
         cart[existingIdx].qty = (cart[existingIdx].qty || 1) + 1;
@@ -3624,15 +4054,62 @@
     const tutDialogue = document.getElementById('tut-dialogue');
     const tutText = document.getElementById('tut-text');
     const tutNextBtn = document.getElementById('tut-next-btn');
+    const tutSkipMidBtn = document.getElementById('tut-skip-mid');
 
     let tutActive = false;
+    let tutMandatory = false;
     let tutIndex = 0;
     let currentTutTarget = null;
     let cleanupCurrentListener = null;
 
+    function lockPageScroll() {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.body.classList.add('tut-scroll-locked');
+    }
+
+    function unlockPageScroll() {
+      document.body.classList.remove('tut-scroll-locked');
+    }
+
+    function goToCatalogItem(catName, subCatName, itemTitle, variantName) {
+      const catKey = Object.keys(catalog).find(k => k.toLowerCase() === catName.toLowerCase());
+      if (!catKey) return;
+      currentCategory = catKey;
+      const catData = catalog[catKey];
+      if (!Array.isArray(catData)) {
+        const subKeys = Object.keys(catData);
+        const matchedSub = subCatName
+          ? subKeys.find(s => s.toLowerCase() === subCatName.toLowerCase())
+          : subKeys[0];
+        currentSubCategory = matchedSub || subKeys[0] || null;
+      } else {
+        currentSubCategory = null;
+      }
+
+      const activeList = getActiveItems();
+      const foundIdx = itemTitle
+        ? activeList.findIndex(it => it.title.toLowerCase() === itemTitle.toLowerCase())
+        : 0;
+      currentIndex = foundIdx >= 0 ? foundIdx : 0;
+
+      const targetItem = activeList[currentIndex];
+      if (targetItem && Array.isArray(targetItem.variants) && variantName) {
+        const vIdx = targetItem.variants.findIndex(v => v.name.toLowerCase() === variantName.toLowerCase());
+        currentVariantIdx = vIdx >= 0 ? vIdx : 0;
+      } else {
+        currentVariantIdx = 0;
+      }
+
+      chainOrder = [];
+      selectedAccessoryIndices = [];
+      previewAccessoryIdx = -1;
+
+      renderCategories();
+      renderSubCategories();
+      renderItem();
+    }
     const tutorialSteps = [
       {
-        // Step 1: Click Categories
         text: 'Click the "Categories" to show categories.',
         getTarget: () => document.getElementById('cat-toggle'),
         mode: 'action',
@@ -3644,23 +4121,19 @@
         }
       },
       {
-        // Step 2: Click chosen category
         text: 'Click your chosen category',
         getTarget: () => document.getElementById('category-bar'),
         mode: 'action',
         setup: (target, advance) => {
           document.getElementById('cat-wrapper').classList.add('open');
           const handler = (e) => {
-            if (e.target.classList.contains('cat-btn')) {
-              setTimeout(advance, 80);
-            }
+            if (e.target.classList.contains('cat-btn')) setTimeout(advance, 80);
           };
           target.addEventListener('click', handler);
           return () => target.removeEventListener('click', handler);
         }
       },
       {
-        // Step 3: Scroll left or right along header
         text: 'Scroll along the header to show hidden categories.',
         getTarget: () => document.getElementById('category-bar'),
         mode: 'action',
@@ -3688,39 +4161,24 @@
           };
         }
       },
-	  {
-      // Subcategories step
-      text: 'Some have sub categories like this one, click any of the categories',
-      getTarget: () => {
-        document.getElementById('cat-wrapper').classList.add('open');
-        const animeKey = Object.keys(catalog).find(k => k.toLowerCase() === 'anime');
-        if (animeKey && currentCategory !== animeKey) {
-          currentCategory = animeKey;
-          currentSubCategory = null;
-          currentIndex = 0;
-          currentVariantIdx = 0;
-          if (typeof renderCategories === 'function') renderCategories();
-          renderSubCategories();
-          if (typeof renderItem === 'function') renderItem();
-        } else {
-          renderSubCategories();
+      {
+        text: 'Some have sub categories like this one, click any of the categories',
+        beforeStep: () => {
+          document.getElementById('cat-wrapper').classList.add('open');
+          goToCatalogItem('Anime', 'Jujutsu Kaisen', 'Itadori Yuji');
+        },
+        getTarget: () => document.getElementById('subcategory-bar'),
+        mode: 'action',
+        setup: (target, advance) => {
+          if (!target) return;
+          const handler = (e) => {
+            if (e.target.closest('.subcat-pill')) setTimeout(advance, 80);
+          };
+          target.addEventListener('click', handler);
+          return () => target.removeEventListener('click', handler);
         }
-        return document.getElementById('subcategory-bar');
-      },
-      mode: 'action',
-      setup: (target, advance) => {
-        if (!target) return;
-        const handler = (e) => {
-          if (e.target.closest('.subcat-pill')) {
-            setTimeout(advance, 80);
-          }
-        };
-        target.addEventListener('click', handler);
-        return () => target.removeEventListener('click', handler);
-       }
       },
       {
-        // Step 4: Click X to collapse
         text: 'Click "X" to collapse the listed categories.',
         getTarget: () => document.getElementById('cat-toggle'),
         mode: 'action',
@@ -3731,15 +4189,17 @@
           return () => target.removeEventListener('click', handler);
         }
       },
-	  {
-        // Step 5: Click ? Legend
+      {
         text: 'Click the "? Legend" button, each symbol above the item name corelates to a listed symbol:',
         getTarget: () => document.getElementById('legend-toggle'),
         mode: 'next'
       },
 	  {
-        // View more keychains inside category
         text: "Press '>' to view more keychains inside the category.",
+        beforeStep: () => {
+          legendWrapper.classList.remove('open');
+          goToCatalogItem('Anime', 'Jujutsu Kaisen', 'Itadori Yuji');
+        },
         getTarget: () => document.getElementById('next-btn'),
         mode: 'action',
         setup: (target, advance) => {
@@ -3748,11 +4208,9 @@
           return () => target.removeEventListener('click', handler);
         }
       },
-	  
-	  {
-        // View previous keychain inside category
+      {
         text: "Press '<' to go back to the previous keychain.",
-		getTarget: () => document.getElementById('prev-btn'),
+        getTarget: () => document.getElementById('prev-btn'),
         mode: 'action',
         setup: (target, advance) => {
           const handler = () => setTimeout(advance, 80);
@@ -3761,71 +4219,105 @@
         }
       },
       {
-        // Step 6: Color variants box + action
         text: 'If the item has color variants, scroll through here and click the color to view the item in that color',
+        beforeStep: () => {
+          legendWrapper.classList.remove('open');
+          goToCatalogItem('Ocean', null, 'Articulated Fish');
+        },
         getTarget: () => document.getElementById('variants-bar'),
         mode: 'action',
-        beforeStep: () => {
-          document.getElementById('legend-wrapper').classList.remove('open');
-          // Ensure an item with color variants & symbols is shown for the tour
-          const currItem = getActiveItems()[currentIndex];
-          if (!currItem.variants || currItem.variants.length === 0) {
-            currentCategory = categories[0];
-            currentIndex = 0;
-            currentVariantIdx = 0;
-            renderCategories();
-            renderItem();
-          }
-        },
         setup: (target, advance) => {
           const handler = (e) => {
-            if (e.target.classList.contains('swatch-btn')) {
-              setTimeout(advance, 150);
-            }
+            if (e.target.classList.contains('swatch-btn')) setTimeout(advance, 150);
+          };
+          target.addEventListener('click', handler);
+          return () => target.removeEventListener('click', handler);
+        }
+      },
+      { text: 'Item name', getTarget: () => document.getElementById('item-title'), mode: 'next' },
+      {
+        text: 'Symbols: meaning can be viewed in the "? Legend" button',
+        beforeStep: () => {
+          const curr = getActiveItems()[currentIndex];
+          if (!curr || !Array.isArray(curr.symbols) || curr.symbols.length === 0) {
+            goToCatalogItem('Ocean', null, 'Articulated Fish');
+          }
+        },
+        getTarget: () => document.getElementById('item-badges'),
+        mode: 'next'
+      },
+      { text: 'Price', getTarget: () => document.getElementById('item-price'), mode: 'next' },
+      { text: 'Item description', getTarget: () => document.getElementById('item-desc'), mode: 'next' },
+      { text: "Name of Variant or Color Variant", getTarget: () => document.getElementById('variant-bullet'), mode: 'next' },
+      { text: 'Item dimensions (Width × Height).', getTarget: () => document.getElementById('item-dims'), mode: 'next' },
+      {
+        text: "Some items allow you to add accessories like this one!",
+        beforeStep: () => {
+          goToCatalogItem('Sanrio', null, 'Kuromi', 'Kuromi Accesorize');
+        },
+        getTarget: () => document.getElementById('item-accessories'),
+        mode: 'next'
+      },
+      {
+        text: "You can fully customize the order of the accessories by clicking it in the order you would like it to be, try clicking some",
+        beforeStep: () => {
+          const curr = getActiveItems()[currentIndex];
+          if (!curr || curr.title.toLowerCase() !== 'kuromi') {
+            goToCatalogItem('Sanrio', null, 'Kuromi', 'Kuromi Accesorize');
+          }
+          chainOrder = [];
+          renderItem();
+        },
+        getTarget: () => document.getElementById('item-accessories'),
+        mode: 'action',
+        setup: (target, advance) => {
+          let finished = false;
+          const handler = (e) => {
+            if (!e.target.closest('.acc-pill')) return;
+            setTimeout(() => {
+              const hasCharm = chainOrder.some(k => typeof k === 'number');
+              if (!finished && hasCharm) {
+                finished = true;
+                advance();
+              }
+            }, 60);
           };
           target.addEventListener('click', handler);
           return () => target.removeEventListener('click', handler);
         }
       },
       {
-        // Step 7: Item name (Next button)
-        text: 'Item name',
-        getTarget: () => document.getElementById('item-title'),
-        mode: 'next'
-      },
-      {
-        // Step 8: Symbols (Next button)
-        text: 'Symbols: meaning can be viewed in the "? Legend" button',
-        getTarget: () => document.getElementById('item-badges'),
-        mode: 'next'
-      },
-      {
-        // Step 9: Price (Next button)
-        text: 'Price',
-        getTarget: () => document.getElementById('item-price'),
-        mode: 'next'
-      },
-      {
-        // Step 10: Item description (Next button)
-        text: 'Item description',
-        getTarget: () => document.getElementById('item-desc'),
-        mode: 'next'
-      },
-	  {
-        // Name of Variant or Color Variant
-        text: "Name of Variant or Color Variant",
-        getTarget: () => document.getElementById('variant-bullet'),
-        mode: 'next'
+        text: "You can move the main keychain! Just re-select/de-select the main keychain after adding an accessory",
+        beforeStep: () => {
+          if (!chainOrder.some(k => typeof k === 'number')) {
+            chainOrder =[0];
+            renderItem();
+          }
+        },
+        getTarget: () => document.getElementById('item-accessories'),
+        mode: 'action',
+        setup: (target, advance) => {
+          let finished = false;
+          const handler = (e) => {
+            if (!e.target.closest('.acc-pill')) return;
+            setTimeout(() => {
+              const mainIdx = chainOrder.indexOf('main');
+              const hasCharm = chainOrder.some(k => typeof k === 'number');
+              if (!finished && hasCharm && mainIdx > 0) {
+                finished = true;
+                advance();
+              }
+            }, 60);
+          };
+          target.addEventListener('click', handler);
+          return () => target.removeEventListener('click', handler);
+        }
       },
 	  {
-        // Step 12: Dimensions (Next button)
-        text: 'Item dimensions (Width × Height).',
-        getTarget: () => document.getElementById('item-dims'),
-        mode: 'next'
-      },
-      {
-        // Step 11: Add to Cart (Prerequisite action, no Next button)
         text: 'If you want to purchase an item, click "Add to Cart". Multiple items can be added to the cart, can even be the same items.',
+        beforeStep: () => {
+          goToCatalogItem('Ocean', null, 'Articulated Fish');
+        },
         getTarget: () => document.getElementById('choose-btn'),
         mode: 'action',
         setup: (target, advance) => {
@@ -3835,18 +4327,16 @@
         }
       },
       {
-        // Step 12: View added items in cart (Prerequisite action, no Next button)
         text: "View your added items here",
         getTarget: () => document.getElementById('cart-toggle'),
         mode: 'action',
         setup: (target, advance) => {
-        const handler = () => setTimeout(advance, 120);
-        target.addEventListener('click', handler, { once: true });
-        return () => target.removeEventListener('click', handler);
+          const handler = () => setTimeout(advance, 120);
+          target.addEventListener('click', handler, { once: true });
+          return () => target.removeEventListener('click', handler);
         }
       },
-	  {
-        // Click '+' to add one quantity
+      {
         text: "Click the '+' to add one quantity of this item",
         getTarget: () => document.getElementById('tut-qty-plus'),
         mode: 'action',
@@ -3857,7 +4347,6 @@
         }
       },
       {
-        // Click '-' to remove one quantity
         text: "Click the '-' to remove one quantity of this item",
         getTarget: () => document.getElementById('tut-qty-minus'),
         mode: 'action',
@@ -3867,77 +4356,50 @@
           return () => target.removeEventListener('click', handler);
         }
       },
+      { text: "Quantity of this specific item in your cart", getTarget: () => document.getElementById('tut-qty-num'), mode: 'next' },
       {
-        // Quantity number display (has Next button)
-        text: "Quantity of this specific item in your cart",
-        getTarget: () => document.getElementById('tut-qty-num'),
-        mode: 'next'
-      },
-      {
-      // Cart attachment type selector step
-      text: "Some items allow you to pick between 'Keychain', 'Magnet', or 'Pin': click any of these to your choosing",
-      getTarget: () => {
-        const cartDropdown = document.querySelector('.cart-dropdown, #cart-dropdown');
-        if (cartDropdown && !cartDropdown.classList.contains('open')) {
-          cartDropdown.classList.add('open');
+        text: "Some items allow you to pick between 'Keychain', 'Magnet', or 'Pin': click any of these to your choosing",
+        getTarget: () => {
+          if (!cartWrapper.classList.contains('open')) cartWrapper.classList.add('open');
+          const rows = Array.from(document.querySelectorAll('.cart-type-row'));
+          return rows.find(row => row.querySelectorAll('.cart-type-btn').length > 1) || rows[0] || null;
+        },
+        mode: 'action',
+        setup: (target, advance) => {
+          if (!target) return;
+          const btns = Array.from(target.querySelectorAll('.cart-type-btn'));
+          btns.forEach(btn => {
+            btn.disabled = false;
+            btn.style.pointerEvents = 'auto';
+            btn.style.cursor = 'pointer';
+          });
+          const handler = (e) => {
+            if (e.target.closest('.cart-type-btn')) setTimeout(advance, 120);
+          };
+          target.addEventListener('click', handler, true);
+          return () => target.removeEventListener('click', handler, true);
         }
-        const rows = Array.from(document.querySelectorAll('.cart-type-row'));
-        return rows.find(row => row.querySelectorAll('.cart-type-btn').length > 1) || rows[0] || null;
       },
-      mode: 'action',
-      setup: (target, advance) => {
-        if (!target) return;
-        const btns = Array.from(target.querySelectorAll('.cart-type-btn'));
-        btns.forEach(btn => {
-          btn.disabled = false;
-          btn.style.pointerEvents = 'auto';
-          btn.style.cursor = 'pointer';
-        });
-
-        const handler = (e) => {
-          if (e.target.closest('.cart-type-btn')) {
-            setTimeout(advance, 120);
-          }
-        };
-        target.addEventListener('click', handler, true);
-        return () => target.removeEventListener('click', handler, true);
-      }
-    },
-	  {
-        // Step 14: Proceed to Order (Next button)
+      {
         text: 'Once you\'ve chosen all your desired items, "Proceed to Order"! I hope you enjoy!',
         getTarget: () => document.getElementById('checkout-btn'),
         mode: 'next',
-        beforeStep: () => {
-          cartWrapper.classList.add('open');
-        }
+        beforeStep: () => { cartWrapper.classList.add('open'); }
       },
-	  {
-        // Step 15: FAQ button (Next button)
+      {
         text: 'Tap FAQ anytime to check answers to frequently asked questions.',
         getTarget: () => document.getElementById('faq-btn'),
         mode: 'next',
-        beforeStep: () => {
-          cartWrapper.classList.remove('open');
-        }
+        beforeStep: () => { cartWrapper.classList.remove('open'); }
       },
+      { text: 'Tap Socials to see all of our official social media accounts.', getTarget: () => document.getElementById('socials-btn'), mode: 'next' },
       {
-        // Step 16: Socials button (Next button)
-        text: 'Tap Socials to see all of our official social media accounts.',
-        getTarget: () => document.getElementById('socials-btn'),
-        mode: 'next'
-      },
-      {
-        // Step 15: Replay Tutorial button (Done button to finish)
         text: 'If you\'re still confused, you can access the tutorial again here.',
         getTarget: () => document.getElementById('tut-replay-btn'),
         mode: 'next',
-        beforeStep: () => {
-          cartWrapper.classList.remove('open');
-        }
+        beforeStep: () => { cartWrapper.classList.remove('open'); }
       }
     ];
-
     function clearTutHighlight() {
       if (cleanupCurrentListener) {
         cleanupCurrentListener();
@@ -3947,7 +4409,6 @@
         currentTutTarget.classList.remove('tut-active-target');
         currentTutTarget = null;
       }
-      // Also un-elevate parent containers if needed
       document.querySelectorAll('.tut-elevated-parent').forEach(el => {
         el.classList.remove('tut-elevated-parent');
         el.style.zIndex = '';
@@ -3956,7 +4417,9 @@
 
     function endTutorial() {
       tutActive = false;
+      tutMandatory = false;
       clearTutHighlight();
+      unlockPageScroll();
       tutPrompt.classList.remove('active');
       tutBlocker.classList.remove('active');
       tutOverlay.classList.remove('active');
@@ -3983,7 +4446,6 @@
       const boxH = tutDialogue.offsetHeight || 115;
       let boxLeft = Math.min(Math.max(16, rect.left + rect.width / 2 - boxW / 2), window.innerWidth - boxW - 16);
 
-      // If target is inside top-right cart dropdown, place dialogue to the left on desktop, or below the dropdown on mobile
       const insideCartDropdown = target.closest('.cart-dropdown');
       let placeBelow = (ry + rh + boxH + 34) < window.innerHeight;
       let boxTop = placeBelow ? (ry + rh + 26) : Math.max(16, ry - boxH - 26);
@@ -4022,14 +4484,13 @@
       tutDot.setAttribute('cx', lineX1);
       tutDot.setAttribute('cy', lineY1);
     }
-	    function runTutStep(idx) {
-      clearTutHighlight();
 
+    function runTutStep(idx) {
+      clearTutHighlight();
       if (idx >= tutorialSteps.length) {
         endTutorial();
         return;
       }
-
       tutIndex = idx;
       const step = tutorialSteps[idx];
       if (step.beforeStep) step.beforeStep();
@@ -4039,19 +4500,22 @@
         runTutStep(idx + 1);
         return;
       }
-
       currentTutTarget = target;
+
+      if (tutSkipMidBtn) {
+        tutSkipMidBtn.style.display = tutMandatory ? 'none' : 'inline-block';
+      }
 
       const topActions = target.closest('.top-actions');
       const headerEl = target.closest('header');
-		if (topActions) {
-		  topActions.classList.add('tut-elevated-parent');
-		  topActions.style.zIndex = '155';
-		}
-		if (headerEl) {
-		  headerEl.classList.add('tut-elevated-parent');
-		  headerEl.style.zIndex = '155';
-		}
+      if (topActions) {
+        topActions.classList.add('tut-elevated-parent');
+        topActions.style.zIndex = '155';
+      }
+      if (headerEl) {
+        headerEl.classList.add('tut-elevated-parent');
+        headerEl.style.zIndex = '155';
+      }
 
       if (step.mode === 'action') {
         target.classList.add('tut-active-target');
@@ -4065,144 +4529,104 @@
       tutText.textContent = step.text;
       requestAnimationFrame(() => positionTutElements(target));
     }
-	
-    // Lock all clicks outside the tutorial box (and active target on action steps) while tutorial is running
-    document.addEventListener('click', (e) => {
-      if (!tutActive) return;
-	  if (tutDialogue && tutDialogue.contains(e.target)) return;
+
+    function isAllowedDuringTutorial(target) {
+      if (!target || !(target instanceof Element)) return false;
+      if (tutDialogue && tutDialogue.contains(target)) {
+        return Boolean(target.closest('#tut-next-btn') || (!tutMandatory && target.closest('#tut-skip-mid')));
+      }
       const step = tutorialSteps[tutIndex];
-      if (step && step.mode === 'action' && currentTutTarget && currentTutTarget.contains(e.target)) return;
-      e.stopPropagation();
+      if (step && step.mode === 'action' && currentTutTarget && currentTutTarget.contains(target)) {
+        return true;
+      }
+      return false;
+    }
+
+    ['click', 'pointerdown', 'mousedown', 'touchstart'].forEach((evtName) => {
+      document.addEventListener(evtName, (e) => {
+        if (!tutActive) return;
+        if (isAllowedDuringTutorial(e.target)) return;
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        e.preventDefault();
+      }, true);
+    });
+
+    document.addEventListener('wheel', (e) => {
+      if (!tutActive && !tutPrompt.classList.contains('active')) return;
+      const step = tutorialSteps[tutIndex];
+      if (tutActive && step && step.mode === 'action' && currentTutTarget && currentTutTarget.contains(e.target)) return;
       e.preventDefault();
+    }, { passive: false, capture: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (!tutActive && !tutPrompt.classList.contains('active')) return;
+      const step = tutorialSteps[tutIndex];
+      if (tutActive && step && step.mode === 'action' && currentTutTarget && currentTutTarget.contains(e.target)) return;
+      e.preventDefault();
+    }, { passive: false, capture: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (!tutActive && !tutPrompt.classList.contains('active')) return;
+      const blockedKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'PageUp', 'PageDown', 'Home', 'End'];
+      if (blockedKeys.includes(e.code) || blockedKeys.includes(e.key)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
     }, true);
 
     tutNextBtn.onclick = () => {
       if (tutActive) runTutStep(tutIndex + 1);
     };
 
-    document.getElementById('tut-yes-skip').onclick = endTutorial;
-    document.getElementById('tut-skip-mid').onclick = endTutorial;
-
-	document.getElementById('tut-no-start').onclick = () => {
-      tutPrompt.classList.remove('active');
-      tutBlocker.classList.add('active');
-      tutOverlay.classList.add('active');
-      tutActive = true;
-      runTutStep(0);
-    };
-
-    function startTutorialReplay() {
-      cartWrapper.classList.remove('open');
-      legendWrapper.classList.remove('open');
-      tutPrompt.classList.remove('active');
-      tutBlocker.classList.add('active');
-      tutOverlay.classList.add('active');
-      tutActive = true;
-      runTutStep(0);
-    }
-	function toggleLegendMenu() {
-      const legendWrapper = document.getElementById('legend-wrapper');
-      if (!legendWrapper) return;
-      const isOpen = legendWrapper.classList.toggle('open');
-      if (isOpen) {
-        closeFaqMenu();
-        closeSocialsMenu();
-        if (typeof cartWrapper !== 'undefined') cartWrapper.classList.remove('open');
-        const customToast = document.getElementById('custom-order-toast');
-        if (customToast) customToast.classList.add('minimized');
-      }
+    if (tutSkipMidBtn) {
+      tutSkipMidBtn.onclick = () => {
+        if (!tutMandatory) endTutorial();
+      };
     }
 
-	function toggleFaqMenu() {
-      const faqWrapper = document.getElementById('faq-wrapper');
-      const faqBackdrop = document.getElementById('faq-backdrop');
-      faqWrapper.classList.add('open');
-      faqBackdrop.classList.add('active');
-      closeSocialsMenu();
-      cartWrapper.classList.remove('open');
-      legendWrapper.classList.remove('open');
-      const customToast = document.getElementById('custom-order-toast');
-      if (customToast) customToast.classList.add('minimized');
-    }
-
-    function closeFaqMenu() {
-      document.getElementById('faq-wrapper').classList.remove('open');
-      document.getElementById('faq-backdrop').classList.remove('active');
-    }
-	
-    function toggleFaqItem(btn) {
-      const clickedItem = btn.parentElement;
-      const wasOpen = clickedItem.classList.contains('open');
-
-      document.querySelectorAll('#faq-dropdown .faq-item').forEach(item => {
-        item.classList.remove('open');
-      });
-
-      if (!wasOpen) {
-        clickedItem.classList.add('open');
-      }
-    }
-
-    function toggleLegendMenu() {
-      const legendWrapper = document.getElementById('legend-wrapper');
-      if (!legendWrapper) return;
-      const isOpen = legendWrapper.classList.toggle('open');
-      if (isOpen) {
-        closeFaqMenu();
-        closeSocialsMenu();
-        if (typeof cartWrapper !== 'undefined') cartWrapper.classList.remove('open');
-        const customToast = document.getElementById('custom-order-toast');
-        if (customToast) customToast.classList.add('minimized');
-      }
-    }
-	
-    function toggleSocialsMenu() {
-      const socialsWrapper = document.getElementById('socials-wrapper');
-      const isOpen = socialsWrapper.classList.toggle('open');
-      if (isOpen) {
-        closeFaqMenu();
-        cartWrapper.classList.remove('open');
-        legendWrapper.classList.remove('open');
-      }
-    }
-
-    function closeSocialsMenu() {
-      const socialsWrapper = document.getElementById('socials-wrapper');
-      if (socialsWrapper) socialsWrapper.classList.remove('open');
-    }
-    window.addEventListener('resize', () => {
-      if (tutActive && currentTutTarget) positionTutElements(currentTutTarget);
-    });
-        // Helper so only ONE window/menu can stay open at a time
-    function closeAllMenus() {
-      closeFaqMenu();
-      closeSocialsMenu();
+	function closeAllMenus() {
+      if (typeof closeFaqMenu === 'function') closeFaqMenu();
+      if (typeof closeSocialsMenu === 'function') closeSocialsMenu();
       if (typeof cartWrapper !== 'undefined') cartWrapper.classList.remove('open');
       if (typeof legendWrapper !== 'undefined') legendWrapper.classList.remove('open');
       const customToast = document.getElementById('custom-order-toast');
       if (customToast) customToast.classList.add('minimized');
     }
+    function beginMandatoryTutorial() {
+      if (typeof closeAllMenus === 'function') closeAllMenus();
+      tutPrompt.classList.remove('active');
+      tutBlocker.classList.add('active');
+      tutOverlay.classList.add('active');
+      tutActive = true;
+      lockPageScroll();
+      runTutStep(0);
+    }
 
-    // Clicking anywhere outside closes open dropdowns AND minimizes the custom order banner
-    document.addEventListener('click', (e) => {
-      const socialsWrapper = document.getElementById('socials-wrapper');
-      const customToast = document.getElementById('custom-order-toast');
+    function startTutorialReplay() {
+      closeAllMenus();
+      tutMandatory = false;
+      tutPrompt.classList.remove('active');
+      tutBlocker.classList.add('active');
+      tutOverlay.classList.add('active');
+      tutActive = true;
+      lockPageScroll();
+      runTutStep(0);
+    }
+    function startTutorialReplay() {
+      closeAllMenus();
+      tutMandatory = false;
+      tutPrompt.classList.remove('active');
+      tutBlocker.classList.add('active');
+      tutOverlay.classList.add('active');
+      tutActive = true;
+      lockPageScroll();
+      runTutStep(0);
+    }
 
-      // Close Socials if clicked outside (unless clicking the custom order hyperlink)
-      if (
-        socialsWrapper &&
-        !socialsWrapper.contains(e.target) &&
-        (!customToast || !customToast.contains(e.target))
-      ) {
-        closeSocialsMenu();
-      }
-
-      // Minimize the custom order banner if clicked anywhere outside of it
-      if (customToast && !customToast.contains(e.target)) {
-        customToast.classList.add('minimized');
-      }
-    });
     if (!localStorage.getItem('pixel_shop_tut_done')) {
+      tutMandatory = true;
+      lockPageScroll();
       tutPrompt.classList.add('active');
     }
 	renderSubCategories();
