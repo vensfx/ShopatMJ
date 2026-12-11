@@ -4189,10 +4189,15 @@
           return () => target.removeEventListener('click', handler);
         }
       },
-      {
+	  {
         text: 'Click the "? Legend" button, each symbol above the item name corelates to a listed symbol:',
         getTarget: () => document.getElementById('legend-toggle'),
-        mode: 'next'
+        mode: 'action',
+        setup: (target, advance) => {
+          const handler = () => setTimeout(advance, 80);
+          target.addEventListener('click', handler, { once: true });
+          return () => target.removeEventListener('click', handler);
+        }
       },
 	  {
         text: "Press '>' to view more keychains inside the category.",
@@ -4584,6 +4589,46 @@
         if (!tutMandatory) endTutorial();
       };
     }
+	function toggleLegendMenu() {
+      const isOpen = legendWrapper.classList.contains('open');
+      closeAllMenus();
+      if (!isOpen) legendWrapper.classList.add('open');
+    }
+
+    function toggleFaqMenu() {
+      const faqWrap = document.getElementById('faq-wrapper');
+      const backdrop = document.getElementById('faq-backdrop');
+      const isOpen = faqWrap.classList.contains('open');
+      closeAllMenus();
+      if (!isOpen) {
+        faqWrap.classList.add('open');
+        if (backdrop) backdrop.classList.add('active');
+      }
+    }
+
+    function closeFaqMenu() {
+      const faqWrap = document.getElementById('faq-wrapper');
+      const backdrop = document.getElementById('faq-backdrop');
+      if (faqWrap) faqWrap.classList.remove('open');
+      if (backdrop) backdrop.classList.remove('active');
+    }
+
+    function toggleFaqItem(btn) {
+      const item = btn.closest('.faq-item');
+      if (item) item.classList.toggle('open');
+    }
+
+    function toggleSocialsMenu() {
+      const socWrap = document.getElementById('socials-wrapper');
+      const isOpen = socWrap.classList.contains('open');
+      closeAllMenus();
+      if (!isOpen) socWrap.classList.add('open');
+    }
+
+    function closeSocialsMenu() {
+      const socWrap = document.getElementById('socials-wrapper');
+      if (socWrap) socWrap.classList.remove('open');
+    }
 
 	function closeAllMenus() {
       if (typeof closeFaqMenu === 'function') closeFaqMenu();
@@ -4603,16 +4648,6 @@
       runTutStep(0);
     }
 
-    function startTutorialReplay() {
-      closeAllMenus();
-      tutMandatory = false;
-      tutPrompt.classList.remove('active');
-      tutBlocker.classList.add('active');
-      tutOverlay.classList.add('active');
-      tutActive = true;
-      lockPageScroll();
-      runTutStep(0);
-    }
     function startTutorialReplay() {
       closeAllMenus();
       tutMandatory = false;
