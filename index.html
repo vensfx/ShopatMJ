@@ -1296,6 +1296,92 @@
     .tut-btn-no:hover {
       background: var(--accent-yellow-hover);
     }
+	/* What's New Popup Modal */
+    .whats-new-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.45);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 260;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      pointer-events: auto;
+    }
+    .whats-new-backdrop.active {
+      display: flex;
+    }
+    .whats-new-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 20px 22px;
+      max-width: 350px;
+      width: 100%;
+      max-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      animation: fadeDown 0.25s ease forwards;
+    }
+    .whats-new-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .whats-new-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .whats-new-scroll {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-right: 4px;
+      text-align: left;
+    }
+    .whats-new-sec-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .whats-new-list {
+      list-style: none;
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .whats-new-close-btn {
+      width: 100%;
+      background: var(--accent-yellow);
+      color: var(--text-main);
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+    }
+    .whats-new-close-btn:hover {
+      background: var(--accent-yellow-hover);
+    }
 	body.tut-scroll-locked,
     html:has(body.tut-scroll-locked) {
       overflow: hidden !important;
@@ -2068,6 +2154,18 @@
     </div>
   </div>
   
+    <!-- What's New Modal -->
+  <div class="whats-new-backdrop" id="whats-new-backdrop" onclick="if (event.target === this) closeWhatsNew();">
+    <div class="whats-new-box">
+      <div class="whats-new-header">
+        <span class="whats-new-title">What's New!</span>
+        <button type="button" class="faq-close-btn" onclick="closeWhatsNew()" aria-label="Close What's New">✕</button>
+      </div>
+      <div class="whats-new-scroll" id="whats-new-body"></div>
+      <button type="button" class="whats-new-close-btn" onclick="closeWhatsNew()">Got it!</button>
+    </div>
+  </div>
+
   <div class="faq-backdrop" id="faq-backdrop"></div>
     <div class="custom-order-toast" id="custom-order-toast">
     <span class="toast-content" onclick="event.stopPropagation(); document.getElementById('custom-order-toast').classList.add('minimized'); window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('socials-btn').click();">Want a custom order? Message us on our official socials! ↗</span>
@@ -2120,6 +2218,14 @@
           desc: "I really like the orange on this one • quite small, very cute",
 		  scale: 0.70,
           img: "images/ocean/goldF.png",
+        },
+		{
+          title: "Articulated Salmon",
+          price: "₱80",
+          symbols: [],
+          desc: "They can leap up to 12 feet out of the water to clear waterfalls. • medium-large sized",
+          img: "images/ocean/salmon.gif",
+		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • B20(#C2F0CC) • H3(#B3B3B3) • B10(#95D3C2) • B19(#25B88C) • H4(#868686) • F2(#FC3D46) • F1(#FD957B)",
         },
 		{
           title: "Articulated Sharks",
@@ -2184,16 +2290,16 @@
 		{
           title: "Octopus",
           price: "₱20",
-          symbols: ["*"],
+          symbols: ["*", "⟡"],
           desc: "Is this fella cooked? • reminds me of bento",
 		  scale: 0.70,
           img: "images/ocean/octopus.png",
         },
 		{
           title: "Shark",
-          price: "₱30",
+          price: "₱40",
           symbols: ["*"],
-          desc: "daddy shark doo doo doo do doo • small-medium sized",
+          desc: "daddy shark doo doo doo do doo • 4.6cm-9.49cm",
 		  scale: 1.2,
           img: "images/ocean/shark1.png",
 		  colorsUsed: "D3(#2F54AF) • H7(#000000) • C6(#50AAF0) • C3(#A0E2FB) • E12(#F693BF)",
@@ -2409,7 +2515,6 @@
 			},
             { name: "Salmon Nigiri", 
 			  price: "₱25",
-			  bundleGroup: "sushitri",
 			  color: "#ffc365", 
 			  img: "images/matching/sushi1.png", 
 			  scale: 0.78,
@@ -2417,15 +2522,13 @@
 			},
             { name: "Cat Maki-roll", 
 			  price: "₱25",
-			  bundleGroup: "sushitri",
 			  color: "#474747", 
 			  img: "images/matching/sushi2.png", 
 			  scale: 0.78,
-			  colorsUsed: "H7(#000000) • H5(#474747) • A11(#FF9A5B) • G1(#FFE2CE) • H2(#FFFFFF)",
+			  colorsUsed: "H7(#000000) • H5(#474747) • A10(#F47E38) • G1(#FFE2CE) • H2(#FFFFFF)",
 			},
 			{ name: "Shrimp Sushi", 
 			  price: "₱25",
-			  bundleGroup: "sushitri",
 			  color: "#ff9a5b", 
 			  img: "images/matching/sushi3.png", 
 			  scale: 0.78,
@@ -2436,7 +2539,7 @@
 		{
           title: "Jellyfish Duo Bundle",
           price: "₱50",
-          symbols: ["*"],
+          symbols: ["*","⟡"],
           desc: "Animated for fun, what the keychain will look like is in the variants• Purchase 1 by 1 or buy the duo bundle• small sized",
 		  variants: [
 			{ name: "Jelly Bundle", 
@@ -2446,7 +2549,6 @@
 			},
             { name: "Purple Jelly", 
 			  price: "₱30",
-			  bundleGroup: "jelly_duo",
 			  color: "#ac7bde", 
 			  img: "images/matching/jellyfish1.png", 
 			  scale: 0.78,
@@ -2454,7 +2556,6 @@
 			},
             { name: "Pink Jelly", 
 			  price: "₱30",
-			  bundleGroup: "jelly_duo",
 			  color: "#e8649e", 
 			  img: "images/matching/jellyfish2.png", 
 			  scale: 0.78,
@@ -2475,14 +2576,12 @@
 			},
             { name: "Light-coat Bear", 
 			  price: "₱40",
-			  bundleGroup: "bear_duo",
 			  color: "#ffe2ce", 
 			  img: "images/matching/bear1.png", 
 			  colorsUsed: "M9(#A58767) > G1(#FFE2CE) > H2(#FFFFFF) > F14(#FFA9AD)",
 			},
             { name: "Brown-coat Bear", 
 			  price: "₱40",
-			  bundleGroup: "bear_duo",
 			  color: "#b7714a", 
 			  img: "images/matching/bear2.png", 
 			  colorsUsed: "G7(#9D5B3E) > G9(#E6B483) > F14(#FFA9AD) > G13(#B7714A)",
@@ -2502,7 +2601,6 @@
 			},
             { name: "Brachiosaurus Green", 
 			  price: "₱40",
-			  bundleGroup: "brachio_bundle",
 			  color: "#a6f5a1", 
 			  img: "images/matching/brachio1.png", 
 			  scale: 0.98,
@@ -2510,11 +2608,44 @@
 			},
             { name: "Brachiosaurus Chartreuse", 
 			  price: "₱40",
-			  bundleGroup: "brachio_bundle",
 			  color: "#e6ee49", 
 			  img: "images/matching/brachio2.png", 
 			  scale: 0.98,
 			  colorsUsed: "H7(#000000) • B17(#9EB33E) • B18(#E6EE49) • F14(#FFA9AD)",
+			},
+          ]
+        },
+		{
+          title: "Tri-Pikmin Bundle",
+          price: "₱85",
+          symbols: [],
+          desc: "Animated for fun, what the keychain will look like is in the variants • Purchase 1 by 1 or buy the tri bundle • small sized",
+		  variants: [
+			{ name: "Pikmin Trio", 
+			  color: "#abe84f", 
+			  img: "images/matching/pikmin_tri.gif", 
+			  scale: 1.3,
+			},
+            { name: "Red Pikmin", 
+			  price: "₱35",
+			  color: "#d80127", 
+			  img: "images/matching/pikmin1.png", 
+			  scale: 0.89,
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • F7(#971937) • B5(#46CA52) • B8(#01803D)",
+			},
+            { name: "Blue Pikmin", 
+			  price: "₱35",
+			  color: "#01aceb", 
+			  img: "images/matching/pikmin2.png", 
+			  scale: 0.89,
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • C5(#01ACEB) • C8(#1054C0) • C7(#3677D2) • B5(#46CA52) • B14(#ABE84F) • B18(#E6EE49)",
+			},
+			{ name: "Yellow Pikmin", 
+			  price: "₱35",
+			  color: "#ffe953", 
+			  img: "images/matching/pikmin3.png", 
+			  scale: 0.89,
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • A7(#FF7C2F) • H3(#B3B3B3) • D16(#E3E1EE)",
 			},
           ]
         },
@@ -2524,7 +2655,7 @@
           title: "Daisy",
           price: "₱40",
           symbols: [],
-          desc: "Daisy leaves are actually edible and have a slightly peppery taste that people often toss into salads • small-medium sized",
+          desc: "Daisy leaves are actually edible and have a slightly peppery taste that people often toss into salads • 7.85cm-8.4cm",
 		  variants: [
 			{ name: "Daisy w/o stem", 
 			  color: "#ffffff", 
@@ -2533,7 +2664,16 @@
 			  scale: 0.88,
 			},
           ]
-        }
+        },
+		{
+          title: "Tulip",
+          price: "₱35",
+          symbols: ["*"],
+          desc: "Untreated, organic tulip petals are safe to eat and taste mildly sweet • small-medium sized",
+		  scale: 0.88,
+          img: "images/flowers/tulip.png",
+		  colorsUsed: "E4(#E8649E) • B12(#2B6947) • B7(#3DAF80) • B10(#95D3C2) • E13(B5026A) • E2(#FECDDF) • B20(#C2F0CC)",
+        },
       ],
 	  "Genshin Impact": [
         {
@@ -2713,7 +2853,7 @@
             title: "Cats dangling tail",
             price: "₱60",
             symbols: ["꩜","*"],
-            desc: "the animation is for ddemonstration purposes only • medium sized",
+            desc: "the animation is for demonstration purposes only • medium sized, 6.3cm-8.6cm main body; 2.2cm-4.4cm tail",
 		    scale: 1.15,
              variants: [
               { name: "Calico",
@@ -2803,7 +2943,7 @@
 				colorsUsed: "H7(#000000) • A3(#feff8) • M5(#D0CCAA) • M6(#B0A782) • G1(#ffe2ce) • B14(#ffe2ce) • B17(#9eb33e) • G2(#ffc4aa) • F14(#ffa9ad) • A7(#ff7c2f) • C16(#1757a8) • H2(#ffffff)",
 			  },
 			  { name: "Normal Tsuki",
-				price: "₱40",
+				price: "₱45",
 				color: "#d0ccaa",
 				img: "images/anime/haikyu/tsuki2.png",
 				scale: 0.95,
@@ -2850,6 +2990,12 @@
 				scale: 0.85,
 				colorsUsed: "H7(#000000) • A6(#fdad49) • G2(#ffc4aa) • F14(#ffa9ad) • A7(#ff7c2f) • G1(#ffe2ce) • G14(#8d614c) • G9(#e6b483) • C16(#1757A8) • H2(#ffffff)",
 			  },
+			  { name: "Normal Hinata",
+				color: "#FF9A5B",
+				img: "images/anime/haikyu/hinata2.png",
+				scale: 0.95,
+				colorsUsed: "HH7(#000000) • H6(#2F2B2F) • G1(#FFE2CE) • A7(#FF7C2F) • E2(#FECDDF) • G2(#FFC4AA) • A10(#F47E38) • A11(#FF9A5B)",
+			  },
 			 ],
             },
 			{
@@ -2863,6 +3009,34 @@
 				img: "images/anime/haikyu/yamaguchi1.png",
 				scale: 0.99,
 				colorsUsed: "H7(#000000) • B17(#9eb33e) • B8(#01803d) • G1(#ffe2ce) • M9(#a58767) • A7(#ff7c2f) • C16(#1757A8) • H2(#ffffff) • G2(#ffc4aa) • F14(#ffa9ad)",
+			  },
+			 ],
+            },
+			{
+            title: "Kageyama Tobio",
+            price: "₱45",
+            symbols: [],
+            desc: "Karasuno #9 • medium sized",
+            variants: [
+			  { name: "Normal Kageyama",
+				color: "#2f2b2f",
+				img: "images/anime/haikyu/kageyama1.png",
+				scale: 0.95,
+				colorsUsed: "H7(#000000) • H6(#2F2B2F) • G1(#FFE2CE) • A7(#FF7C2F) • E2(#FECDDF) • G2(#FFC4AA) • H2(#FFFFFF)",
+			  },
+			 ],
+            },
+			{
+            title: "Kotaro Bokuto",
+            price: "₱45",
+            symbols: [],
+            desc: "Fukurodani #4 • medium sized",
+            variants: [
+			  { name: "Normal Bokuto",
+				color: "#b3b3b3",
+				img: "images/anime/haikyu/bokuto1.png",
+				scale: 0.99,
+				colorsUsed: "H7(#000000) • H4(#868686) • H5(#474747) • H3(#B3B3B3) • H2(#FFFFFF) • A4(#FFE953) • E2(#FECDDF) • G1(#FFE2CE) • G2(#FFC4AA)",
 			  },
 			 ],
             },
@@ -2957,6 +3131,22 @@
 				desc: "Nene Yashiro owns a pet Djungarian hamster named Black Canyon in the original manga • small sized",
 				scale: 0.85,
 				colorsUsed: "H7(#000000) • H6(#474747) • E15(#F8C7C9) • F9(#E0677A) • F7(#971937) • B20(#C2F0CC) • H2(#FFFFFF) • G2(#ffc4aa) • F14(#ffa9ad)",
+			  },
+			 ],
+            },
+		   ],
+		   "My Hero Academia": [
+			{
+            title: "Keigo Takami",
+            symbols: [],
+            variants: [
+			  { name: "Chibi Hawks",
+			  price: "₱95",
+				color: "#d80127",
+				img: "images/anime/mha/hawks1.png",
+				desc: "At 18, he became the youngest Pro Hero to establish his own agency and the fastest to ever break into the Top 10 rankings • large sized",
+				scale: 1.09,
+				colorsUsed: "H7(#000000) • H2(#FFFFFF) • C7(#3677D2) • A4(#FFE953) • F7(#971937) • D15(#2F1F90) • F5(#D80127) • A6(#FDAD49) • A7(#FF7C2F) • G5(#ED9435) • G1(#FFE2CE) • F1(#FD957B) • G2(#FFC4AA)",
 			  },
 			 ],
             },
@@ -3148,6 +3338,17 @@
 		  colorsUsed: "F6(#982F26) • F11(#6F201F) • G5(#ED9435) • H3(#B3B3B3) • G14(#8D614C) • E1(#FDD3CC) • A11(#FF9A5B)",
         },
       ],
+	  "Legends of Zelda": [
+        {
+          title: "Link",
+          price: "₱40",
+          symbols: [],
+          desc: "Link almost never speaks full dialogue so players can imagine his voice and project themselves onto him • small sized",
+		  scale: 0.82,
+          img: "images/loz/zelda.png",
+		  colorsUsed: "H7(#000000) • G7(#9D5B3E) • M12(#644749) • G14(#8D614C) • A4(#FFE953) • G5(#ED9435) • G1(#FFE2CE) • H2(#FFFFFF) • C7(#3677D2) • D16(#E3E1EE) • B7(#3DAF80)",
+        },
+      ],
 	  "K-Pop": [
         {
           title: "Samhani",
@@ -3277,34 +3478,10 @@
         bundlePrice: 120,
         uniqueOnly: true
       },
-	  sushitri: {
-        label: "Matching sushi bundle (All 3)",
-        requiredQty: 3,
-        bundlePrice: 60,
-        uniqueOnly: true
-      },
 	  catDangle_bundle: {
         label: "Cat Dangle Bundle (Any unique 2)",
         requiredQty: 2,
         bundlePrice: 90,
-        uniqueOnly: true
-      },
-	  jelly_duo: {
-        label: "Jellyfish Duo",
-        requiredQty: 2,
-        bundlePrice: 50,
-        uniqueOnly: true
-      },
-	  bear_duo: {
-        label: "Bear Duo",
-        requiredQty: 2,
-        bundlePrice: 60,
-        uniqueOnly: true
-      },
-	  brachio_bundle: {
-        label: "Brachio-bundle",
-        requiredQty: 2,
-        bundlePrice: 60,
         uniqueOnly: true
       },
 	  buddies: {
@@ -3823,7 +4000,7 @@
                   <span style="font-size:0.7rem; font-weight:700; color:var(--text-main);">${numIdx + 1}. ${itemLabel}</span>
                   <input type="text"
                     value="${safeVal}"
-                    placeholder="e.g. Pink body, white fins"
+                    placeholder="e.g. Pink body; White fur; Orange body, White fins"
                     onclick="event.stopPropagation()"
                     oninput="updateItemCustomNote(${idx}, this.value)"
                     style="width:100%; font-family:inherit; font-size:0.72rem; padding:5px 8px; border:1px solid var(--border-light); border-radius:8px; outline:none;" />
@@ -4431,6 +4608,7 @@
       cartWrapper.classList.remove('open');
       legendWrapper.classList.remove('open');
       localStorage.setItem('pixel_shop_tut_done', 'true');
+	  openWhatsNew();
     }
 
     function positionTutElements(target) {
@@ -4664,9 +4842,72 @@
       lockPageScroll();
       tutPrompt.classList.add('active');
     }
-	renderSubCategories();
-	renderItem();
 
+	// =========================================
+    // EDIT HERE! WHAT'S NEW POPUP CONTENT
+    // Leave any array empty [] to hide that part!
+    // =========================================
+    const whatsNewData = {
+      keychains: [
+        { name: "Keigo Takami", category: "Anime (My Hero Academia)" },
+        { name: "Articulated Salmon", category: "Ocean" },
+		{ name: "Tobio Kageyama", category: "Anime (Haikyu)" },
+		{ name: "Hinata Shoyo variant", category: "Anime (Haikyu)" },
+		{ name: "Kotaro Bokuto", category: "Anime (Haikyu)" },
+		{ name: "Pikmin Trio Bundle", category: "Matching" },
+		{ name: "Link", category: "Legend of Zelda" },
+		{ name: "Tulip", category: "Flowers" },
+		
+      ],
+      features: [
+        "Added accessories to a Kuromi keychain for you to try, can be found in the Sanrio category",
+        "Expandable 'more / less' item descriptions"
+      ],
+      bugs: [
+        "Fixed Legend, FAQ, and Socials menu toggles"
+      ]
+    };
+
+    function openWhatsNew() {
+      const backdrop = document.getElementById('whats-new-backdrop');
+      const body = document.getElementById('whats-new-body');
+      if (!backdrop || !body) return;
+
+      const keychainLines = (whatsNewData.keychains || []).map(k =>
+        typeof k === 'string' ? k : `${k.name} in category ${k.category}`
+      );
+
+      const sections = [
+        { title: "Added the following keychains:", items: keychainLines },
+        { title: "Added the following features:", items: whatsNewData.features || [] },
+        { title: "Patched the following bugs:", items: whatsNewData.bugs || [] }
+      ].filter(sec => Array.isArray(sec.items) && sec.items.length > 0);
+
+      if (sections.length === 0) return;
+
+      body.innerHTML = sections.map(sec => `
+        <div>
+          <div class="whats-new-sec-title">${sec.title}</div>
+          <ul class="whats-new-list">
+            ${sec.items.map(line => `<li>• ${line}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      backdrop.classList.add('active');
+    }
+
+    function closeWhatsNew() {
+      const backdrop = document.getElementById('whats-new-backdrop');
+      if (backdrop) backdrop.classList.remove('active');
+    }
+
+    if (localStorage.getItem('pixel_shop_tut_done')) {
+      openWhatsNew();
+    }
+
+    renderSubCategories();
+    renderItem();
   </script>
 </body>
 </html>
