@@ -499,11 +499,11 @@
 	
 	.cart-type-row {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
       gap: 4px;
       margin-top: 6px;
-      width: fit-content;
+      width: 100%;
     }
 
     .cart-type-btn {
@@ -2051,6 +2051,10 @@
             <span class="legend-badge">꩜</span>
             <span>Available for discount bundle</span>
           </div>
+		  <div class="legend-row">
+			<span class="legend-badge">□</span>
+			<span>Available with white outline</span>
+		  </div>
         </div>
       </div>
 
@@ -2195,14 +2199,17 @@
           variants: [
             { name: "Light Ocean Blue",
 			  color: "#88dfff",
+			  colorTags: ["Blue"],
 			  img: "images/ocean/fish1.gif",
 			},
             { name: "Carnation Pink",
 			  color: "#ffb1e6",
+			  colorTags: ["Pink"],
 			  img: "images/ocean/fish2.gif"
 		    },
             { name: "Lavender",
   			  color: "#d5b9f8",
+			  colorTags: ["Purple"],
 			  img: "images/ocean/fish3.gif"
 			},
 			{ name: "Skelly-wag",
@@ -2215,6 +2222,7 @@
           title: "Goldfish",
           price: "₱20",
           symbols: [],
+		  colorTags: ["Orange"],
           desc: "I really like the orange on this one • quite small, very cute",
 		  scale: 0.70,
           img: "images/ocean/goldF.png",
@@ -2223,6 +2231,7 @@
           title: "Articulated Salmon",
           price: "₱80",
           symbols: [],
+		  types: ["Keychain"],
           desc: "They can leap up to 12 feet out of the water to clear waterfalls. • medium-large sized",
           img: "images/ocean/salmon.gif",
 		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • B20(#C2F0CC) • H3(#B3B3B3) • B10(#95D3C2) • B19(#25B88C) • H4(#868686) • F2(#FC3D46) • F1(#FD957B)",
@@ -2233,9 +2242,11 @@
           symbols: ["*"],
 		  desc: "Articulated, joined by jump rings • NOT ANIMATED — animation for demonstration purposes",
           img: "images/ocean/whaleShark.gif",
+		  types: ["Keychain"],
           variants: [
             { name: "Whale Shark",
 			  color: "#388fdf",
+			  colorTags: ["Blue"],
 			  img: "images/ocean/whaleShark.gif",
 			  types: ["Keychain"],
 			},
@@ -2243,6 +2254,7 @@
 			  color: "#858edd",
 			  img: "images/ocean/hammerHead.gif",
 			  types: ["Keychain"],
+			  colorTags: ["Blue"],
 			  price: "₱65",
 			  scale: 1.1,
 			  colorsUsed: "H7(#000000) • D16(#E3E1EE) • D2(#858EDD)"
@@ -2259,6 +2271,7 @@
 			  { name: "Shrumpet",
 			    price: "₱35",
 				color: "#dd422f",
+				colorTags: ["Orange"],
 				img: "images/ocean/shrimp1.png",
 				scale: 0.88,
 				colorsUsed: "H6 (#2F2B2F) • H2(#FFFFFF) • F10(#A74D22) • F13 (#DD422F) • A13(#FFC365) • F5(#D80127) • G13(#B7714A) • A10(#F47E38)",
@@ -2275,6 +2288,7 @@
           variants: [
             { name: "Cobalt Blue",
 			  color: "#50aaf0",
+			  colorTags: ["Blue"],
 			  img: "images/ocean/jellyF2.png"
 			},
             { name: "Forest Green",
@@ -2283,6 +2297,7 @@
 			},
             { name: "Purple",
 			  color: "#ac7bde",
+			  colorTags: ["Purple"],
 			  img: "images/ocean/jellyF3.png"
 			}
           ]
@@ -2293,6 +2308,7 @@
           symbols: ["*", "⟡"],
           desc: "Is this fella cooked? • reminds me of bento",
 		  scale: 0.70,
+		  colorTags: ["Orange"],
           img: "images/ocean/octopus.png",
         },
 		{
@@ -2302,82 +2318,124 @@
           desc: "daddy shark doo doo doo do doo • 4.6cm-9.49cm",
 		  scale: 1.2,
           img: "images/ocean/shark1.png",
+		  colorTags: ["Blue"],
 		  colorsUsed: "D3(#2F54AF) • H7(#000000) • C6(#50AAF0) • C3(#A0E2FB) • E12(#F693BF)",
         },
       ],
-      "Pokémon": [
+	  "Nintendo" : {
+		"Pokémon": [
+          {
+            title: "Pikachu",
+            symbols: [],
+			colorTags: ["Yellow"],
+		    variants: [
+			  { name: "Articulated Pikachu Tail", 
+			    color: "#9d5b3e", 
+		  	    price: "₱75",
+			    img: "images/nintendo/pokemon/pikachu3.gif", 
+			    types: ["Keychain"],
+			    desc: "Animated for fun only, the tail is articulated and detached from body • large sized",
+			    scale: 1.1,
+			    colorsUsed: "H7(#000000) • A4(#FFE953) • A6(#FDAD49) • G7(#9D5B3E) • H2(#FFFFFF)"
+			  },
+              { name: "Sleepy Pikachu", 
+			    color: "#F6D02F", 
+			    price: "₱25",
+			    img: "images/nintendo/pokemon/pikachu1.png", 
+			    desc: " Japanese scientists named a newly discovered retinal protein pikachurin in 2008 after Pikachu's fast electrical moves • small sized",
+			    scale: 0.85,
+			    colorsUsed: "A4 (#FFE953) • F2(#FC3D46) • G7(#9d5b3) • H7(#000000)"
+			  },
+              { name: "Chonkachu", 
+			    color: "#F4B524",
+			    price: "₱25",
+			    img: "images/nintendo/pokemon/pikachu2.png",
+			    desc: "Raichu was originally supposed to evolve into a third, fierce tiger-like Pokémon named Gorochu • small sized",
+			    scale: 0.85,
+			    colorsUsed: "A4 (#FFE953) • F2(#FC3D46) • G7(#9d5b3) • H7(#000000)"
+			  }
+            ]
+		  },
+		  {
+            title: "Mimikyu",
+            price: "₱35",
+            symbols: [],
+            desc: "Its jagged lightning-bolt tail is just a wooden stick it carries around to complete the Pikachu look • small sized",
+		    scale: 0.83,
+            img: "images/nintendo/pokemon/mimikyu1.png",
+		    colorsUsed: "H7(#000000) • G17(#78524B) • G14(#8D614C) • M5(#D0CCAA) • A14(#FD543D)"
+          },
+		  {
+            title: "Applin",
+            price: "₱25",
+            symbols: [],
+            desc: "Its two green eyestalks poke out of the top of the apple to look like leaves, fooling hungry bird Pokémon into thinking it's just ordinary fruit • small sized",
+		    scale: 0.80,
+			colorTags: ["Red"],
+            img: "images/nintendo/pokemon/applin.png",
+		    colorsUsed: "F2(#FC3D46) • F5(#D80127) • H7(#000000) • G5(#ED9435) • A3(#FEFF8B) • B17(#9EB33E)"
+          },
+          {
+            title: "Rowlet",
+            price: "₱25",
+            symbols: [],
+            desc: "The two green leaves on its chest are naturally arranged to look like a dapper little bowtie • small sized",
+		    scale: 0.70,
+            img: "images/nintendo/pokemon/rowlette.png",
+		    colorsUsed: "G7(#000000) • H5(#474747) • H4(#868686) • H2(#FFFFFF) • G9(#E6B483) • G13(#B7714A) • B5(#46CA52) • B3(#A6F5A1) • A7(#ff7c2)"
+          },
+		  {
+            title: "Mudkip",
+			colorTags: ["Blue"],
+			variants: [
+			  {
+				name: "Mudkip 1",
+				price: "₱30",
+				desc: "Mudkip uses its head fin like radar and can still crush huge boulders • small sized",
+				scale: 0.75,
+				color: "#01ACEB",
+				img: "images/nintendo/pokemon/mudkip1.png",
+				colorsUsed: "C8(#1054C0) • C7(#3677D2) • C5(#01ACEB) • C3(#A0E2FB) • C2(#A9F9FC) • A6(#FDAD49) • A7(#FF7C2F) • H2(#FFFFFF)"
+			  },
+			  {
+				name: "Mudkip 2",
+				price: "₱35",
+				desc: "Those orange star-shaped spikes on its cheeks are actually gills used for breathing underwater • small sized",
+				scale: 0.85,
+				color: "#3677D2",
+				symbols: ["□"],
+				img: "images/nintendo/pokemon/mudkip2.png",
+				colorsUsed: "H7(#000000) • F7(#971937) • A10(#F47E38) • C6(#50AAF0) • C7(#3677D2) • D16(#E3E1EE) • H3(#B3B3B3) • H2(#FFFFFF)"
+			  },
+			],
+          }
+        ],
+	   "Legends of Zelda": [
         {
-          title: "Pikachu",
+          title: "Link",
+          price: "₱40",
           symbols: [],
-          img: "images/pokemon/pikachu1.png",
-		  variants: [
-			{ name: "Articulated Pikachu Tail", 
-			  color: "#9d5b3e", 
-			  price: "₱75",
-			  img: "images/pokemon/pikachu3.gif", 
-			  desc: "Animated for fun only, the tail is articulated and detached from body • large sized",
-			  scale: 1.1,
-			  colorsUsed: "H7(#000000) • A4(#FFE953) • A6(#FDAD49) • G7(#9D5B3E) • H2(#FFFFFF)"
-			},
-            { name: "Sleepy Pikachu", 
-			  color: "#F6D02F", 
-			  price: "₱25",
-			  img: "images/pokemon/pikachu1.png", 
-			  desc: " Japanese scientists named a newly discovered retinal protein pikachurin in 2008 after Pikachu's fast electrical moves • small sized",
-			  scale: 0.85,
-			  colorsUsed: "A4 (#FFE953) • F2(#FC3D46) • G7(#9d5b3) • H7(#000000)"
-			},
-            { name: "Chonkachu", 
-			  color: "#F4B524",
-			  price: "₱25",
-			  img: "images/pokemon/pikachu2.png",
-			  desc: "Raichu was originally supposed to evolve into a third, fierce tiger-like Pokémon named Gorochu • small sized",
-			  scale: 0.85,
-			  colorsUsed: "A4 (#FFE953) • F2(#FC3D46) • G7(#9d5b3) • H7(#000000)"
-			}
-          ]
+          desc: "Link almost never speaks full dialogue so players can imagine his voice and project themselves onto him • small sized",
+		  scale: 0.82,
+          img: "images/nintendo/loz/link.png",
+		  colorsUsed: "H7(#000000) • G7(#9D5B3E) • M12(#644749) • G14(#8D614C) • A4(#FFE953) • G5(#ED9435) • G1(#FFE2CE) • H2(#FFFFFF) • C7(#3677D2) • D16(#E3E1EE) • B7(#3DAF80)",
         },
 		{
-          title: "Mimikyu",
-          price: "₱35",
+          title: "Zelda",
+          price: "₱40",
           symbols: [],
-          desc: "Its jagged lightning-bolt tail is just a wooden stick it carries around to complete the Pikachu look • small sized",
-		  scale: 0.83,
-          img: "images/pokemon/mimikyu1.png",
-		  colorsUsed: "H7(#000000) • G17(#78524B) • G14(#8D614C) • M5(#D0CCAA) • A14(#FD543D)"
+          desc: "Princess Zelda was named after Zelda Fitzgerald, the famous American novelist and socialite married to The Great Gatsby author F. Scott Fitzgerald • small sized",
+		  scale: 0.82,
+          img: "images/nintendo/loz/zelda.png",
+		  colorsUsed: "M12(#644749) • H7(#000000) • G14(#8D614C) • G5(#ED9435) • A6(#FDAD49) • A4(#FFE953) • H3(#B3B3B3) • H2(#FFFFFF) • C7(#3677D2) • F5(#D80127) • G1(#FFE2CE) • E5(#F551A2) • E2(#FECDDF) • D8(#C8AEE8)",
         },
-		{
-          title: "Applin",
-          price: "₱25",
-          symbols: [],
-          desc: "Its two green eyestalks poke out of the top of the apple to look like leaves, fooling hungry bird Pokémon into thinking it's just ordinary fruit • small sized",
-		  scale: 0.80,
-          img: "images/pokemon/applin.png",
-		  colorsUsed: "F2(#FC3D46) • F5(#D80127) • H7(#000000) • G5(#ED9435) • A3(#FEFF8B) • B17(#9EB33E)"
-        },
-        {
-          title: "Rowlet",
-          price: "₱25",
-          symbols: [],
-          desc: "The two green leaves on its chest are naturally arranged to look like a dapper little bowtie • small sized",
-		  scale: 0.70,
-          img: "images/pokemon/rowlette.png",
-		  colorsUsed: "G7(#000000) • H5(#474747) • H4(#868686) • H2(#FFFFFF) • G9(#E6B483) • G13(#B7714A) • B5(#46CA52) • B3(#A6F5A1) • A7(#ff7c2)"
-        },
-		{
-          title: "Mudkip",
-          price: "₱30",
-          symbols: [],
-          desc: "Mudkip uses its head fin like radar and can still crush huge boulders • small sized",
-		  scale: 0.75,
-          img: "images/pokemon/mudkip1.png",
-		  colorsUsed: "C8(#1054C0) • C7(#3677D2) • C5(#01ACEB) • C3(#A0E2FB) • C2(#A9F9FC) • A6(#FDAD49) • A7(#FF7C2F) • H2(#FFFFFF)"
-        }
-      ],
+       ],
+	  },
 	  "Sanrio": [
 		{
           title: "Pompompurin",
           symbols: [],
+		  colorTags: ["Yellow"],
 		  variants: [
 		    { name: "Tiny Pompompurin",
 			  color: "#FEFF8B",
@@ -2426,6 +2484,7 @@
 		{
 		  title: "Kuromi",
           symbols: [],
+		  colorTags: ["Purple"],
 		  variants: [
 		    { name: "Tiny Kuromi",
 			  color: "#6E399A",
@@ -2478,6 +2537,7 @@
 		  variants: [
 		    { name: "Tiny Melody",
 			  color: "#F551A2",
+			  colorTags: ["Pink"],
 			  img: "images/sanrio/mymelody1.png",
 			  price: "₱15",
 			  desc: "She debuted in 1975 as Sanrio's bunny version of Little Red Riding Hood, originally wearing a red hood before switching to her iconic pink one • small sized",
@@ -2516,6 +2576,7 @@
             { name: "Salmon Nigiri", 
 			  price: "₱25",
 			  color: "#ffc365", 
+			  colorTags: ["Orange"],
 			  img: "images/matching/sushi1.png", 
 			  scale: 0.78,
 			  colorsUsed: "H7(#000000) • A13(#FFC365) • G1(#FFE2CE) • H2(#FFFFFF) • E2(#FECDDF)",
@@ -2530,6 +2591,7 @@
 			{ name: "Shrimp Sushi", 
 			  price: "₱25",
 			  color: "#ff9a5b", 
+			  colorTags: ["Orange"],
 			  img: "images/matching/sushi3.png", 
 			  scale: 0.78,
 			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • A11(#FF9A5B) • A10(#F47E38) • G1(#FFE2CE) • E2(#FECDDF)",
@@ -2549,7 +2611,8 @@
 			},
             { name: "Purple Jelly", 
 			  price: "₱30",
-			  color: "#ac7bde", 
+			  color: "#ac7bde",
+			  colorTags: ["Purple"],			  
 			  img: "images/matching/jellyfish1.png", 
 			  scale: 0.78,
 			  colorsUsed: "D15(#2F1F90) • D6(#AC7BDE) • E2(#FECDDF)",
@@ -2557,6 +2620,7 @@
             { name: "Pink Jelly", 
 			  price: "₱30",
 			  color: "#e8649e", 
+			  colorTags: ["Pink"],
 			  img: "images/matching/jellyfish2.png", 
 			  scale: 0.78,
 			  colorsUsed: "E4(#E8649E) • F7(#971937) • E1(#FDD3CC)",
@@ -2567,6 +2631,7 @@
           title: "Bear Duo Bundle",
           price: "₱60",
           symbols: ["*"],
+		  types: ["Keychain"],
           desc: "Animated only for funsies, the real keychain only has a danglign tail• Purchase 1 by 1 or buy the duo bundle• small-medium sized",
 		  variants: [
 			{ name: "Bear Bundle", 
@@ -2629,6 +2694,7 @@
             { name: "Red Pikmin", 
 			  price: "₱35",
 			  color: "#d80127", 
+			  colorTags: ["Red"],
 			  img: "images/matching/pikmin1.png", 
 			  scale: 0.89,
 			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • F7(#971937) • B5(#46CA52) • B8(#01803D)",
@@ -2636,6 +2702,7 @@
             { name: "Blue Pikmin", 
 			  price: "₱35",
 			  color: "#01aceb", 
+			  colorTags: ["Blue"],
 			  img: "images/matching/pikmin2.png", 
 			  scale: 0.89,
 			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • C5(#01ACEB) • C8(#1054C0) • C7(#3677D2) • B5(#46CA52) • B14(#ABE84F) • B18(#E6EE49)",
@@ -2643,6 +2710,7 @@
 			{ name: "Yellow Pikmin", 
 			  price: "₱35",
 			  color: "#ffe953", 
+			  colorTags: ["Yellow"],
 			  img: "images/matching/pikmin3.png", 
 			  scale: 0.89,
 			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • A7(#FF7C2F) • H3(#B3B3B3) • D16(#E3E1EE)",
@@ -2655,11 +2723,12 @@
           title: "Daisy",
           price: "₱40",
           symbols: [],
+		  img: "images/flowers/daisy.png",
           desc: "Daisy leaves are actually edible and have a slightly peppery taste that people often toss into salads • 7.85cm-8.4cm",
 		  variants: [
 			{ name: "Daisy w/o stem", 
 			  color: "#ffffff", 
-			  img: "images/flowers/daisy1.png", 
+			  img: "images/flowers/daisy.png", 
 			  colorsUsed: "H7(#000000) • D16(#E3E1EE) • M12(#644749) • F13(#DD422F) • A14(#FD543D) • A4(#FFE953) • C13(#CDE8FF) • H2(#FFFFFF)",
 			  scale: 0.88,
 			},
@@ -2669,6 +2738,7 @@
           title: "Tulip",
           price: "₱35",
           symbols: ["*"],
+		  colorTags: ["Pink"],
           desc: "Untreated, organic tulip petals are safe to eat and taste mildly sweet • small-medium sized",
 		  scale: 0.88,
           img: "images/flowers/tulip.png",
@@ -2680,10 +2750,13 @@
           title: "Wanderer",
           price: "₱75",
           symbols: [],
+		  types: ["Keychain"],
+		  img: "images/genshin/wanderer.gif", 
           desc: "Animated to demonstrate the detachment only • Most suitable as a keychain but be informed that it is quite big, close to the size of a standard palm • large-XL sized",
 		  variants: [
 			{ name: "Wanderer with dangling charms", 
 			  color: "#2f54af", 
+			  colorTags: ["Blue"],
 			  img: "images/genshin/wanderer.gif", 
 			  colorsUsed: "H7(#000000) • D15(#2F1F90) • D3(#2F54AF) • H2(#FFFFFF) • G1(#FFE2CE) • G9(#E6B483) • G13(#B7714A) • G17(#78524B) • G2(#FFC4AA) • C2(#A9F9FC) • C10(#3EBCE2) • C11(#03B9B9) • D7(#6E399A) • D6(#AC7BDE)",
 			},
@@ -2708,6 +2781,7 @@
 		  variants: [
 		    { name: "Cyan T-rex", 
 			  color: "#a0e2fb", 
+			  colorTags: ["Blue"],
 			  img: "images/dinosaur/trex1.png", 
 			  colorsUsed: "H6(#2F2B2F) • C3(#A0E2FB) • C11(#03B9B9) • C10(#3EBCE2) • A3(#FEFF8B)",
 			  scale: 0.88,
@@ -2727,6 +2801,7 @@
             title: "Taiyaki",
 		    price: "₱25",
             symbols: [],
+			colorTags: ["Orange"],
             desc: "I wonder if it has cheese inside • medium sized",
             scale: 0.80,
             img: "images/food/taiyaki.png",
@@ -2741,6 +2816,7 @@
 		    scale: 0.78,
              variants: [
               { name: "Tamagoyaki",
+			    colorTags: ["Yellow"],
 			    color: "#ffe953",
 		  	    img: "images/food/sushi1.png"
 		  	  },
@@ -2750,11 +2826,13 @@
 			  },
               { name: "Tuna Sushi",
 			    color: "#ffa9ad",
+				colorTags: ["Pink"],
 			    img: "images/food/sushi3.png"
 			  },
 			  { name: "Nigiri",
 			    color: "#d80127",
-			    img: "images/food/sushi4.png"
+			    img: "images/food/sushi4.png",
+				colorTags: ["Red"],
 			  }
 			   ],
             },
@@ -2764,7 +2842,8 @@
             title: "Strawberry Shortcake",
 		    price: "₱25",
 			bundleGroup: "strawberry_mania",
-            symbols: [],
+            symbols: ["꩜"],
+			colorTags: ["Pink"],
             desc: "A beautiful cake with a swirl, strawberry might I add • small sized",
             scale: 0.79,
             img: "images/food/strawb_shortC.png",
@@ -2774,7 +2853,8 @@
             title: "Slice of Strawberry Cake",
 		    price: "₱20",
 			bundleGroup: "strawberry_mania",
-            symbols: [],
+            symbols: ["꩜"],
+			colorTags: ["Pink"],
             desc: "The colors are so pretty • small sized",
             scale: 0.85,
             img: "images/food/sliceOfstrawbC.png",
@@ -2784,7 +2864,8 @@
             title: "Shiny Strawberry",
 		    price: "₱25",
 			bundleGroup: "strawberry_mania",
-            symbols: [],
+            symbols: ["꩜"],
+			colorTags: ["Red"],
             desc: "It looks like it tastes sweet • small sized",
             scale: 0.85,
             img: "images/food/strawberry.png",
@@ -2794,9 +2875,10 @@
             title: "Strawberry Macaron",
 		    price: "₱25",
 			bundleGroup: "strawberry_mania",
-            symbols: [],
+            symbols: ["꩜"],
             desc: "Would you eat it as well? • small sized",
             scale: 0.85,
+			colorTags: ["Pink"],
             img: "images/food/macaron.png",
 		    colorsUsed: "F11(#6F201F) F7(#971937) H2(#FFFFFF) F5(#D80127) E15(#F8C7C9) F14(#FFA9AD) F12(#DC1D38)",
             },
@@ -2804,8 +2886,9 @@
             title: "Strawberry Cheesecake",
 		    price: "₱25",
 			bundleGroup: "strawberry_mania",
-            symbols: [],
+            symbols: ["꩜"],
             desc: "Basque? • small sized",
+			colorTags: ["Red"],
             scale: 0.85,
             img: "images/food/cheesecake.png",
 		    colorsUsed: "F11(#6F201F) F7(#971937) F5(#D80127) G1(#FFE2CE) E11(#F9D5DB) F12(#DC1D38) F14(#FFA9AD) E2(#FECDDF) H2(#FFFFFF)",
@@ -2814,8 +2897,9 @@
             title: "Three-layer Strawberry Cake",
 		    price: "₱25",
 			bundleGroup: "strawberry_mania",
-            symbols: [],
+            symbols: ["꩜"],
             desc: "Now this looks like it should be titled strawberry shortcake • small sized",
+			colorTags: ["Pink"],
             scale: 0.85,
             img: "images/food/threeLayercake.png",
 		    colorsUsed: "F11(#6F201F) F7(#971937) H2(#FFFFFF) F5(#D80127) E15(#F8C7C9) F14(#FFA9AD) F12(#DC1D38) ",
@@ -2854,7 +2938,7 @@
             price: "₱60",
             symbols: ["꩜","*"],
             desc: "the animation is for demonstration purposes only • medium sized, 6.3cm-8.6cm main body; 2.2cm-4.4cm tail",
-		    scale: 1.15,
+		    scale: 1.0,
              variants: [
               { name: "Calico",
 			    color: "#ffffff",
@@ -2872,6 +2956,7 @@
 			    color: "#ffc365",
 		  	    img: "images/cats/cat3.gif",
 				bundleGroup: "catDangle_bundle",
+				colorTags: ["Orange"],
 				colorsUsed: "H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • A13(#FFC365) • E14(#FFD1BA)",
 		  	  },
 			  { name: "Savannah",
@@ -2894,6 +2979,7 @@
 			  { name: "Chibi Itadori",
 				color: "#ffa9ad",
 				img: "images/anime/jjk/itadori1.png",
+				colorTags: ["Pink"],
 				scale: 0.85,
 				colorsUsed: "H7(#000000) • G1(#ffe2ce) • G17(#78524B) • F14(#FFA9AD) • F9(#E0677A) • E11(#F9D5DB) • M12(#644749) • G14(#8D614C) • F8(#BC0127) • D3(#2F54AF) • H6(#2F2B2F) • H4(#86868)• G2(#ffc4aa)",
 			  },
@@ -2982,6 +3068,7 @@
             title: "Hinata Shoyo",
             price: "₱30",
             symbols: [],
+			colorTags: ["Orange"],
             desc: "Karasuno #10 • small sized",
             variants: [
 			  { name: "Chibi Hinata",
@@ -3082,6 +3169,7 @@
 			  price: "₱45",
 				color: "#d80127",
 				img: "images/anime/op/luffy1.png",
+				colorTags: ["Red"],
 				colorsUsed: "H7(#000000) • G3(#F4C3A5) • G5(#ED9435) • F5(#D80127) • F7(#971937) • A4(#FFE953) • H2(#FFFFFF) • H3(#B3B3B3) • H4(#868686)",
 			  },
 			 ],
@@ -3092,7 +3180,7 @@
 			symbols: [],
 			desc: "His iconic mustache was originally meant to be nose hair • large sized",
 			img: "images/anime/op/roger1.png",
-			scale: 1.1,
+			colorTags: ["Red"],
 			colorsUsed: "H7(#000000) • H2(#FFFFFF) • C13(#CDE8FF) • F5(#D80127) • A4(#FFE953) • G8(#592A21) • M5(#D0CCAA) • H3(#B3B3B3) • F7(#971937)",
 			},
 		   ],
@@ -3100,6 +3188,7 @@
 			{
             title: "Michael Kaiser",
             symbols: [],
+			colorTags: ["Yellow"],
             desc: "He has a secret fear of milk because of his abusive childhood •  small sized",
             variants: [
 			  { name: "w/o crown",
@@ -3128,6 +3217,7 @@
 			  price: "₱30",
 				color: "#f8c7c9",
 				img: "images/anime/tbhk/yashiro1.png",
+				colorTags: ["Pink"],
 				desc: "Nene Yashiro owns a pet Djungarian hamster named Black Canyon in the original manga • small sized",
 				scale: 0.85,
 				colorsUsed: "H7(#000000) • H6(#474747) • E15(#F8C7C9) • F9(#E0677A) • F7(#971937) • B20(#C2F0CC) • H2(#FFFFFF) • G2(#ffc4aa) • F14(#ffa9ad)",
@@ -3138,12 +3228,13 @@
 		   "My Hero Academia": [
 			{
             title: "Keigo Takami",
-            symbols: [],
             variants: [
 			  { name: "Chibi Hawks",
 			  price: "₱95",
 				color: "#d80127",
 				img: "images/anime/mha/hawks1.png",
+				symbols: ["□"],
+				colorTags: ["Yellow"],
 				desc: "At 18, he became the youngest Pro Hero to establish his own agency and the fastest to ever break into the Top 10 rankings • large sized",
 				scale: 1.09,
 				colorsUsed: "H7(#000000) • H2(#FFFFFF) • C7(#3677D2) • A4(#FFE953) • F7(#971937) • D15(#2F1F90) • F5(#D80127) • A6(#FDAD49) • A7(#FF7C2F) • G5(#ED9435) • G1(#FFE2CE) • F1(#FD957B) • G2(#FFC4AA)",
@@ -3158,6 +3249,7 @@
 		  title: "Spongebob",
 		  price: "₱25",
 		  symbols: ["꩜"],
+		  colorTags: ["Yellow"],
 		  desc: "Who lives in a pineapple under the sea? • small sized",
 			variants: [
 			{ name: "Chibi Spongebob",
@@ -3193,6 +3285,7 @@
 		   bundleGroup: "chibi_spongebob_set",
 		   desc: "Who lives in a... rock? • small sized",
 		   img: "images/spongebob/patrick1.png",
+		   colorTags: ["Pink"],
 		   scale: 0.85,
 		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • E2(#FECDDF) • E3(#ffb7e7) • B14(#ABE84F) • D6(#AC7BDE) • D11(#A296C5)",
 		},
@@ -3203,6 +3296,7 @@
 		   bundleGroup: "chibi_spongebob_set",
 		   desc: "If i play the clarinet • small sized",
 		   img: "images/spongebob/squid1.png",
+		   colorTags: ["Blue"],
 		   scale: 0.85,
 		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • G8(#592A21) • A6(#FDAD49) • C3(#a0e2fb) • C5(#01ACEB)",
 		},
@@ -3213,6 +3307,7 @@
 		   bundleGroup: "chibi_spongebob_set",
 		   desc: "Spongebob's beloved pet • small sized",
 		   img: "images/spongebob/gary.png",
+		   colorTags: ["Blue"],
 		   scale: 0.60,
 		   colorsUsed: "H7(#000000) • B18(#E6EE49) • C3(#A0E2FB) • E3(#FFB7E7) • D6(#AC7BDE) • F5(#D80127)",
 	  	},
@@ -3221,9 +3316,10 @@
 		   price: "₱25",
 		   symbols: ["꩜"],
 		   bundleGroup: "chibi_spongebob_set",
-		  desc: "I see a the spiting image of capitalism • small sized",
+		   desc: "I see a the spiting image of capitalism • small sized",
 		   img: "images/spongebob/krabs1.png",
 		   scale: 0.85,
+		   colorTags: ["Red"],
 		   colorsUsed: "H7(#000000) • H2(#FFFFFF) • F5(#D80127) • D9(#d8c5ee) • D6(#AC7BDE) • D7(#6E399A) • A3(#FEFF8B)",
 		},
 		{
@@ -3254,6 +3350,7 @@
 		   desc: "Drivign Instructor • small sized",
 		   img: "images/spongebob/puff.png",
 		   scale: 0.85,
+		   colorTags: ["Yellow"],
 		   colorsUsed: "H7(#000000) • A3(#feff8) • C8(#1054C0) • F4(#FC283C ) • H2(#FFFFFF) • G1(#FFE2CE) • F10(#A74D22) • A6(#FDAD49) • G9(#E6B483) • E3(#FFB7E7) • B19(#25B88C) • B10(#95D3C2)",
 		},
 		{
@@ -3274,6 +3371,7 @@
 		   symbols: ["꩜"],
 		   desc: "To my bestfriend! • small-sized",
 		   img: "images/cartoons/adventureTime/finn1.png",
+		   colorTags: ["Blue"],
 		   scale: 0.75,
 		   bundleGroup: "buddies",
 		   colorsUsed: "H7(#000000) • G1(#FFE2CE) • B5(#46CA52) • H2(#FFFFFF) • C5(#01ACEB) • C8(#1054C0)"
@@ -3283,6 +3381,7 @@
 		   price: "₱25",
 		   symbols: ["꩜"],
 		   desc: "To my bestfriend! • small-sized",
+		   colorTags: ["Orange"],
 		   img: "images/cartoons/adventureTime/jake1.png",
 		   scale: 0.75,
 		   bundleGroup: "buddies",
@@ -3297,12 +3396,70 @@
 		   scale: 0.75,
 		   colorsUsed: "H7(#000000) • H5(#474747) • B10(#95D3C2) • B20(#C2F0CC) • A4(#FFE953) • F5(#D80127) • C5(#01ACEB) • B5(#46CA52) • C8(#1054C0)"
 		 },
+		 {
+		   title: "Princess Bubblegum",
+		   price: "₱25",
+		   symbols: [],
+		   desc: "LETS OG LESBIANS!!!! • small-sized",
+		   img: "images/cartoons/adventureTime/PB.png",
+		   scale: 0.79,
+		   colorsUsed: "E6(#F13D74) • E4(#E8649E) • E3(#FFB7E7) • H7(#000000) • A6(#FDAD49) • C5(#01ACEB)"
+		 },
+		 {
+		   title: "Marceline the Vampire Queen",
+		   price: "₱25",
+		   symbols: [],
+		   desc: "LETS OG LESBIANS!!!! • small-sized",
+		   img: "images/cartoons/adventureTime/marcy.png",
+		   scale: 0.79,
+		   colorsUsed: "H7(#000000) • H3(#B3B3B3) • D3(#2F54AF) • F5(#D80127)"
+		 },
 	   ],
+	    "Yo-kai Watch": [
+		  {
+		    title: "Jibanyan",
+		    price: "₱40",
+		    symbols: [],
+		    desc: "His two flaming tails and cat spirit design are inspired by the Nekomata, a two-tailed cat spirit from Japanese folklore • small-medium sized",
+		    img: "images/cartoons/yokai/jibanyan.png",
+		    scale: 0.82,
+		    colorsUsed: "H7(#000000) • A4(#FFE953) • H2(#FFFFFF) • A7(#FF7C2F) • F5(#D80127) • E6(#F13D74) • D13(#B90295) • C8(#1054C0) • C2(#A9F9FC)",
+		  },
+		  {
+		    title: "Komasan",
+		    price: "₱40",
+		    symbols: [],
+		    desc: "Just like a tanuki from Japanese folklore, Komasan can place a leaf on his head to transform into a human teenager when he wants to blend in • small-medium sized",
+		    img: "images/cartoons/yokai/komasan.png",
+		    scale: 0.82,
+		    colorsUsed: "H7(#000000) • H2(#FFFFFF) • A3(#FEFF8B) • E2(#FECDDF) • F2(#FC3D46) • B14(#ABE84F) • B8(#01803D) • C3(#A0E2FB) • C5(#01ACEB) • C7(#3677D2)",
+		  },
+		  {
+		    title: "Walkappa",
+		    price: "₱40",
+		    symbols: [],
+		    desc: "He eventually teams up with fellow kappas Kapper and Faux Kappa to form a rap group called Mizukakitai, with Walkappa acting as the DJ • small-medium sized",
+		    img: "images/cartoons/yokai/walkappa.png",
+		    scale: 0.82,
+		    colorsUsed: "H7(#000000) • H2(#FFFFFF) • C7(#3677D2) • A4(#FFE953) • F5(#D80127) • B5(#46CA52) • B3(#A6F5A1) • C10(3EBCE2)",
+		  },
+		],
+		"Rabbids Invasion": [
+		  {
+		    title: "Rabbid",
+			price: "₱60",
+			symbols: [],
+			desc: "Rabbids originally started as villains in the Rayman video game series in 2006 before becoming so popular that they eclipsed Rayman and spun off into their own franchise • medium-large sized",
+			img: "images/cartoons/ri/rabbid.png",
+			colorsUsed: "H7(#0000000) • H4(#868686) • H2(#FFFFFF) • E15(#F8C7C9) • F6(#982F26) • F5(#D80127)",
+		  },
+		],
 	  },
       "Fruits": [
         {
           title: "Tangerine",
           price: "₱15",
+		  colorTags: ["Orange"],
           symbols: [],
           desc: "Mandarin? Orange? Ponkan? • small sized",
 		  scale: 0.65,
@@ -3314,6 +3471,7 @@
           symbols: [],
           desc: "Toe-mae-toe? Toh-mah-toh? • small sized",
 		  scale: 0.65,
+		  colorTags: ["Red"],
           img: "images/fruits/tomato.png",
 		  colorsUsed: "F7(#971937) • B14(#ABE84F) • F3(#EE4E3E) • G8(#592A21) • F1(#FD957B) • B12(#2B6947)",
         },
@@ -3324,6 +3482,7 @@
           desc: "You have to try this with powdered milk • small sized",
 		  scale: 0.80,
           img: "images/fruits/dragonFruit.png",
+		  colorTags: ["Pink"],
 		  colorsUsed: "F11(#6F201F) • E11(#F9D5DB) • E14(#FFD1BA) • E4(#E8649E) • E6(#F13D74) • F14(#FFA9AD) • B8(#01803D) • B20(#C2F0CC) • B14(#ABE84F)",
         }
       ],
@@ -3338,36 +3497,91 @@
 		  colorsUsed: "F6(#982F26) • F11(#6F201F) • G5(#ED9435) • H3(#B3B3B3) • G14(#8D614C) • E1(#FDD3CC) • A11(#FF9A5B)",
         },
       ],
-	  "Legends of Zelda": [
-        {
-          title: "Link",
-          price: "₱40",
-          symbols: [],
-          desc: "Link almost never speaks full dialogue so players can imagine his voice and project themselves onto him • small sized",
-		  scale: 0.82,
-          img: "images/loz/zelda.png",
-		  colorsUsed: "H7(#000000) • G7(#9D5B3E) • M12(#644749) • G14(#8D614C) • A4(#FFE953) • G5(#ED9435) • G1(#FFE2CE) • H2(#FFFFFF) • C7(#3677D2) • D16(#E3E1EE) • B7(#3DAF80)",
-        },
-      ],
 	  "K-Pop": [
         {
-          title: "Samhani",
+          title: "Boy Next Door",
           price: "₱25",
           symbols: [],
-          desc: " When he gets too stressed, he literally explodes and turns into a liquid • small sized",
-		  scale: 0.80,
-          img: "images/kpop/312.png",
-		  colorsUsed: "B17(#9EB33E) • B14(#ABE84F) • A3(#FEFF8B) • H7(#000000) • H2(#FFFFFF) • B5(#46CA52)",
+		  variants: [
+			{ name: "Samhani",
+			  desc: " When he gets too stressed, he literally explodes and turns into a liquid • small sized",
+			  scale: 0.80,
+			  color: "#cde8ff",
+			  img: "images/kpop/312.png",
+			  colorsUsed: "B17(#9EB33E) • B14(#ABE84F) • A3(#FEFF8B) • H7(#000000) • H2(#FFFFFF) • B5(#46CA52)",
+			},
+			{ name: "Han Tatpung",
+              desc: "his favorite food is shark meat • small sized",
+			  scale: 0.80,
+			  img: "images/kpop/tatpung.png",
+			  color: "#B3B3B3",
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • H3(#B3B3B3) • H4(#868686) • C13(#cde8ff) • C6(#50AAF0) • E2(#FECDDF)",
+			}
+		  ]
         },
 		{
-          title: "Han Tatpung",
-          price: "₱25",
-          symbols: [],
-          desc: "his favorite food is shark meat • small sized",
-		  scale: 0.80,
-          img: "images/kpop/tatpung.png",
-		  colorsUsed: "H7(#000000) • H2(#FFFFFF) • H3(#B3B3B3) • H4(#868686) • C13(#cde8ff) • C6(#50AAF0) • E2(#FECDDF)",
-        },
+		  title: "BT21",
+		  symbols: [],
+		  price: "₱25",
+		  variants: [
+		    { name: "Cooky",
+			  desc: "Despite his cute pink bunny appearance, he works out constantly and becomes muscular when he gets mad • small sized",
+			  scale: 0.85,
+			  bundleGroup: "bt21",
+			  img: "images/kpop/B1.png",
+			  color: "#FFB7E7",
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • E3(#FFB7E7)",
+			},
+			{ name: "Mang",
+			  desc: "He kept his true face hidden behind a horse mask for years before finally unmasking in April 2023 • small sized",
+			  scale: 0.85,
+			  img: "images/kpop/B2.png",
+			  bundleGroup: "bt21",
+			  color: "#01ACEB",
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • C5(#01ACEB) • C8(#1054C0) • E5(#F551A2)",
+			},
+			{ name: "Chimmy",
+			  desc: "He is known for his signature yellow hoodie and loves playing the harmonica • small sized",
+			  scale: 0.85,
+			  img: "images/kpop/B3.png",
+			  bundleGroup: "bt21",
+			  color: "#FDAD49",
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • E5(#F551A2) • A6(#FDAD49)",
+			},
+			{ name: "RJ",
+			  desc: "Whenever RJ gets dirty, he transforms into an angry, rebellious alter ego named DJ • small sized",
+			  scale: 0.85,
+			  img: "images/kpop/B4.png",
+			  bundleGroup: "bt21",
+			  color: "#FFFFFF",
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • E5(#F551A2) • F5(#D80127)",
+			},
+			{ name: "Shooky",
+			  desc: "He is a tiny magic cookie who is terrified of milk because it makes him soggy • small sized",
+			  scale: 0.85,
+			  img: "images/kpop/B5.png",
+			  bundleGroup: "bt21",
+			  color: "#9D5B3E",
+			  colorsUsed: "H7(#000000) • G7(#9D5B3E) • G8(#592A21)",
+			},
+			{ name: "Koya",
+			  desc: "His ears are actually detachable and pop right off whenever he gets startled • small sized",
+			  scale: 0.85,
+			  img: "images/kpop/B6.png",
+			  bundleGroup: "bt21",
+			  color: "#A0E2FB",
+			  colorsUsed: "H7(#000000) • H2(#FFFFFF) • C3(#A0E2FB) • C8(#1054C0)",
+			},
+			{ name: "Tata",
+			  desc: "He is a crown prince from Planet BT who has supernatural powers and a hyper-elastic, stretchy body • small sized",
+			  scale: 0.85,
+			  img: "images/kpop/B7.png",
+			  bundleGroup: "bt21",
+			  color: "#D80127",
+			  colorsUsed: "H7(#000000) • F5(#D80127) • A4(#FFE953)",
+			},
+		  ]
+		},
       ],
       
 	  "Misc": [
@@ -3378,6 +3592,7 @@
           desc: "Reminds me of jellycats • small-medium sized",
 		  scale: 0.95,
           img: "images/misc/cloudcatcher.png",
+		  colorTags: ["Blue"],
 		  colorsUsed: "H2(#FFFFFF) • C13 (#CDE8FF) • C6 (#50AAF0) • E1 (#FDD3CC) • H7(#000000) • H1(#E2E2E2) • E12(#F693BF)",
         },
 		{
@@ -3387,6 +3602,7 @@
           desc: "the grey-ish white in the center will be translucent beads • quiet large",
 		  scale: 1.1,
           img: "images/misc/rabitframe.png",
+		  colorTags: ["Red"],
 		  colorsUsed: "F8(#bc0127) • H2(#FFFFFF) • H1(#E2E2E2) • G8(#592A21)  • A11(#FF9A5B) • G7 (#9D5B3E)",
         },
 		{
@@ -3396,6 +3612,7 @@
           desc: "seriously so beautiful??? • quiet large",
 		  scale: 1.1,
           img: "images/misc/butterfly.png",
+		  colorTags: ["Blue"],
 		  colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • C6(#50AAF0) • C7(#3677D2) • H1(#E2E2E2)",
         },
 		{
@@ -3408,6 +3625,107 @@
         },
       ],
     };
+	// =========================================
+    // MANUAL "COLORS" CATEGORY BUILDER (All Variants Become Standalone Keychains!)
+    // =========================================
+	(function buildManualColorsCategory() {
+      const colorOrder = [
+        "Pink", "Red", "Orange", "Yellow", "Green",
+        "Blue", "Purple", "Brown", "Black", "White", "Grey"
+      ];
+      const colorBuckets = {};
+      const seenPerBucket = {};
+
+      function addStandaloneColorItem(tag, itemObj, sourceCat, variantObj = null) {
+        if (!tag || typeof tag !== 'string') return;
+        const cleanTag = tag.trim();
+        if (!cleanTag) return;
+        if (!colorBuckets[cleanTag]) {
+          colorBuckets[cleanTag] = [];
+          seenPerBucket[cleanTag] = new Set();
+        }
+
+        const uniqueId = variantObj
+          ? `${sourceCat}::${itemObj.title}::${variantObj.name || ''}`
+          : `${sourceCat}::${itemObj.title}`;
+
+        if (seenPerBucket[cleanTag].has(uniqueId)) return;
+        seenPerBucket[cleanTag].add(uniqueId);
+
+        const sourceVar = variantObj;
+
+        // Build a standalone item with NO variants array
+        const standaloneItem = {
+          title: variantObj && variantObj.name ? variantObj.name : itemObj.title,
+          price: (sourceVar && sourceVar.price) || itemObj.price,
+          symbols: (sourceVar && Array.isArray(sourceVar.symbols)) ? sourceVar.symbols : (itemObj.symbols || []),
+          desc: (sourceVar && sourceVar.desc) || itemObj.desc || '',
+          img: (sourceVar && sourceVar.img) || itemObj.img || '',
+          scale: (sourceVar && sourceVar.scale) || itemObj.scale || 1,
+          colorsUsed: (sourceVar && sourceVar.colorsUsed) || itemObj.colorsUsed || '',
+          types: (sourceVar && sourceVar.types) || itemObj.types,
+          accessories: (sourceVar && sourceVar.accessories) || itemObj.accessories,
+          bundleGroup: (sourceVar && sourceVar.bundleGroup !== undefined) ? sourceVar.bundleGroup : itemObj.bundleGroup
+        };
+
+        colorBuckets[cleanTag].push(standaloneItem);
+      }
+
+      Object.entries(catalog).forEach(([catName, catValue]) => {
+        if (catName === "Colors") return;
+        const groups = Array.isArray(catValue) ? [catValue] : Object.values(catValue);
+        groups.forEach((itemList) => {
+          itemList.forEach((item) => {
+            const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+
+            // 1. If colorTags is on the MAIN item:
+            if (Array.isArray(item.colorTags)) {
+              item.colorTags.forEach((tag) => {
+                if (hasVariants) {
+                  // Expand ALL variants into separate standalone keychains
+                  item.variants.forEach(v => addStandaloneColorItem(tag, item, catName, v));
+                } else {
+                  addStandaloneColorItem(tag, item, catName, null);
+                }
+              });
+            }
+
+            // 2. If colorTags is on a SPECIFIC variant:
+            if (hasVariants) {
+              item.variants.forEach((v) => {
+                if (Array.isArray(v.colorTags)) {
+                  v.colorTags.forEach(tag => addStandaloneColorItem(tag, item, catName, v));
+                }
+              });
+            }
+          });
+        });
+      });
+
+      const orderedColors = {};
+      colorOrder.forEach((c) => {
+        if (colorBuckets[c] && colorBuckets[c].length > 0) {
+          orderedColors[c] = colorBuckets[c];
+        }
+      });
+      Object.keys(colorBuckets).forEach((c) => {
+        if (!orderedColors[c] && colorBuckets[c].length > 0) {
+          orderedColors[c] = colorBuckets[c];
+        }
+      });
+
+      if (Object.keys(orderedColors).length > 0) {
+        const reordered = {};
+        Object.keys(catalog).forEach((catKey) => {
+          reordered[catKey] = catalog[catKey];
+          if (catKey === "Ocean") {
+            reordered["Colors"] = orderedColors;
+          }
+        });
+        Object.keys(catalog).forEach(k => delete catalog[k]);
+        Object.assign(catalog, reordered);
+      }
+    })();
     const categories = Object.keys(catalog);
     let currentCategory = categories[0];
     let currentIndex = 0;
@@ -3488,6 +3806,12 @@
         label: "Bestfriends?",
         requiredQty: 2,
         bundlePrice: 40,
+        uniqueOnly: true
+      },
+	  bt21: {
+        label: "BT21 Pack (All 7)",
+        requiredQty: 7,
+        bundlePrice: 140,
         uniqueOnly: true
       },
     };
@@ -3668,7 +3992,8 @@
         }
       }
 
-      const itemScale = (activeVariant && activeVariant.scale) || item.scale || 1;
+	  const baseScale = (activeVariant && activeVariant.scale) || item.scale || 1;
+      const itemScale = currentCategory === "Colors" ? Math.max(0.2, +(baseScale - 0.10).toFixed(2)) : baseScale;
       itemImg.style.setProperty('--item-scale', itemScale);
       itemImg.style.opacity = 0;
       itemImg.style.transform = `scale(${itemScale * 0.96})`;
@@ -3749,6 +4074,42 @@
       }
       renderCart();
     }
+	
+	function removeCartItem(idx) {
+      if (!cart[idx]) return;
+      cart.splice(idx, 1);
+      renderCart();
+    }
+	// Type surcharges (Keychain = base price; Pin = +₱10 + 5%/10%; Magnet = +₱10 + 15%)
+    const PIN_BASE_FEE = 10;
+    const PIN_PERCENT = 0.05;      // Change to 0.10 for 10%
+    const MAGNET_BASE_FEE = 10;
+    const MAGNET_PERCENT = 0.25;   // +15% of base price
+
+    function getEffectiveUnitPrice(entry) {
+      const base = entry.numPrice || 0;
+      const allowedTypes = Array.isArray(entry.types) && entry.types.length > 0
+        ? entry.types
+        : ["Keychain", "Pin", "Magnet"];
+      const chosenType = allowedTypes.includes(entry.selectedType) ? entry.selectedType : allowedTypes[0];
+
+      if (chosenType === 'Pin') {
+        return Math.round(base + PIN_BASE_FEE + (base * PIN_PERCENT));
+      }
+      if (chosenType === 'Magnet') {
+        return Math.round(base + MAGNET_BASE_FEE + (base * MAGNET_PERCENT));
+      }
+      return base; // Keychain keeps exact base catalog price
+    }
+	function applyTypeSurcharge(amount, chosenType) {
+      if (chosenType === 'Pin') {
+        return Math.round(amount + PIN_BASE_FEE + (amount * PIN_PERCENT));
+      }
+      if (chosenType === 'Magnet') {
+        return Math.round(amount + MAGNET_BASE_FEE + (amount * MAGNET_PERCENT));
+      }
+      return amount; // Keychain keeps exact base/discounted price
+    }
 
     function calculateCartTotals() {
       let subtotal = 0;
@@ -3756,16 +4117,22 @@
 
       cart.forEach((entry) => {
         const qty = entry.qty || 1;
-        const lineTotal = entry.numPrice * qty;
+        const unitPrice = getEffectiveUnitPrice(entry);
+        const lineTotal = unitPrice * qty;
         subtotal += lineTotal;
 
         if (entry.bundleGroup && bundleDeals[entry.bundleGroup]) {
           if (!groupTotals[entry.bundleGroup]) {
-            groupTotals[entry.bundleGroup] = { qty: 0, rawCost: 0, items: [] };
+            groupTotals[entry.bundleGroup] = { qty: 0, rawCost: 0, baseRawCost: 0, items: [] };
           }
           groupTotals[entry.bundleGroup].qty += qty;
           groupTotals[entry.bundleGroup].rawCost += lineTotal;
-          groupTotals[entry.bundleGroup].items.push({ numPrice: entry.numPrice, qty });
+          groupTotals[entry.bundleGroup].baseRawCost += (entry.numPrice || 0) * qty;
+          groupTotals[entry.bundleGroup].items.push({
+            numPrice: unitPrice,
+            basePrice: entry.numPrice || 0,
+            qty
+          });
         }
       });
 
@@ -3773,43 +4140,65 @@
       const appliedDeals = [];
 
       Object.keys(groupTotals).forEach((groupKey) => {
-      const deal = bundleDeals[groupKey];
-      const grp = groupTotals[groupKey];
+        const deal = bundleDeals[groupKey];
+        const grp = groupTotals[groupKey];
+        const chosenBundleType = bundleSelectedTypes[groupKey] || 'Keychain';
 
-      if (deal.uniqueOnly) {
-        if (grp.items.length >= deal.requiredQty) {
-          const setCount = Math.min(...grp.items.map(it => it.qty));
-          const oneSetRawCost = grp.items.reduce((sum, it) => sum + it.numPrice, 0);
-          const rawBundleCost = oneSetRawCost * setCount;
-          const savings = Math.max(0, rawBundleCost - (setCount * deal.bundlePrice));
-          if (savings > 0) {
-            totalDiscount += savings;
-            appliedDeals.push({
-              groupKey,
-              label: setCount > 1 ? `${deal.label} ×${setCount}` : deal.label,
-              savings,
-			  percentOff: Math.round((savings / rawBundleCost) * 100)
-            });
+        if (deal.uniqueOnly) {
+          if (grp.items.length >= deal.requiredQty) {
+            const setCount = Math.min(...grp.items.map(it => it.qty));
+            const oneSetRawCost = grp.items.reduce((sum, it) => sum + it.numPrice, 0);
+            const rawBundleCost = oneSetRawCost * setCount;
+
+            // Base discounted bundle price + type surcharge (Pin/Magnet) on that discounted bundle price
+            const baseDiscountedBundle = setCount * deal.bundlePrice;
+            const finalBundlePrice = applyTypeSurcharge(baseDiscountedBundle, chosenBundleType);
+            const savings = Math.max(0, rawBundleCost - finalBundlePrice);
+
+            const oneSetBaseCost = grp.items.reduce((sum, it) => sum + it.basePrice, 0) * setCount;
+            const percentOff = oneSetBaseCost > 0
+              ? Math.round(((oneSetBaseCost - baseDiscountedBundle) / oneSetBaseCost) * 100)
+              : Math.round((savings / rawBundleCost) * 100);
+
+            if (savings > 0) {
+              totalDiscount += savings;
+              appliedDeals.push({
+                groupKey,
+                label: setCount > 1 ? `${deal.label} ×${setCount}` : deal.label,
+                savings,
+                percentOff
+              });
+            }
+          }
+        } else {
+          const bundleCount = Math.floor(grp.qty / deal.requiredQty);
+          if (bundleCount > 0) {
+            const avgUnitPrice = grp.rawCost / grp.qty;
+            const rawBundleCost = avgUnitPrice * (bundleCount * deal.requiredQty);
+
+            // Base discounted bundle price + type surcharge (Pin/Magnet) on that discounted bundle price
+            const baseDiscountedBundle = bundleCount * deal.bundlePrice;
+            const finalBundlePrice = applyTypeSurcharge(baseDiscountedBundle, chosenBundleType);
+            const savings = Math.max(0, Math.round(rawBundleCost - finalBundlePrice));
+
+            const avgBasePrice = grp.baseRawCost / grp.qty;
+            const rawBaseBundleCost = avgBasePrice * (bundleCount * deal.requiredQty);
+            const percentOff = rawBaseBundleCost > 0
+              ? Math.round(((rawBaseBundleCost - baseDiscountedBundle) / rawBaseBundleCost) * 100)
+              : Math.round((savings / rawBundleCost) * 100);
+
+            if (savings > 0) {
+              totalDiscount += savings;
+              appliedDeals.push({
+                groupKey,
+                label: bundleCount > 1 ? `${deal.label} ×${bundleCount}` : deal.label,
+                savings,
+                percentOff
+              });
+            }
           }
         }
-      } else {
-        const bundleCount = Math.floor(grp.qty / deal.requiredQty);
-        if (bundleCount > 0) {
-          const avgUnitPrice = grp.rawCost / grp.qty;
-          const rawBundleCost = avgUnitPrice * (bundleCount * deal.requiredQty);
-          const savings = Math.max(0, Math.round(rawBundleCost - (bundleCount * deal.bundlePrice)));
-          if (savings > 0) {
-            totalDiscount += savings;
-            appliedDeals.push({
-              groupKey,
-              label: bundleCount > 1 ? `${deal.label} ×${bundleCount}` : deal.label,
-              savings,
-			  percentOff: Math.round((savings / rawBundleCost) * 100)
-            });
-          }
-        }
-      }
-    });
+      });
 
       const totalDiscountRounded = Math.round(totalDiscount);
       const finalTotal = Math.max(0, subtotal - totalDiscountRounded);
@@ -3823,7 +4212,11 @@
       cart[idx].selectedType = chosenType;
       renderCart();
     }
-
+	function toggleCartItemOutline(idx) {
+      if (!cart[idx]) return;
+      cart[idx].whiteOutline = !cart[idx].whiteOutline;
+      renderCart();
+    }
     function duplicateCartItemWithType(idx) {
       const orig = cart[idx];
       if (!orig) return;
@@ -3895,13 +4288,22 @@
       );
 
       const itemsHtml = cart.map((entry, idx) => {
-        const qty = entry.qty || 1;
-        const lineTotal = entry.numPrice * qty;
+		const qty = entry.qty || 1;
+        const basePrice = entry.numPrice || 0;
+        const unitPrice = getEffectiveUnitPrice(entry);
+        const extraAmt = Math.max(0, unitPrice - basePrice);
+        const lineTotal = unitPrice * qty;
+
         const allowedTypes = Array.isArray(entry.types) && entry.types.length > 0
           ? entry.types
           : ["Keychain", "Pin", "Magnet"];
         const currentType = allowedTypes.includes(entry.selectedType) ? entry.selectedType : allowedTypes[0];
         entry.selectedType = currentType;
+
+        const extraTag = extraAmt > 0
+          ? ` + ₱${extraAmt.toLocaleString()}`
+          : '';
+        const unitPriceLabel = `${entry.sub ? `${entry.sub} • ` : ''}₱${basePrice.toLocaleString()}${extraTag}`;
 
         const isBundled = entry.bundleGroup && activeBundleGroups.has(entry.bundleGroup);
 		const typeButtonsHtml = isBundled
@@ -3919,20 +4321,26 @@
                   style="border-style:dashed; color:var(--text-muted);"
                   onclick="event.stopPropagation(); duplicateCartItemWithType(${idx})">+ Type</button>
               ` : ''}
+				  ${Array.isArray(entry.symbols) && entry.symbols.includes('□') ? `
+                  <button type="button"
+                          class="cart-type-btn ${entry.whiteOutline ? 'active' : ''}"
+                          onclick="event.stopPropagation(); toggleCartItemOutline(${idx})">White Outline</button>
+                ` : ''}
             </div>`;
 
-        return `
-          <div class="cart-item">
-            <div class="cart-item-info">
-              <span class="cart-item-name">${entry.title}</span>
-              <span class="cart-item-sub">${entry.sub ? `${entry.sub} • ` : ''}₱${lineTotal.toLocaleString()}</span>
-              ${typeButtonsHtml}
-            </div>
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" ${idx === 0 ? 'id="tut-qty-minus"' : ''} onclick="event.stopPropagation(); updateCartQty(${idx}, -1)" aria-label="Decrease quantity">−</button>
-              <span class="qty-num" ${idx === 0 ? 'id="tut-qty-num"' : ''}>${qty}</span>
-              <button type="button" class="qty-btn" ${idx === 0 ? 'id="tut-qty-plus"' : ''} onclick="event.stopPropagation(); updateCartQty(${idx}, 1)" aria-label="Increase quantity">+</button>
-            </div>
+	    return `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <span class="cart-item-name">${entry.title}</span>
+            <span class="cart-item-sub">${unitPriceLabel}</span>
+            ${typeButtonsHtml}
+          </div>
+             <div class="qty-controls">
+				<button type="button" class="qty-btn" ${idx === 0 ? 'id="tut-qty-minus"' : ''} onclick="event.stopPropagation(); updateCartQty(${idx}, -1)" aria-label="Decrease quantity">−</button>
+				<span class="qty-num" ${idx === 0 ? 'id="tut-qty-num"' : ''}>${qty}</span>
+				<button type="button" class="qty-btn" ${idx === 0 ? 'id="tut-qty-plus"' : ''} onclick="event.stopPropagation(); updateCartQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+				<button type="button" class="cart-remove-btn" onclick="event.stopPropagation(); removeCartItem(${idx})" aria-label="Remove item" title="Remove item">✕</button>
+			</div>
           </div>
         `;
       }).join('');
@@ -4048,7 +4456,8 @@
       const fullLabel = `${currentCategory} - ${item.title}${variantName ? ` (${variantName})` : ''}${accTag}`;
       const accExtraTotal = orderedPieces.reduce((sum, p) => sum + (p.price || 0), 0);
       const numPrice = (parseInt(String(activePriceStr).replace(/[^\d]/g, ''), 10) || 0) + accExtraTotal;
-      const existingIdx = cart.findIndex((entry) => entry.fullLabel === fullLabel);
+	  const defaultWhiteOutline = activeSymbols.includes('□');
+      const existingIdx = cart.findIndex((entry) => entry.fullLabel === fullLabel && Boolean(entry.whiteOutline) === defaultWhiteOutline);
       if (existingIdx !== -1) {
         cart[existingIdx].qty = (cart[existingIdx].qty || 1) + 1;
         cart[existingIdx].symbols = activeSymbols;
@@ -4066,7 +4475,8 @@
           symbols: activeSymbols,
           bundleGroup: activeBundleGroup,
           types: activeTypes,
-          selectedType: activeTypes[0]
+          selectedType: activeTypes[0],
+          whiteOutline: defaultWhiteOutline
         });
       }
       renderCart();
@@ -4095,9 +4505,10 @@
       const { finalTotal, appliedDeals } = calculateCartTotals();
       const lines = cart.map((entry, i) => {
         const qty = entry.qty || 1;
-        const lineTotal = entry.numPrice * qty;
-        const chosenType = entry.selectedType || (Array.isArray(entry.types) && entry.types[0]) || 'Keychain';
-        return `${i + 1}. ${qty}x ${entry.fullLabel} [${chosenType}] (₱${lineTotal.toLocaleString()})`;
+        const lineTotal = getEffectiveUnitPrice(entry) * qty;
+		const chosenType = entry.selectedType || (Array.isArray(entry.types) && entry.types[0]) || 'Keychain';
+        const outlineText = entry.whiteOutline ? ' + White Outline' : '';
+        return `${i + 1}. ${qty}x ${entry.fullLabel} [${chosenType}${outlineText}] (₱${lineTotal.toLocaleString()})`;
       });
 
       appliedDeals.forEach((d) => {
@@ -4124,7 +4535,11 @@
       const finalUrl = `${GOOGLE_FORM_URL}?usp=pp_url&entry.427689778=${encodeURIComponent(customNoteText)}&entry.1156170904=${encodeURIComponent(orderSummary)}&entry.45001993=${encodeURIComponent(totalFormatted)}`;
       window.open(finalUrl, '_blank');
 
-      window.open(finalUrl, '_blank');
+      cart = [];
+      customNoteChecked = false;
+      const noteToggle = document.getElementById('custom-note-toggle');
+      if (noteToggle) noteToggle.checked = false;
+      renderCart();
     };
 
     prevBtn.onclick = () => {
@@ -4169,9 +4584,10 @@
 
 	document.addEventListener('click', (e) => {
       if (e.target.closest('#tut-prompt') || e.target.closest('#tut-dialogue')) return;
-
       if (!cartWrapper.contains(e.target)) cartWrapper.classList.remove('open');
       if (!legendWrapper.contains(e.target)) legendWrapper.classList.remove('open');
+	  const customToast = document.getElementById('custom-order-toast');
+      if (customToast && !customToast.contains(e.target)) customToast.classList.add('minimized');
     });
 
     categoryBar.addEventListener('wheel', (e) => {
@@ -4847,25 +5263,30 @@
     // EDIT HERE! WHAT'S NEW POPUP CONTENT
     // Leave any array empty [] to hide that part!
     // =========================================
+	// { name: "Keigo Takami", category: "Anime (My Hero Academia)" },
     const whatsNewData = {
       keychains: [
-        { name: "Keigo Takami", category: "Anime (My Hero Academia)" },
-        { name: "Articulated Salmon", category: "Ocean" },
-		{ name: "Tobio Kageyama", category: "Anime (Haikyu)" },
-		{ name: "Hinata Shoyo variant", category: "Anime (Haikyu)" },
-		{ name: "Kotaro Bokuto", category: "Anime (Haikyu)" },
-		{ name: "Pikmin Trio Bundle", category: "Matching" },
-		{ name: "Link", category: "Legend of Zelda" },
-		{ name: "Tulip", category: "Flowers" },
-		
-      ],
+		{ name: "Mudkip variant", category: "Nintendo (Pokemon)" },
+		{ name: "Rabbid", category: "Cartoons (Rabbids Invasion)" },
+		{ name: "Jibanyan", category: "Nintendo (Yo-kai Watch)" },
+		{ name: "Komasan", category: "Nintendo (Yo-kai Watch)" },
+		{ name: "Walkappa", category: "Nintendo (Yo-kai Watch)" },
+		{ name: "BT21 All 9", category: "K-Pop" },
+		{ name: "Zelda", category: "Nintendo (Legends of Zelda)" },
+		{ name: "Marceline and Princess Bubblegum", category: "Cartoons (Adventure Time)" },
+	  ],
       features: [
-        "Added accessories to a Kuromi keychain for you to try, can be found in the Sanrio category",
-        "Expandable 'more / less' item descriptions"
-      ],
+		"Added the Category <b><u>Colors</u></b> with the subcategories as main colors",
+		"Added x button in the cart for each item",
+		"Added white outline button in the cart for items that have the □ symbol"
+	  ],
+	  adjusted: [
+		"Made Categories: <i>Pokemon</i> and <i>Legends of Zelda</i> as sub-categories to the main category <b><u>Nintendo</b></u>",
+		"Adjusted cart: ordered items will now be removed after proceeding to order"
+	  ],
       bugs: [
-        "Fixed Legend, FAQ, and Socials menu toggles"
-      ]
+		"Fixed +Type button getting cut on both PC and Mobile"
+	  ]
     };
 
     function openWhatsNew() {
@@ -4880,6 +5301,7 @@
       const sections = [
         { title: "Added the following keychains:", items: keychainLines },
         { title: "Added the following features:", items: whatsNewData.features || [] },
+		{ title: "Adjusted features:", items: whatsNewData.adjusted || [] },
         { title: "Patched the following bugs:", items: whatsNewData.bugs || [] }
       ].filter(sec => Array.isArray(sec.items) && sec.items.length > 0);
 
