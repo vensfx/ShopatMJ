@@ -43,7 +43,7 @@
     /* Header & Categories */
     header {
       width: 100%;
-      max-width: 960px;
+      max-width: 1160px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -683,6 +683,208 @@
 
     .cat-menu-wrapper.open .categories {
       display: flex;
+    }
+	/* Smooth Category Bar Reveal */
+    .cat-menu-wrapper.open .categories {
+      animation: fadeDown 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Search Pill Next to Categories (Black Outline + Grey Text, Smoothly Hides When Categories Opens) */
+    .search-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      max-width: 240px;
+      opacity: 1;
+      transform: scale(1);
+      transform-origin: left center;
+      transition:
+        max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 60;
+    }
+    .cat-menu-wrapper.open .search-wrapper {
+      max-width: 0;
+      opacity: 0;
+      transform: scale(0.86);
+      margin-left: -10px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+	.search-pill-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--text-main);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: none;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .search-pill-btn:hover {
+      background: var(--pill-bg);
+      color: var(--text-main);
+      box-shadow: none;
+    }
+	.search-pill-btn svg,
+    .search-input-box svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+    }
+    .search-pill-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      fill: none;
+      flex-shrink: 0;
+    }
+    .search-wrapper.expanded .search-pill-btn {
+      display: none;
+    }
+    .search-input-box {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1.5px solid var(--text-main);
+      border-radius: 999px;
+      padding: 6px 12px;
+      box-shadow: none;
+      animation: fadeDown 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .search-wrapper.expanded .search-input-box {
+      display: flex;
+    }
+    .search-input-box svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--text-muted);
+      stroke-width: 2.3;
+      fill: none;
+      flex-shrink: 0;
+    }
+    .search-input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      width: 135px;
+    }
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+    .search-close-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .search-close-btn:hover {
+      color: var(--text-main);
+    }
+    .search-results-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(300px, calc(100vw - 28px));
+      max-height: 280px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
+      z-index: 95;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .search-results-dropdown.open {
+      display: flex;
+      animation: fadeDown 0.18s ease forwards;
+    }
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .search-result-item:hover {
+      background: var(--pill-bg);
+    }
+    .search-result-thumb {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      background: var(--pill-bg);
+      border-radius: 8px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .search-result-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+    .search-result-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-result-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-result-price {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+    .search-empty-msg {
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     .cat-btn {
@@ -1359,14 +1561,15 @@
     .whats-new-backdrop.active {
       display: flex;
     }
-    .whats-new-box {
+	.whats-new-box {
       background: #ffffff;
       border: 1px solid var(--border-light);
       border-radius: 18px;
       padding: 20px 22px;
       max-width: 350px;
       width: 100%;
-      max-height: 75vh;
+      max-height: 360px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1386,19 +1589,114 @@
       font-weight: 800;
       color: var(--text-main);
     }
-    .whats-new-scroll {
+	.whats-new-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+    }
+    .whats-new-date {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+	.whats-new-scroll {
       overflow-y: auto;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       gap: 14px;
       padding-right: 4px;
       text-align: left;
     }
-    .whats-new-sec-title {
+	.whats-new-sec-title {
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-main);
       margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .whats-new-sec-title.collapsible {
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 6px;
+      margin: 0 0px 4px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .whats-new-sec-title.collapsible:hover {
+      background: var(--pill-bg);
+    }
+    .whats-new-arrow {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .whats-new-section.collapsed .whats-new-arrow {
+      transform: rotate(-90deg);
+    }
+    .whats-new-section.collapsed .whats-new-list {
+      display: none;
+    }
+	.whats-new-sublabel {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+	.whats-new-subitem {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .whats-new-subhead-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      margin: 0 -4px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+    .whats-new-subhead-btn:hover {
+      background: var(--pill-bg);
+    }
+    .whats-new-subarrow {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .whats-new-subitem.collapsed .whats-new-subarrow {
+      transform: rotate(-90deg);
+    }
+	.whats-new-sublist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .whats-new-subbody {
+      padding-left: 12px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+    .whats-new-subitem.collapsed .whats-new-subbody {
+      display: none;
     }
     .whats-new-list {
       list-style: none;
@@ -1552,85 +1850,6 @@
     .tut-next-btn:hover {
       background: var(--accent-yellow-hover);
     }
-	
-	/* Bottom-Left Custom Order Banner (Desktop & Mobile) */
-    .custom-order-toast {
-      position: fixed !important;
-      bottom: 18px !important;
-      left: 18px !important;
-      right: auto !important;
-      transform: none !important;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 10px 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-main);
-      z-index: 95 !important;
-      max-width: 290px;
-      text-align: left;
-      line-height: 1.35;
-    }
-
-    .custom-order-toast .toast-content {
-      cursor: pointer;
-    }
-
-    .custom-order-toast .toast-content:hover {
-      text-decoration: underline;
-    }
-
-    .toast-close {
-      background: var(--pill-bg);
-      border: 1px solid var(--border-light);
-      color: var(--text-muted);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Minimized State: Only the large, bold arrow shows */
-    .custom-order-toast.minimized {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      padding: 0 !important;
-    }
-
-    .custom-order-toast.minimized .toast-content,
-    .custom-order-toast.minimized .toast-close {
-      display: none !important;
-    }
-
-    .toast-arrow-btn {
-      display: none !important;
-      background: transparent;
-      border: none;
-      padding: 4px;
-      font-size: 1.75rem;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .custom-order-toast.minimized .toast-arrow-btn {
-      display: inline-flex !important;
-      align-items: center;
-      justify-content: center;
-    }
 
     .header-center {
       pointer-events: none;
@@ -1753,11 +1972,28 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 6px;
-        padding-right: 92px;
+        gap: 4px;
+        padding-right: 84px;
         z-index: 90;
         pointer-events: none;
         transition: opacity 0.22s ease;
+      }
+	  .search-input {
+        width: 112px;
+      }
+      .search-results-dropdown {
+        position: absolute !important;
+        top: calc(100% + 6px) !important;
+        right: -8px !important;
+        left: auto !important;
+        transform: none !important;
+        width: calc(100vw - 28px) !important;
+        max-width: 340px !important;
+        max-height: 175px !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border-light) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
       }
       .top-left-actions > * {
         pointer-events: auto;
@@ -1773,10 +2009,10 @@
         pointer-events: none !important;
       }
 
-      .legend-wrapper {
-        position: fixed !important;
-        top: 14px !important;
-        right: calc(50% - 155px) !important;
+		.legend-wrapper {
+        position: absolute !important;
+        top: -46px !important;
+        right: 14px !important;
         z-index: 99 !important;
         pointer-events: auto !important;
       }
@@ -1809,9 +2045,10 @@
       /* Slightly smaller than Categories, crisp and easy to tap */
       .tut-replay-btn,
       .legend-btn {
-        font-size: 0.72rem;
-        padding: 5px 10px;
+        font-size: 0.69rem;
+        padding: 5px 8px;
         gap: 4px;
+        white-space: nowrap;
       }
 
 	  .faq-dropdown {
@@ -1888,89 +2125,7 @@
         width: 280px;
         right: 0;
       }
-	  
-  /* Bottom-Left Custom Order Banner + Bold Arrow Button */
-    .custom-order-toast {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 10px 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-main);
-      z-index: 70;
-      max-width: 290px;
-      text-align: left;
-      line-height: 1.35;
-      animation: fadeDown 0.25s ease forwards;
-    }
 
-    .custom-order-toast span {
-      cursor: pointer;
-    }
-
-    .custom-order-toast span:hover {
-      text-decoration: underline;
-    }
-
-    .toast-close {
-      background: var(--pill-bg);
-      border: 1px solid var(--border-light);
-      color: var(--text-muted);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Minimized State: Only a large, bold arrow symbol shows */
-    .custom-order-toast.minimized {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 0;
-    }
-
-    .custom-order-toast.minimized .toast-content,
-    .custom-order-toast.minimized .toast-close {
-      display: none;
-    }
-
-    .toast-arrow-btn {
-      display: none;
-      background: transparent;
-      border: none;
-      padding: 4px;
-      font-size: 1.65rem;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .toast-arrow-btn:hover {
-      transform: translateX(3px);
-    }
-
-    .custom-order-toast.minimized .toast-arrow-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
 	.subcategory-bar {
         flex-wrap: nowrap;
         justify-content: safe center;
@@ -2068,6 +2223,15 @@
           </a>
         </div>
       </div>
+	  
+	    <a href="https://forms.gle/psur7H9xt5eZbs6x8"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="tut-replay-btn"
+         id="custom-order-btn"
+         style="text-decoration: none;"
+         aria-label="Custom Order Form">Custom Order</a>
+
 
       <button type="button" class="tut-replay-btn" id="tut-replay-btn" onclick="startTutorialReplay()" aria-label="Replay tutorial">Tutorial</button>
     </div>
@@ -2143,6 +2307,19 @@
         <span class="toggle-icon">✕</span>
       </button>
       <nav class="categories" id="category-bar"></nav>
+
+	  <div class="search-wrapper" id="search-wrapper">
+        <button type="button" class="search-pill-btn" id="search-pill-btn" aria-label="Search keychains">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"></line></svg>
+          <span>Search</span>
+        </button>
+        <div class="search-input-box">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="20.5" y2="20.5"></line></svg>
+          <input type="text" class="search-input" id="catalog-search-input" placeholder="Search..." autocomplete="off" aria-label="Search keychains" />
+          <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Close search">✕</button>
+        </div>
+        <div class="search-results-dropdown" id="search-results-dropdown"></div>
+      </div>
     </div>
 	<div class="subcategory-bar" id="subcategory-bar"></div>
   </header>
@@ -2205,24 +2382,22 @@
     </div>
   </div>
   
-    <!-- What's New Modal -->
-  <div class="whats-new-backdrop" id="whats-new-backdrop" onclick="if (event.target === this) closeWhatsNew();">
-    <div class="whats-new-box">
-      <div class="whats-new-header">
-        <span class="whats-new-title">What's New!</span>
-        <button type="button" class="faq-close-btn" onclick="closeWhatsNew()" aria-label="Close What's New">✕</button>
+   <!-- What's New Modal -->
+    <div class="whats-new-backdrop" id="whats-new-backdrop">
+      <div class="whats-new-box">
+        <div class="whats-new-header">
+          <div class="whats-new-title-wrap">
+            <span class="whats-new-title">What's New!</span>
+            <span class="whats-new-date" id="whats-new-date"></span>
+          </div>
+          <button type="button" class="faq-close-btn" onclick="closeWhatsNew()" aria-label="Close What's New">✕</button>
+        </div>
+        <div class="whats-new-scroll" id="whats-new-body"></div>
+        <button type="button" class="whats-new-close-btn" onclick="closeWhatsNew()">Got it!</button>
       </div>
-      <div class="whats-new-scroll" id="whats-new-body"></div>
-      <button type="button" class="whats-new-close-btn" onclick="closeWhatsNew()">Got it!</button>
     </div>
-  </div>
 
   <div class="faq-backdrop" id="faq-backdrop"></div>
-    <div class="custom-order-toast" id="custom-order-toast">
-    <span class="toast-content" onclick="event.stopPropagation(); document.getElementById('custom-order-toast').classList.add('minimized'); window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('socials-btn').click();">Want a custom order? Message us on our official socials! ↗</span>
-    <button type="button" class="toast-close" onclick="event.stopPropagation(); document.getElementById('custom-order-toast').classList.add('minimized');" aria-label="Minimize">✕</button>
-    <button type="button" class="toast-arrow-btn" onclick="event.stopPropagation(); closeAllMenus(); document.getElementById('custom-order-toast').classList.remove('minimized');" aria-label="Show custom order info">➔</button>
-  </div>
 
   <script>
     // =========================================
@@ -2359,6 +2534,15 @@
           img: "images/ocean/octopus.png",
         },
 		{
+          title: "Baby Harp Seal",
+          price: "₱40",
+          symbols: [],
+          desc: "Newborn harp seal pups actually start out with a yellowish tint before turning fluffy white after a couple of days to blend into the ice • 4.6cm-9.49cm",
+		  scale: 0.88,
+          img: "images/ocean/seal1.png",
+		  colorTags: ["White"],
+        },
+		{
           title: "Shark",
           price: "₱40",
           symbols: ["*"],
@@ -2367,6 +2551,15 @@
           img: "images/ocean/shark1.png",
 		  colorTags: ["Blue"],
 		  colorsUsed: "D3(#2F54AF) • H7(#000000) • C6(#50AAF0) • C3(#A0E2FB) • E12(#F693BF)",
+        },
+		{
+          title: "Manta Ray",
+          price: "₱42",
+          symbols: ["*"],
+          desc: "Every manta ray has a distinct pattern of spots on its white belly that stays the same throughout its life • small sized",
+		  scale: 0.92,
+          img: "images/ocean/ray1.png",
+		  colorTags: ["Grey"],
         },
       ],
 	  "Nintendo" : {
@@ -2407,7 +2600,7 @@
             title: "Mimikyu",
             price: "₱35",
             symbols: [],
-            desc: "Its jagged lightning-bolt tail is just a wooden stick it carries around to complete the Pikachu look • small sized",
+            desc: "Its jagged lightning-bolt tail is just a wooden stick it carries around to complete the Pikachu look • ~5.5cm-6.8cm",
 		    scale: 0.83,
             img: "images/nintendo/pokemon/mimikyu1.png",
 		    colorsUsed: "H7(#000000) • G17(#78524B) • G14(#8D614C) • M5(#D0CCAA) • A14(#FD543D)"
@@ -2462,7 +2655,7 @@
           title: "Link",
           price: "₱40",
           symbols: [],
-          desc: "Link almost never speaks full dialogue so players can imagine his voice and project themselves onto him • small sized",
+          desc: "Link almost never speaks full dialogue so players can imagine his voice and project themselves onto him • ~4.9cm-6.12cm",
 		  scale: 0.82,
           img: "images/nintendo/loz/link.png",
 		  colorsUsed: "H7(#000000) • G7(#9D5B3E) • M12(#644749) • G14(#8D614C) • A4(#FFE953) • G5(#ED9435) • G1(#FFE2CE) • H2(#FFFFFF) • C7(#3677D2) • D16(#E3E1EE) • B7(#3DAF80)",
@@ -2471,10 +2664,19 @@
           title: "Zelda",
           price: "₱40",
           symbols: [],
-          desc: "Princess Zelda was named after Zelda Fitzgerald, the famous American novelist and socialite married to The Great Gatsby author F. Scott Fitzgerald • small sized",
+          desc: "Princess Zelda was named after Zelda Fitzgerald, the famous American novelist and socialite married to The Great Gatsby author F. Scott Fitzgerald • ~4.89cm-6.3cm",
 		  scale: 0.82,
           img: "images/nintendo/loz/zelda.png",
 		  colorsUsed: "M12(#644749) • H7(#000000) • G14(#8D614C) • G5(#ED9435) • A6(#FDAD49) • A4(#FFE953) • H3(#B3B3B3) • H2(#FFFFFF) • C7(#3677D2) • F5(#D80127) • G1(#FFE2CE) • E5(#F551A2) • E2(#FECDDF) • D8(#C8AEE8)",
+        },
+		{
+          title: "Health Bar",
+          price: "₱33",
+          symbols: [],
+		  types: ["Pin"],
+          desc: "Available only as a pin • small-medium sized",
+		  scale: 0.90,
+          img: "images/nintendo/loz/hearts.png",
         },
        ],
 	  },
@@ -2839,7 +3041,15 @@
 			  scale: 0.88,
 			},
           ]
-        }
+        },
+		{
+		  title: "Triceratops",
+		  price: "₱65",
+	  	  symbols: ["*"],
+		  desc: "Its horns were originally misidentified as belonging to a giant extinct bison • medium sized",
+		  scale: 0.92,
+		  img: "images/dinosaur/triceratops1.png",
+        },
       ],
       "Food": {
 	  "Japanese Food": [
@@ -2974,7 +3184,7 @@
         },
         {
           title: "Erm Cat",
-          price: "₱35",
+          price: "₱45",
           symbols: ["*"],
           desc: "Akschually...• medium sized",
           img: "images/cats/ermcat1.png"
@@ -3115,18 +3325,19 @@
             price: "₱45",
             symbols: [],
 			colorTags: ["Orange"],
-            desc: "Karasuno #10 • small sized",
             variants: [
 			  { name: "Chibi Hinata",
 				color: "#ff7c2f",
 				img: "images/anime/haikyu/hinata1.png",
 				scale: 0.85,
+				desc: "Karasuno #10 • ~5.53cm-5.9cm",
 				colorsUsed: "H7(#000000) • A6(#fdad49) • G2(#ffc4aa) • F14(#ffa9ad) • A7(#ff7c2f) • G1(#ffe2ce) • G14(#8d614c) • G9(#e6b483) • C16(#1757A8) • H2(#ffffff)",
 			  },
 			  { name: "Normal Hinata",
 				color: "#FF9A5B",
 				price: "₱55",
 				img: "images/anime/haikyu/hinata2.png",
+				desc: "Karasuno #10 • small sized",
 				scale: 0.95,
 				colorsUsed: "HH7(#000000) • H6(#2F2B2F) • G1(#FFE2CE) • A7(#FF7C2F) • E2(#FECDDF) • G2(#FFC4AA) • A10(#F47E38) • A11(#FF9A5B)",
 			  },
@@ -3265,7 +3476,7 @@
 				color: "#f8c7c9",
 				img: "images/anime/tbhk/yashiro1.png",
 				colorTags: ["Pink"],
-				desc: "Nene Yashiro owns a pet Djungarian hamster named Black Canyon in the original manga • small sized",
+				desc: "Nene Yashiro owns a pet Djungarian hamster named Black Canyon in the original manga • ~5.8cm-6cm",
 				scale: 0.85,
 				colorsUsed: "H7(#000000) • H6(#474747) • E15(#F8C7C9) • F9(#E0677A) • F7(#971937) • B20(#C2F0CC) • H2(#FFFFFF) • G2(#ffc4aa) • F14(#ffa9ad) • E6(#f13d74) • A6(#FDAD49)",
 			  },
@@ -3304,14 +3515,13 @@
 			  img: "images/spongebob/sponge1.png",
 			  scale: 0.75,
 			  price: "₱25",
-			  symbols: ["@"],
+			  symbols: ["꩜"],
 			  bundleGroup: "chibi_spongebob_set",			 
 			  colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • G7(#9D5B3E ) • G8(#592A21) • F5(#D80127) • E3(#FFB7E7) • A3(#feff8)",
 		    },
 		    { name: "Flabbergasted Spongebob",
 			  color: "#9D5B3E",
 			  img: "images/spongebob/sponge2.png",
-			  scale: 1.12,
 			  price: "₱65",
 			  symbols: [],		 
 			  colorsUsed: "C8(#1054C0) • H7(#000000) • H2(#FFFFFF) • A4(#FFE953) • A6(#FDAD49) • F5(#D80127) • D16(#E3E1EE) • G7(#9D5B3E ) • B17(#9EB33E) • F7(#971937) • F3(#EE4E3E) • F1(#FD957B)",
@@ -3319,6 +3529,7 @@
 		    { name: "In-awe Spongebob",
 			  color: "#fdad49",
 		 	  img: "images/spongebob/sponge3.png",
+			  scale: 0.90,
 			  price: "₱40",
 			  symbols: [],		 
 			  colorsUsed: "H7(#000000) • H6(#2F2B2F) • H2(#2F2B2F) • D15(#2F1F90) • A4(##FFE953) • A6(#FDAD49) • F5(#D80127) • E6(#F13D74) E2(#FECDDF) • D16(#E3E1EE)",
@@ -3465,7 +3676,7 @@
 	    "Yo-kai Watch": [
 		  {
 		    title: "Jibanyan",
-		    price: "₱40",
+		    price: "₱45",
 		    symbols: [],
 		    desc: "His two flaming tails and cat spirit design are inspired by the Nekomata, a two-tailed cat spirit from Japanese folklore • small-medium sized",
 		    img: "images/cartoons/yokai/jibanyan.png",
@@ -3474,7 +3685,7 @@
 		  },
 		  {
 		    title: "Komasan",
-		    price: "₱40",
+		    price: "₱45",
 		    symbols: [],
 		    desc: "Just like a tanuki from Japanese folklore, Komasan can place a leaf on his head to transform into a human teenager when he wants to blend in • small-medium sized",
 		    img: "images/cartoons/yokai/komasan.png",
@@ -3483,22 +3694,60 @@
 		  },
 		  {
 		    title: "Walkappa",
-		    price: "₱40",
+		    price: "₱45",
 		    symbols: [],
 		    desc: "He eventually teams up with fellow kappas Kapper and Faux Kappa to form a rap group called Mizukakitai, with Walkappa acting as the DJ • small-medium sized",
 		    img: "images/cartoons/yokai/walkappa.png",
 		    scale: 0.82,
 		    colorsUsed: "H7(#000000) • H2(#FFFFFF) • C7(#3677D2) • A4(#FFE953) • F5(#D80127) • B5(#46CA52) • B3(#A6F5A1) • C10(3EBCE2)",
 		  },
+		  {
+		    title: "Espy",
+		    price: "₱45",
+		    symbols: [],
+		    desc: "Espy gets easily flustered because she cannot filter out awkward or dirty thoughts she reads • small-medium sized",
+		    img: "images/cartoons/yokai/espy.png",
+		    scale: 0.82,
+		  },
 		],
 		"Rabbids Invasion": [
 		  {
 		    title: "Rabbid",
-			price: "₱60",
+			price: "₱80",
+			colorTags: ["White"],
 			symbols: [],
 			desc: "Rabbids originally started as villains in the Rayman video game series in 2006 before becoming so popular that they eclipsed Rayman and spun off into their own franchise • medium-large sized",
 			img: "images/cartoons/ri/rabbid.png",
 			colorsUsed: "H7(#0000000) • H4(#868686) • H2(#FFFFFF) • E15(#F8C7C9) • F6(#982F26) • F5(#D80127)",
+		  },
+		],
+		"Lilo & Stitch": [
+		  {
+		    title: "Stitch",
+			variants: [
+				{ name: "Head Stitch",
+				  color: "#2f54af",
+				  colorTags: ["Blue"],
+				  img: "images/cartoons/las/stitch1.png",
+				  desc: "Thanks to Lilo, Stitch is a die-hard Elvis Presley fan, and the franchise leans heavily into classic tracks across its films • medium sized",
+				  scale: 0.82,
+				  price: "₱50",
+				},
+			],
+		  },
+		],
+		"Spiderman": [
+		  {
+		    title: "Spiderman",
+			variants: [
+				{ name: "Classic",
+				  color: "#d80127",
+				  img: "images/cartoons/spdrmn/spd1.png",
+				  desc: "Spider-Man's original suit wasn't built for fighting supervillains • small-medium sized",
+				  scale: 0.88,
+				  price: "₱45",
+				},
+			],
 		  },
 		],
 	  },
@@ -3669,6 +3918,14 @@
           desc: "Real Christmas trees take up to 15 years to grow before they are tall enough to sell • small-medium sized",
           img: "images/misc/xmas_tree.png",
 		  colorsUsed: "B17(#9EB33E) • A6(#FDAD49) • A3(#FEFF8B) • B20(#C2F0CC) • F11(#6F201F) • H2(#FFFFFF) • G1(#FFE2CE) • E14(#FFD1BA) • F12(#DC1D38) • E15(#F8C7C9)",
+        },
+		{
+          title: "Zombie Cat",
+          price: "₱55",
+          symbols: [],
+		  colorTags: ["Green"],
+          desc: "In 2015, a Florida cat named Bart was hit by a car, presumed dead, and buried by his owner, only to dig himself out of his grave and show up at a neighbor's door five days later • medium sized",
+          img: "images/misc/zombC.png",
         },
       ],
     };
@@ -4634,8 +4891,12 @@
       if (e.key === 'ArrowRight') nextBtn.click();
     });
 
-    document.getElementById('cat-toggle').onclick = () => {
-      document.getElementById('cat-wrapper').classList.toggle('open');
+	document.getElementById('cat-toggle').onclick = () => {
+      const catWrap = document.getElementById('cat-wrapper');
+      catWrap.classList.toggle('open');
+      if (catWrap.classList.contains('open')) {
+        closeCatalogSearch();
+      }
     };
 
     const cartWrapper = document.getElementById('cart-wrapper');
@@ -4656,8 +4917,6 @@
       if (e.target.closest('#tut-prompt') || e.target.closest('#tut-dialogue')) return;
       if (!cartWrapper.contains(e.target)) cartWrapper.classList.remove('open');
       if (!legendWrapper.contains(e.target)) legendWrapper.classList.remove('open');
-	  const customToast = document.getElementById('custom-order-toast');
-      if (customToast && !customToast.contains(e.target)) customToast.classList.add('minimized');
     });
 
     categoryBar.addEventListener('wheel', (e) => {
@@ -4771,6 +5030,140 @@
       renderSubCategories();
       renderItem();
     }
+	function normalizeSearchText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/([a-z])\1+/g, '$1');
+    }
+
+    function buildSearchIndex() {
+      const entries = [];
+      Object.keys(catalog).forEach(catName => {
+        if (catName === 'Colors') return;
+        const catData = catalog[catName];
+        const groups = Array.isArray(catData)
+          ? [{ sub: null, items: catData }]
+          : Object.keys(catData).map(sub => ({ sub, items: catData[sub] || [] }));
+
+        groups.forEach(({ sub, items }) => {
+          items.forEach(item => {
+            const variants = Array.isArray(item.variants) && item.variants.length > 0 ? item.variants : [null];
+            variants.forEach(v => {
+              const displayTitle = v && v.name && v.name.toLowerCase() !== item.title.toLowerCase()
+                ? `${item.title} — ${v.name}`
+                : item.title;
+              const categoryLabel = sub ? `${catName} › ${sub}` : catName;
+              const img = (v && v.img) || item.img || '';
+              const price = (v && v.price) || item.price || '';
+              const rawBlob = [
+                item.title,
+                v && v.name,
+                catName,
+                sub,
+                ...(item.colorTags || []),
+                ...((v && v.colorTags) || []),
+                item.desc,
+                v && v.desc
+              ].filter(Boolean).join(' ');
+
+              entries.push({
+                catName,
+                sub,
+                itemTitle: item.title,
+                variantName: v ? v.name : null,
+                displayTitle,
+                categoryLabel,
+                img,
+                price,
+                titleNorm: normalizeSearchText(`${item.title} ${v ? v.name : ''} ${catName} ${sub || ''}`),
+                fullNorm: normalizeSearchText(rawBlob)
+              });
+            });
+          });
+        });
+      });
+      return entries;
+    }
+
+    const searchIndex = buildSearchIndex();
+    const searchWrapper = document.getElementById('search-wrapper');
+    const searchPillBtn = document.getElementById('search-pill-btn');
+    const searchInput = document.getElementById('catalog-search-input');
+    const searchCloseBtn = document.getElementById('search-close-btn');
+    const searchDropdown = document.getElementById('search-results-dropdown');
+
+    function closeCatalogSearch() {
+      if (!searchWrapper) return;
+      searchWrapper.classList.remove('expanded');
+      if (searchDropdown) {
+        searchDropdown.classList.remove('open');
+        searchDropdown.innerHTML = '';
+      }
+      if (searchInput) searchInput.value = '';
+    }
+
+    function runCatalogSearch(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) {
+        searchDropdown.classList.remove('open');
+        searchDropdown.innerHTML = '';
+        return;
+      }
+
+      const tokens = q.split(/\s+/).map(normalizeSearchText).filter(Boolean);
+      const matches = searchIndex
+        .filter(entry => tokens.every(t => entry.fullNorm.includes(t)))
+        .sort((a, b) => {
+          const aTitleHit = tokens.every(t => a.titleNorm.includes(t)) ? 0 : 1;
+          const bTitleHit = tokens.every(t => b.titleNorm.includes(t)) ? 0 : 1;
+          return aTitleHit - bTitleHit;
+        })
+        .slice(0, 18);
+
+      if (matches.length === 0) {
+        searchDropdown.innerHTML = `<div class="search-empty-msg">No keychains found for "${q.replace(/</g, '&lt;')}"</div>`;
+      } else {
+        searchDropdown.innerHTML = matches.map((m, idx) => `
+          <button type="button" class="search-result-item" data-sidx="${idx}">
+            <img src="${m.img}" alt="${m.displayTitle}" class="search-result-thumb" />
+            <div class="search-result-info">
+              <span class="search-result-title">${m.displayTitle}</span>
+              <span class="search-result-meta">${m.categoryLabel}</span>
+            </div>
+            <span class="search-result-price">${m.price}</span>
+          </button>
+        `).join('');
+
+        searchDropdown.querySelectorAll('.search-result-item').forEach(btn => {
+          btn.onclick = () => {
+            const picked = matches[Number(btn.dataset.sidx)];
+            if (picked) {
+              goToCatalogItem(picked.catName, picked.sub, picked.itemTitle, picked.variantName);
+              closeCatalogSearch();
+            }
+          };
+        });
+      }
+      searchDropdown.classList.add('open');
+    }
+
+    if (searchPillBtn) {
+      searchPillBtn.addEventListener('click', () => {
+        searchWrapper.classList.add('expanded');
+        setTimeout(() => searchInput?.focus(), 30);
+      });
+    }
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => runCatalogSearch(e.target.value));
+    }
+    if (searchCloseBtn) {
+      searchCloseBtn.addEventListener('click', closeCatalogSearch);
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#search-wrapper')) {
+        closeCatalogSearch();
+      }
+    });
     const tutorialSteps = [
       {
         text: 'Click the "Categories" to show categories.',
@@ -4840,6 +5233,15 @@
           target.addEventListener('click', handler);
           return () => target.removeEventListener('click', handler);
         }
+      },
+	        {
+        text: 'If youre looking for a specific character or design, you can use the search button for ease of access',
+        beforeStep: () => {
+          document.getElementById('cat-wrapper').classList.remove('open');
+          closeCatalogSearch();
+        },
+        getTarget: () => document.getElementById('search-pill-btn'),
+        mode: 'next'
       },
       {
         text: 'Click "X" to collapse the listed categories.',
@@ -5061,6 +5463,7 @@
         beforeStep: () => { cartWrapper.classList.remove('open'); }
       },
       { text: 'Tap Socials to see all of our official social media accounts.', getTarget: () => document.getElementById('socials-btn'), mode: 'next' },
+	  { text: 'Want a custom order? You can click here to submit your form!', getTarget: () => document.getElementById('custom-order-btn'), mode: 'next' },
       {
         text: 'If you\'re still confused, you can access the tutorial again here.',
         getTarget: () => document.getElementById('tut-replay-btn'),
@@ -5221,28 +5624,31 @@
       }, true);
     });
 
-    document.addEventListener('wheel', (e) => {
-      if (!tutActive && !tutPrompt.classList.contains('active')) return;
-      const step = tutorialSteps[tutIndex];
-      if (tutActive && step && step.mode === 'action' && currentTutTarget && currentTutTarget.contains(e.target)) return;
-      e.preventDefault();
-    }, { passive: false, capture: true });
+ document.addEventListener('wheel', (e) => {
+   const whatsNewActive = document.getElementById('whats-new-backdrop')?.classList.contains('active');
+   if (whatsNewActive) {
+     if (e.target.closest('.whats-new-scroll')) return;
+     e.preventDefault();
+     return;
+   }
+   if (!tutActive && !tutPrompt.classList.contains('active')) return;
+   const step = tutorialSteps[tutIndex];
+   if (tutActive && step && step.mode === 'action' && currentTutTarget && currentTutTarget.contains(e.target)) return;
+   e.preventDefault();
+ }, { passive: false, capture: true });
 
-    document.addEventListener('touchmove', (e) => {
-      if (!tutActive && !tutPrompt.classList.contains('active')) return;
-      const step = tutorialSteps[tutIndex];
-      if (tutActive && step && step.mode === 'action' && currentTutTarget && currentTutTarget.contains(e.target)) return;
-      e.preventDefault();
-    }, { passive: false, capture: true });
-
-    document.addEventListener('keydown', (e) => {
-      if (!tutActive && !tutPrompt.classList.contains('active')) return;
-      const blockedKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'PageUp', 'PageDown', 'Home', 'End'];
-      if (blockedKeys.includes(e.code) || blockedKeys.includes(e.key)) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
+ document.addEventListener('touchmove', (e) => {
+   const whatsNewActive = document.getElementById('whats-new-backdrop')?.classList.contains('active');
+   if (whatsNewActive) {
+     if (e.target.closest('.whats-new-scroll')) return;
+     e.preventDefault();
+     return;
+   }
+   if (!tutActive && !tutPrompt.classList.contains('active')) return;
+   const step = tutorialSteps[tutIndex];
+   if (tutActive && step && step.mode === 'action' && currentTutTarget && currentTutTarget.contains(e.target)) return;
+   e.preventDefault();
+ }, { passive: false, capture: true });
 
     tutNextBtn.onclick = () => {
       if (tutActive) runTutStep(tutIndex + 1);
@@ -5299,8 +5705,6 @@
       if (typeof closeSocialsMenu === 'function') closeSocialsMenu();
       if (typeof cartWrapper !== 'undefined') cartWrapper.classList.remove('open');
       if (typeof legendWrapper !== 'undefined') legendWrapper.classList.remove('open');
-      const customToast = document.getElementById('custom-order-toast');
-      if (customToast) customToast.classList.add('minimized');
     }
     function beginMandatoryTutorial() {
       if (typeof closeAllMenus === 'function') closeAllMenus();
@@ -5335,47 +5739,113 @@
     // =========================================
 	// { name: "Keigo Takami", category: "Anime (My Hero Academia)" },
     const whatsNewData = {
-      keychains: [],
-      features: [
-		"Added a choice between side-by-side accessories and stack accessories, check Kuromi variant 2, in sanrio category"
+	date: "December 20, 2026",
+      keychains: [
+		{ name: "Stitch", category: "Cartoons (Lilo & Stitch)" },
+		{ name: "Spiderman", category: "Cartoons (Spiderman)" },
+		{ name: "Health Bar", category: "Nintendo (Legends of Zelda)" },
+		{ name: "Baby Harp Seal", category: "Ocean" },
+		{ name: "Espy", category: "Cartoons (Yo-kai Watch)" },
+		{ name: "Triceratops", category: "Dinosaur" },
+		{ name: "Manta Ray", category: "Ocean" },
+		{ name: "Zombie Cat", category: "Misc" },
 	  ],
-	  adjusted: [],
+      features: [
+		{sub: "Accessories:", text: "Added a choice between side-by-side accessories and stack accessories, check Kuromi variant 2, in sanrio category"},
+		{sub: "Search Button:", text: "Added a search button next to the categories for better user experience"}
+	  ],
+	  adjusted: [
+		{sub: "Custom Order:", text: "Moved the costum order button next to tutorial, custom orders will now be processed through google forms, or chatting directly to MJ"},
+		{sub: "Legend Button:", text: "Fixed the Legend button stuck up at the top-right of the screen instead of disappearing after scrolling down"}
+	  ],
       bugs: []
     };
+
+	function formatWhatsNewLine(entry) {
+      if (typeof entry === 'string') return `<li>• ${entry}</li>`;
+      if (entry && typeof entry === 'object') {
+        if (entry.sub) {
+          const innerHtml = Array.isArray(entry.items)
+            ? `<ul class="whats-new-sublist">${entry.items.map(it => `<li>• ${it}</li>`).join('')}</ul>`
+            : (entry.text || '');
+          return `
+            <li class="whats-new-subitem">
+              <button type="button" class="whats-new-subhead-btn">
+                <span>• ${entry.sub}</span>
+                <span class="whats-new-subarrow">▾</span>
+              </button>
+              <div class="whats-new-subbody">${innerHtml}</div>
+            </li>
+          `;
+        }
+        return `<li>• ${entry.text || ''}</li>`;
+      }
+      return '';
+    }
 
     function openWhatsNew() {
       const backdrop = document.getElementById('whats-new-backdrop');
       const body = document.getElementById('whats-new-body');
-      if (!backdrop || !body) return;
+	  const dateEl = document.getElementById('whats-new-date');
+      if (dateEl) {
+        dateEl.textContent = whatsNewData.date ? `as of ${whatsNewData.date}` : '';
+        dateEl.style.display = whatsNewData.date ? 'block' : 'none';
+      }
 
-      const keychainLines = (whatsNewData.keychains || []).map(k =>
-        typeof k === 'string' ? k : `${k.name} in category ${k.category}`
-      );
+      const groupedKeychains = [];
+      const catMap = {};
+      (whatsNewData.keychains || []).forEach(k => {
+        if (typeof k === 'string' || (k && k.sub)) {
+          groupedKeychains.push(k);
+        } else if (k && k.category && k.name) {
+          const match = k.category.match(/^([^(]+?)\s*\((.+)\)$/);
+          const mainCat = match ? match[1].trim() : k.category.trim();
+          const subCat = match ? match[2].trim() : '';
+          const displayName = subCat ? `${k.name} (${subCat})` : k.name;
 
-      const sections = [
-        { title: "Added the following keychains:", items: keychainLines },
+          if (!catMap[mainCat]) {
+            catMap[mainCat] = { sub: mainCat, items: [] };
+            groupedKeychains.push(catMap[mainCat]);
+          }
+          catMap[mainCat].items.push(displayName);
+        }
+      });
+
+		const sections = [
+        { title: "Added the following keychains:", items: groupedKeychains },
         { title: "Added the following features:", items: whatsNewData.features || [] },
-		{ title: "Adjusted features:", items: whatsNewData.adjusted || [] },
+        { title: "Adjusted features:", items: whatsNewData.adjusted || [] },
         { title: "Patched the following bugs:", items: whatsNewData.bugs || [] }
       ].filter(sec => Array.isArray(sec.items) && sec.items.length > 0);
 
       if (sections.length === 0) return;
 
       body.innerHTML = sections.map(sec => `
-        <div>
+        <div class="whats-new-section">
           <div class="whats-new-sec-title">${sec.title}</div>
           <ul class="whats-new-list">
-            ${sec.items.map(line => `<li>• ${line}</li>`).join('')}
+            ${sec.items.map(formatWhatsNewLine).join('')}
           </ul>
         </div>
       `).join('');
 
+      body.querySelectorAll('.whats-new-subhead-btn').forEach(subBtn => {
+        subBtn.onclick = (e) => {
+          e.stopPropagation();
+          subBtn.closest('.whats-new-subitem').classList.toggle('collapsed');
+        };
+      });
+
+	  lockPageScroll();
       backdrop.classList.add('active');
     }
 
     function closeWhatsNew() {
       const backdrop = document.getElementById('whats-new-backdrop');
       if (backdrop) backdrop.classList.remove('active');
+      if (!tutActive && !tutPrompt.classList.contains('active')) {
+        unlockPageScroll();
+      }
     }
 
     if (localStorage.getItem('pixel_shop_tut_done')) {
@@ -5384,6 +5854,7 @@
 
     renderSubCategories();
     renderItem();
+    renderCart();
   </script>
 </body>
 </html>
