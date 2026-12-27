@@ -1029,6 +1029,12 @@
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
+	.image-frame img {
+      filter: drop-shadow(0 7px 9px rgba(0, 0, 0, 0.18));
+    }
+    .image-frame img.no-shadow {
+      filter: none;
+    }
 	.image-frame img[title] {
       pointer-events: auto;
     }
@@ -2601,8 +2607,18 @@
             ]
 		  },
 		  {
-            title: "Mimikyu",
+            title: "Kingrda",
             price: "₱35",
+            symbols: [],
+            desc: "It sleeps deep on the ocean floor to store energy, and waking up is said to trigger tornadoes • small sized",
+		    scale: 0.85,
+			colorTags: ["Blue"],
+            img: "images/nintendo/pokemon/kingdra.png",
+		    colorsUsed: "H7(#000000) • G17(#78524B) • G14(#8D614C) • M5(#D0CCAA) • A14(#FD543D)"
+          },
+		  {
+            title: "Mimikyu",
+            price: "₱45",
             symbols: [],
             desc: "Its jagged lightning-bolt tail is just a wooden stick it carries around to complete the Pikachu look • ~5.5cm-6.8cm",
 		    scale: 0.83,
@@ -2996,6 +3012,29 @@
           img: "images/flowers/tulip.png",
 		  colorsUsed: "E4(#E8649E) • B12(#2B6947) • B7(#3DAF80) • B10(#95D3C2) • E13(B5026A) • E2(#FECDDF) • B20(#C2F0CC)",
         },
+		{
+          title: "Sunflower",
+          price: "₱45",
+		  colorTags: ["Yellow"],
+          desc: "Turn your back to the dark and face the sun queen • small-medium sized",
+		  scale: 0.92,
+          img: "images/flowers/sunflower.png",
+        },{
+          title: "Sunflower",
+          price: "₱45",
+		  colorTags: ["Yellow"],
+          desc: "Turn your back to the dark and face the sun queen • small-medium sized",
+		  scale: 0.92,
+          img: "images/flowers/sunflower.png",
+        },
+		{
+          title: "Sakura",
+          price: "₱55",
+		  colorTags: ["Pink"],
+          desc: "Japan tracks the sakura front like a weather forecast as blooms travel south to north each spring • small-medium sized",
+		  scale: 0.95,
+          img: "images/flowers/sakura.png",
+        },
       ],
 	  "Genshin Impact": [
         {
@@ -3190,7 +3229,7 @@
       "Cats": [
         {
           title: "Scuba Cat",
-          price: "₱35",
+          price: "₱45",
           symbols: ["*"],
           desc: "SCUBA SCUBA • medium sized",
 		  scale: 0.88,
@@ -3198,10 +3237,18 @@
         },
         {
           title: "Erm Cat",
-          price: "₱45",
+          price: "₱50",
           symbols: ["*"],
           desc: "Akschually...• medium sized",
           img: "images/cats/ermcat1.png"
+        },
+		{
+          title: "Lick Cat",
+          price: "₱60",
+          symbols: ["*"],
+          desc: "Blep• medium sized",
+		  scale: 1.05,
+          img: "images/cats/lick1.png"
         },
 		{
             title: "Cats dangling tail",
@@ -3416,6 +3463,21 @@
 			 ],
             },
 			],
+			"Alien Stage": [
+			{
+            title: "Sua",
+            price: "₱40",
+            symbols: [],
+            desc: "MY FAVORITE YAYAYAYAYAYA • small sized",
+            variants: [
+			  { name: "Chibi Sua",
+				color: "#868686",
+				img: "images/anime/alnst/sua1.png",
+				scale: 0.90,
+			  },
+			 ],
+            },
+			],
 		   "One Piece": [
 			{
             title: "Luffy",
@@ -3502,7 +3564,7 @@
             title: "Keigo Takami",
             variants: [
 			  { name: "Chibi Hawks",
-			  price: "₱95",
+			    price: "₱95",
 				color: "#d80127",
 				img: "images/anime/mha/hawks1.png",
 				symbols: ["□"],
@@ -3513,6 +3575,13 @@
 			  },
 			 ],
             },
+			{
+			title: "Shota Aizawa",
+			price: "₱50",
+			img: "images/anime/mha/aizawa.png",
+			symbols: [],
+			desc: "Present Mic (Hizashi Yamada) gave Aizawa the hero name Eraser Head during their school days • medium sized",
+			},
 		   ],
 	    },
 	  "Cartoons": {
@@ -3965,7 +4034,7 @@
 	  "Misc": [
         {
           title: "Cloud Catcher",
-          price: "₱30",
+          price: "₱75",
           symbols: ["*"],
           desc: "Reminds me of jellycats • small-medium sized",
 		  scale: 0.95,
@@ -3975,7 +4044,7 @@
         },
 		{
           title: "Bunny Frame",
-          price: "₱60",
+          price: "₱85",
           symbols: ["*"],
           desc: "the grey-ish white in the center will be translucent beads • quiet large",
 		  scale: 1.1,
@@ -3985,7 +4054,7 @@
         },
 		{
           title: "Butterfly Dual Wings",
-          price: "₱60",
+          price: "₱95",
           symbols: ["*"],
           desc: "seriously so beautiful??? • quiet large",
 		  scale: 1.1,
@@ -4006,7 +4075,7 @@
 		symbols: [],
 		variants: [
 		  { name: "Zombie Cat",
-			price: "₱55",
+			price: "₱65",
 			symbols: [],
 			color: "#46ca52",
 			colorTags: ["Green"],
@@ -4020,6 +4089,51 @@
 			colorTags: ["Green"],
 			desc: "A zombie bat can also mean a novelty/survival baseball bat wrapped in wire or metal spikes • medium sized",
 			img: "images/misc/zombBat.png",
+	      },
+		]
+		},
+		{
+		title: "Nursing",
+		symbols: [],
+		variants: [
+		  { name: "Nurse",
+			price: "₱15",
+			scale: 0.80,
+			symbols: ["*"],
+			color: "#2F2B2F",
+			desc: "the accesory below is good to be added side by side, take it form me • small sized",
+			img: "images/misc/nursing/3_1.png",
+			accessories: [
+			    {
+				  name: "Syringe",
+				  price: 25,
+				  img: "images/misc/nursing/3.png",
+				},
+			],
+	      },
+		  { name: "Pusheen Nurse",
+			price: "₱30",
+			scale: 0.9,
+			symbols: [],
+			color: "#E3E1EE",
+			desc: "I love pusheen • small sized",
+			img: "images/misc/nursing/pusheen.png",
+	      },
+		  { name: "Bandaid",
+			price: "₱15",
+			scale: 0.95,
+			symbols: [],
+			color: "#80575b",
+			desc: "There's this one brand of bandaids that are really cool to use • small sized",
+			img: "images/misc/nursing/2.png",
+	      },
+		  { name: "Medkit",
+			price: "₱20",
+			scale: 0.90,
+			symbols: [],
+			color: "#d80127",
+			desc: "Very tiny actually, i debated on just making it an accessory but its cute • small sized",
+			img: "images/misc/nursing/1.png",
 	      },
 		]
 		},
@@ -4430,6 +4544,8 @@
       setTimeout(() => {
         itemImg.src = activeImg;
         itemImg.alt = item.title;
+		const hideShadow = ((activeVariant && activeVariant.shadow) ?? item.shadow) === false;
+		itemImg.classList.toggle('no-shadow', hideShadow);
         const isPC = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const activeVariantObj = (item.variants && item.variants.length > 0) ? item.variants[currentVariantIdx] : null;
         const hoverColors = (activeVariantObj && activeVariantObj.colorsUsed) || item.colorsUsed || '';
@@ -5871,22 +5987,20 @@
     // =========================================
 	// { name: "Keigo Takami", category: "Anime (My Hero Academia)" },
     const whatsNewData = {
-	date: "December 26, 2026",
+	date: "December 27, 2026",
       keychains: [
-		{ name: "Totoro", category: "Cartoons (Studio Ghibli)" },
-		{ name: "Chu-Totoro", category: "Cartoons (Studio Ghibli)" },
-		{ name: "Chibi-Totoro", category: "Cartoons (Studio Ghibli)" },
-		{ name: "Susuwatari", category: "Cartoons (Studio Ghibli)" },
-		{ name: "Nekobasu", category: "Cartoons (Studio Ghibli)" },
-		{ name: "Fox bundled", category: "Animals" },
-		{ name: "Snail", category: "Animals" },
-		{ name: "Steve", category: "Minecraft" },
-		{ name: "Zombie Bat", category: "Misc" },
+		{ name: "Shota Aizawa", category: "Anime (My Hero Academia)" },
+		{ name: "Sua", category: "Anime (Alien Stage)" },
+		{ name: "Lick Cat", category: "Cats" },
+		{ name: "Sunflower", category: "Flowers" },
+		{ name: "Sakura", category: "Flowers" },
+		{ name: "Kingdra", category: "Nintendo (Pokémon)" },
+		{ name: "Nursing", category: "Misc" },
 	  ],
-      features: [],
-	  adjusted: [
-		{sub: "White & Transparent Outlines:", text: "Added a transparent outlien to som ekeychains, added a 10php and 5php, in that order, to the outlines"},
+      features: [
+		{sub: "Shadow", text: "Added a subtle shadow to all keychains so keychains that are white with no border can be visible. Added it to all for consistency."},
 	  ],
+	  adjusted: [],
       bugs: []
     };
 
